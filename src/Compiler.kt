@@ -1,0 +1,250 @@
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.nio.file.Files
+import java.nio.file.Path
+
+data class Compilation(val image: ByteArray, val listing: String, val ast: String)
+
+private class Label(var address: Int? = null) {
+    fun resolve(): Int = checkNotNull(address) { "Unresolved label" }
+}
+
+private data class Operation(
+    val opcode: Opcode,
+    val argument: Int,
+    val target: Label?,
+) {
+    fun resolve() = Instruction(opcode, target?.resolve() ?: argument)
+}
+
+private data class Data(val label: Label, val bytes: ByteArray)
+
+private class Frame {
+    private val locals = mutableMapOf<String, Int>()
+    var size = 0
+        private set
+
+    fun allocate(): Int {
+        val offset = size
+        size += WORD_BYTES
+        return offset
+    }
+
+    fun declare(name: String): Int {
+        require(name !in locals) { "Duplicate variable: $name" }
+        return allocate().also { locals[name] = it }
+    }
+
+    fun offset(name: String): Int =
+        requireNotNull(locals[name]) { "Unknown variable: $name" }
+
+    fun block(body: () -> Unit) {
+        val outer = locals.keys.toSet()
+        body()
+        locals.keys.retainAll(outer)
+    }
+}
+
+private class Compiler(private val layout: MemoryLayout) {
+    private val operations = mutableListOf<Operation>()
+    private val data = mutableListOf<Data>()
+    private val functions = mutableMapOf<String, Label>()
+
+    fun compile(program: Program): Compilation {
+        val reservedNames = setOf("load_byte", "load_word", "put_byte")
+        for (function in program.functions) {
+            require(function.name !in functions && function.name !in reservedNames) {
+                "Duplicate or reserved function name: ${function.name}"
+            }
+            functions[function.name] = Label()
+        }
+        compileBody(program.body, null)
+        for (function in program.functions) {
+            bind(functions.getValue(function.name))
+            compileBody(function.body, function.parameter)
+        }
+
+        var imageSize = address()
+        for (item in data) {
+            item.label.address = imageSize
+            imageSize += item.bytes.size
+        }
+        require(imageSize < layout.ramSize) {
+            "Program image leaves no room for the stack or exceeds RAM size"
+        }
+        val image = ByteBuffer.allocate(imageSize).order(ByteOrder.LITTLE_ENDIAN)
+        val listing = buildString {
+            appendLine("${layout.hexAddress(0)} - 00000000 - reserved")
+            for ((index, operation) in operations.withIndex()) {
+                val location = ENTRY + index * WORD_BYTES
+                val instruction = operation.resolve()
+                val word = instruction.encode()
+                image.putInt(location, word)
+                appendLine(
+                    "%s - %08x - %s".format(
+                        layout.hexAddress(location),
+                        word,
+                        instruction.disassemble(layout),
+                    ),
+                )
+            }
+            for (item in data) {
+                val location = item.label.resolve()
+                image.put(location, item.bytes)
+                appendLine(
+                    "${layout.hexAddress(location)} - ${item.bytes.toHexString()}" +
+                        " - data (bytes in memory order)",
+                )
+            }
+        }
+        return Compilation(image.array(), listing, program.tree())
+    }
+
+    private fun compileBody(statements: List<Statement>, parameter: String?) {
+        val frame = Frame()
+        val prologue = operations.size
+        emit(Opcode.ADJSP)
+
+        if (parameter != null) emit(Opcode.STF, frame.declare(parameter))
+
+        compileStatements(statements, frame)
+
+        operations[prologue] = Operation(Opcode.ADJSP, -frame.size, null)
+        emit(Opcode.ADJSP, frame.size)
+        emit(if (parameter == null) Opcode.HALT else Opcode.RET)
+    }
+
+    private fun compileStatements(statements: List<Statement>, frame: Frame) {
+        for (statement in statements) {
+            when (statement) {
+                is Statement.Let -> {
+                    expression(statement.value, frame)
+                    emit(Opcode.STF, frame.declare(statement.name))
+                }
+                is Statement.Assign -> {
+                    expression(statement.value, frame)
+                    emit(Opcode.STF, frame.offset(statement.name))
+                }
+                is Statement.Invoke -> {
+                    val call = statement.call
+                    expression(call.argument, frame)
+                    if (call.name == "put_byte") {
+                        emit(Opcode.ST, layout.outputPort)
+                    } else {
+                        val target = requireNotNull(functions[call.name]) {
+                            "Unknown procedure: ${call.name}"
+                        }
+                        emit(Opcode.CALL, target = target)
+                    }
+                }
+                is Statement.While -> {
+                    val head = Label()
+                    val end = Label()
+                    bind(head)
+                    expression(statement.condition, frame)
+                    emit(Opcode.JZ, target = end)
+                    frame.block { compileStatements(statement.body, frame) }
+                    emit(Opcode.JMP, target = head)
+                    bind(end)
+                }
+            }
+        }
+    }
+
+    private fun expression(value: Expression, frame: Frame) {
+        when (value) {
+            is Expression.Number -> {
+                if (value.value in -0x800000..0x7fffff) {
+                    emit(Opcode.LDI, value.value)
+                } else {
+                    emit(Opcode.LDI, target = staticData(word(value.value)))
+                    emit(Opcode.LDW)
+                }
+            }
+            is Expression.StringLiteral -> {
+                val bytes = value.bytes()
+                emit(Opcode.LDI, target = staticData(word(bytes.size) + bytes))
+            }
+            is Expression.Variable -> emit(Opcode.LDF, frame.offset(value.name))
+            is Expression.Binary -> binary(value, frame)
+            is Expression.Call -> {
+                expression(value.argument, frame)
+                emit(
+                    when (value.name) {
+                        "load_byte" -> Opcode.LDB
+                        "load_word" -> Opcode.LDW
+                        else -> error("Unknown expression function: ${value.name}")
+                    },
+                )
+            }
+        }
+    }
+
+    private fun binary(value: Expression.Binary, frame: Frame) {
+        expression(value.left, frame)
+        if (value.operator != "*" && value.right is Expression.Number) {
+            val sign = if (value.operator == "+") 1 else -1
+            val immediate = value.right.value.toLong() * sign
+            if (immediate in -0x800000..0x7fffff) {
+                emit(Opcode.ADDI, immediate.toInt())
+                return
+            }
+        }
+        val left = frame.allocate()
+        emit(Opcode.STF, left)
+        expression(value.right, frame)
+        when (value.operator) {
+            "+" -> emit(Opcode.ADDF, left)
+            "*" -> emit(Opcode.MULF, left)
+            "-" -> {
+                val right = frame.allocate()
+                emit(Opcode.STF, right)
+                emit(Opcode.LDF, left)
+                emit(Opcode.SUBF, right)
+            }
+            else -> error("Unknown operator: ${value.operator}")
+        }
+    }
+
+    private fun staticData(bytes: ByteArray): Label =
+        Label().also { data += Data(it, bytes) }
+
+    private fun word(value: Int): ByteArray =
+        ByteBuffer.allocate(WORD_BYTES)
+            .order(ByteOrder.LITTLE_ENDIAN)
+            .putInt(value)
+            .array()
+
+    private fun address(): Int = ENTRY + operations.size * WORD_BYTES
+
+    private fun bind(label: Label) {
+        label.address = address()
+    }
+
+    private fun emit(opcode: Opcode, argument: Int = 0, target: Label? = null) {
+        operations += Operation(opcode, argument, target)
+    }
+}
+
+fun compile(
+    source: String,
+    layout: MemoryLayout = MemoryLayout.DEFAULT,
+): Compilation = Compiler(layout).compile(Parser(source).parse())
+
+fun main(args: Array<String>) {
+    val (layout, positional) = parseMemoryOption(args)
+
+    require(positional.size == 2) {
+        "Usage: CompilerKt SOURCE IMAGE [--memory-size=BYTES]"
+    }
+
+    val (source, image) = positional
+    val result = compile(
+        source = Files.readString(Path.of(source)),
+        layout = layout
+    )
+
+    Files.write(Path.of(image), result.image)
+    Files.writeString(Path.of("$image.lst"), result.listing)
+    Files.writeString(Path.of("$image.ast"), result.ast)
+}

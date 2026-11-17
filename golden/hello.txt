@@ -1,0 +1,101 @@
+[source]
+fn print(s) {
+    let length = load_word(s);
+    let address = s + 4;
+    while (length) {
+        put_byte(load_byte(address));
+        address = address + 1;
+        length = length - 1;
+    }
+}
+
+print("Hello, world!\n");
+
+[ast]
+program
+  fn print(s)
+    let length = load_word(s)
+    let address = (+ s 4)
+    while length
+      put_byte(load_byte(address))
+      set address = (+ address 1)
+      set length = (- length 1)
+  main
+    print("Hello, world!\n")
+
+[listing]
+0x0000 - 00000000 - reserved
+0x0004 - 0f000000 - ADJSP 0
+0x0008 - 01000070 - LDI 112
+0x000c - 0d000018 - CALL 0x0018
+0x0010 - 0f000000 - ADJSP 0
+0x0014 - 00000000 - HALT
+0x0018 - 0ffffff4 - ADJSP -12
+0x001c - 06000000 - STF [SP+0]
+0x0020 - 05000000 - LDF [SP+0]
+0x0024 - 02000000 - LDW
+0x0028 - 06000004 - STF [SP+4]
+0x002c - 05000000 - LDF [SP+0]
+0x0030 - 07000004 - ADDI 4
+0x0034 - 06000008 - STF [SP+8]
+0x0038 - 05000004 - LDF [SP+4]
+0x003c - 0c000068 - JZ 0x0068
+0x0040 - 05000008 - LDF [SP+8]
+0x0044 - 03000000 - LDB
+0x0048 - 0400fff4 - ST 0xfff4
+0x004c - 05000008 - LDF [SP+8]
+0x0050 - 07000001 - ADDI 1
+0x0054 - 06000008 - STF [SP+8]
+0x0058 - 05000004 - LDF [SP+4]
+0x005c - 07ffffff - ADDI -1
+0x0060 - 06000004 - STF [SP+4]
+0x0064 - 0b000038 - JMP 0x0038
+0x0068 - 0f00000c - ADJSP 12
+0x006c - 0e000000 - RET
+0x0070 - 0e00000048656c6c6f2c20776f726c64210a - data (bytes in memory order)
+
+[binary bytes]
+00 00 00 00 00 00 00 0f 70 00 00 01 18 00 00 0d
+00 00 00 0f 00 00 00 00 f4 ff ff 0f 00 00 00 06
+00 00 00 05 00 00 00 02 04 00 00 06 00 00 00 05
+04 00 00 07 08 00 00 06 04 00 00 05 68 00 00 0c
+08 00 00 05 00 00 00 03 f4 ff 00 04 08 00 00 05
+01 00 00 07 08 00 00 06 04 00 00 05 ff ff ff 07
+04 00 00 06 38 00 00 0b 0c 00 00 0f 00 00 00 0e
+0e 00 00 00 48 65 6c 6c 6f 2c 20 77 6f 72 6c 64
+21 0a
+
+[input]
+[]
+
+[output]
+Hello, world!
+
+[trace: entry, first byte and halt]
+   1 IF @0x0004 0f000000           PC=0x0008 ACC=0 SP=0xfff0 read32[0x0004]
+   2 ID @0x0004 ADJSP 0            PC=0x0008 ACC=0 SP=0xfff0
+   3 EX @0x0004 ADJSP 0            PC=0x0008 ACC=0 SP=0xfff0
+   4 IF @0x0008 01000070           PC=0x000c ACC=0 SP=0xfff0 read32[0x0008]
+   5 ID @0x0008 LDI 112            PC=0x000c ACC=0 SP=0xfff0
+   6 EX @0x0008 LDI 112            PC=0x000c ACC=112 SP=0xfff0
+   7 IF @0x000c 0d000018           PC=0x0010 ACC=112 SP=0xfff0 read32[0x000c]
+   8 ID @0x000c CALL 0x0018        PC=0x0010 ACC=112 SP=0xfff0
+   9 EX @0x000c CALL 0x0018        PC=0x0018 ACC=112 SP=0xffec write32[0xffec]=16
+  10 IF @0x0018 0ffffff4           PC=0x001c ACC=112 SP=0xffec read32[0x0018]
+  11 ID @0x0018 ADJSP -12          PC=0x001c ACC=112 SP=0xffec
+  12 EX @0x0018 ADJSP -12          PC=0x001c ACC=112 SP=0xffe0
+  43 IF @0x0044 03000000           PC=0x0048 ACC=116 SP=0xffe0 read32[0x0044]
+  44 ID @0x0044 LDB                PC=0x0048 ACC=116 SP=0xffe0
+  45 EX @0x0044 LDB                PC=0x0048 ACC=72 SP=0xffe0 read8[0x0074]
+  46 IF @0x0048 0400fff4           PC=0x004c ACC=72 SP=0xffe0 read32[0x0048]
+  47 ID @0x0048 ST 0xfff4          PC=0x004c ACC=72 SP=0xffe0
+  48 EX @0x0048 ST 0xfff4          PC=0x004c ACC=72 SP=0xffe0 out=0x48
+ 547 IF @0x006c 0e000000           PC=0x0070 ACC=0 SP=0xffec read32[0x006c]
+ 548 ID @0x006c RET                PC=0x0070 ACC=0 SP=0xffec
+ 549 EX @0x006c RET                PC=0x0010 ACC=0 SP=0xfff0 read32[0xffec]
+ 550 IF @0x0010 0f000000           PC=0x0014 ACC=0 SP=0xfff0 read32[0x0010]
+ 551 ID @0x0010 ADJSP 0            PC=0x0014 ACC=0 SP=0xfff0
+ 552 EX @0x0010 ADJSP 0            PC=0x0014 ACC=0 SP=0xfff0
+ 553 IF @0x0014 00000000           PC=0x0018 ACC=0 SP=0xfff0 read32[0x0014]
+ 554 ID @0x0014 HALT               PC=0x0018 ACC=0 SP=0xfff0
+ 555 EX @0x0014 HALT               PC=0x0018 ACC=0 SP=0xfff0

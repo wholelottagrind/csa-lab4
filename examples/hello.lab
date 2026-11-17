@@ -1,0 +1,11 @@
+fn print(s) {
+    let length = load_word(s);
+    let address = s + 4;
+    while (length) {
+        put_byte(load_byte(address));
+        address = address + 1;
+        length = length - 1;
+    }
+}
+
+print("Hello, world!\n");

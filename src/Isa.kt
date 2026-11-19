@@ -14,7 +14,8 @@ enum class Opcode(val code: Int, val operand: Operand = Operand.NONE) {
     JZ(0x0c, Operand.ADDRESS),
     CALL(0x0d, Operand.ADDRESS),
     RET(0x0e),
-    ADJSP(0x0f, Operand.SIGNED);
+    ADJSP(0x0f, Operand.SIGNED),
+    IRET(0x10);
 
     companion object {
         val byCode: Map<Int, Opcode> = entries.associateBy { it.code }
@@ -61,6 +62,7 @@ data class Instruction(val opcode: Opcode, val argument: Int = 0) {
 }
 
 const val WORD_BYTES = 4
+const val INPUT_VECTOR = 0
 const val ENTRY = 0x0004
 
 class MemoryLayout(val ramSize: Int) {
@@ -71,6 +73,7 @@ class MemoryLayout(val ramSize: Int) {
         }
     }
 
+    val inputPort = ramSize
     val outputPort = ramSize + WORD_BYTES
     val maxAddressLength = (outputPort + WORD_BYTES - 1).toString(16).length
     private val addressFormat = "0x%0${maxAddressLength}x"

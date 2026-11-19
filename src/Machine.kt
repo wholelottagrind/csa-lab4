@@ -4,7 +4,7 @@ import java.nio.ByteOrder
 import java.nio.file.Files
 import java.nio.file.Path
 
-private class Memory(image: ByteArray, private val layout: MemoryLayout) {
+private class Memory(image: ByteArray, private val layout: MemoryLayout, private val input: InputDevice) {
     private val ram = ByteBuffer.allocate(layout.ramSize)
         .order(ByteOrder.LITTLE_ENDIAN)
     private val output = ByteArrayOutputStream()
@@ -19,17 +19,28 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout) {
     }
 
     fun readWord(address: Int): Int {
+        return if (address == layout.inputPort) readInput(address) else readRamWord(address)
+    }
+
+    fun readRamWord(address: Int): Int {
         checkWordAddress(address)
         access = "read32[${layout.hexAddress(address)}]"
         return ram.getInt(address)
     }
 
     fun readByte(address: Int): Int {
+        if (address == layout.inputPort) return readInput(address)
         require(address in 0 until layout.ramSize) {
             "Invalid byte address: ${layout.hexAddress(address)}"
         }
         access = "read8[${layout.hexAddress(address)}]"
         return ram.get(address).toInt() and 0xff
+    }
+
+    private fun readInput(address: Int): Int {
+        val byte = input.read()
+        access = "in[${layout.hexAddress(address)}]=0x%02x".format(byte)
+        return byte
     }
 
     fun writeWord(address: Int, value: Int) {
@@ -56,14 +67,18 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout) {
     }
 }
 
-private enum class Stage { IF, ID, EX }
+private enum class Stage { IF, ID, EX, IRQ }
 
+private data class InterruptContext(val pc: Int, val acc: Int)
 
 class Machine(
     image: ByteArray,
     private val layout: MemoryLayout = MemoryLayout.DEFAULT,
+    inputEvents: List<InputEvent> = emptyList(),
 ) {
-    private val memory = Memory(image, layout)
+    private val input = InputDevice(inputEvents)
+    private val memory = Memory(image, layout, input)
+    private var interrupted: InterruptContext? = null
     private val stackFloor = image.size
     private var stage = Stage.IF
     private var pc = ENTRY
@@ -81,12 +96,24 @@ class Machine(
         check(!halted) { "Machine has halted" }
         ticks++
         memory.beginTick()
-        val currentStage = stage
+        val arrivals = input.arrive(ticks)
+        val inHandler = interrupted != null
+        val currentStage = if (stage == Stage.IF && input.pending && !inHandler) Stage.IRQ else stage
         val action = when (currentStage) {
+            Stage.IRQ -> {
+                instructionAddress = pc
+                val handler = memory.readRamWord(INPUT_VECTOR)
+                require(handler in ENTRY..(layout.ramSize - WORD_BYTES) && handler % WORD_BYTES == 0) {
+                    "Invalid input IRQ vector: ${layout.hexAddress(handler)}"
+                }
+                interrupted = InterruptContext(pc, acc)
+                pc = handler
+                "accept IRQ"
+            }
             Stage.IF -> {
                 require(pc % WORD_BYTES == 0) { "Unaligned instruction address: ${layout.hexAddress(pc)}" }
                 instructionAddress = pc
-                instructionWord = memory.readWord(pc)
+                instructionWord = memory.readRamWord(pc)
                 pc += WORD_BYTES
                 stage = Stage.ID
                 "%08x".format(instructionWord)
@@ -115,6 +142,8 @@ class Machine(
                     layout.hexAddress(sp),
                 )
             )
+            append(arrivals)
+            if (currentStage == Stage.IRQ || inHandler) append(" irq")
             if (memory.access.isNotEmpty()) append(" ${memory.access}")
         }
     }
@@ -149,6 +178,12 @@ class Machine(
                 moveStack(WORD_BYTES)
             }
             Opcode.ADJSP -> moveStack(argument)
+            Opcode.IRET -> {
+                val saved = checkNotNull(interrupted) { "IRET outside an interrupt handler" }
+                pc = saved.pc
+                acc = saved.acc
+                interrupted = null
+            }
         }
     }
 
@@ -162,10 +197,12 @@ class Machine(
 }
 
 fun main(args: Array<String>) {
-    val (layout, positional) = parseMemoryOption(args)
+    val (inputOptions, remaining) = args.partition { it.startsWith("--input=") }
+    require(inputOptions.size <= 1) { "Specify --input only once" }
+    val (layout, positional) = parseMemoryOption(remaining.toTypedArray())
 
     require(positional.size in 1..2) {
-        "Usage: MachineKt IMAGE [MAX_TICKS] [--memory-size=BYTES]"
+        "Usage: MachineKt IMAGE [MAX_TICKS] [--memory-size=BYTES] [--input=FILE]"
     }
 
     val maxTicks = positional.getOrNull(1)?.toInt() ?: 10_000
@@ -174,6 +211,9 @@ fun main(args: Array<String>) {
     val machine = Machine(
         image = Files.readAllBytes(Path.of(positional[0])),
         layout = layout,
+        inputEvents = inputOptions.singleOrNull()?.let {
+            readInputSchedule(Path.of(it.substringAfter('=')))
+        }.orEmpty(),
     )
 
     while (!machine.halted && machine.ticks < maxTicks) {

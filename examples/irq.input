@@ -1,0 +1,2 @@
+# tick  byte
+5       0x41   # A arrives while JMP is being decoded

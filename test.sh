@@ -74,6 +74,8 @@ cmp "$build/expected-expression.out" "$build/expression.out"
 rg -Fqx '    put_byte((+ a (* b c)))' "$build/expression.bin.ast"
 
 sh "$root/tests/irq.sh" "$root" "$build" "$java_cmd"
+sh "$root/tests/irq-handler.sh" "$root" "$build" "$java_cmd"
+diff -u "$root/golden/irq-handler.txt" "$build/irq-handler.txt"
 
 {
     printf '[source]\n'
@@ -96,5 +98,5 @@ if [ "${1:-}" = --record ]; then
     cat "$build/hello.txt"
 else
     diff -u "$root/golden/hello.txt" "$build/hello.txt"
-    printf 'Passed: hello golden, tick boundary, arithmetic, AST, configurable RAM and input IRQ\n'
+    printf 'Passed: hello and IRQ handler goldens, tick boundary, arithmetic, AST, configurable RAM and input IRQ\n'
 fi

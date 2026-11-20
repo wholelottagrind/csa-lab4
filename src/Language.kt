@@ -1,14 +1,24 @@
-data class Program(val functions: List<Function>, val body: List<Statement>) {
+data class Program(
+    val functions: List<Function>,
+    val body: List<Statement>,
+    val inputHandler: InputHandler? = null,
+) {
     fun tree(): String = buildString {
         appendLine("program")
         for (function in functions) {
             appendTreeLine(1, "fn ${function.name}(${function.parameter})")
             appendTree(function.body, 2)
         }
+        inputHandler?.let { handler ->
+            appendTreeLine(1, "@input(${handler.parameter})")
+            appendTree(handler.body, 2)
+        }
         appendTreeLine(1, "main")
         appendTree(body, 2)
     }
 }
+
+data class InputHandler(val parameter: String, val body: List<Statement>)
 
 data class Function(
     val name: String,
@@ -99,7 +109,7 @@ private val RESERVED_KEYWORDS = setOf("fn", "let", "while")
 class Parser(private val source: String) {
     private val token = Regex(
         """\s+|//[^\r\n]*|0[xX][0-9a-fA-F]+|[0-9]+|[A-Za-z_][A-Za-z_0-9]*|""" +
-            """"(?:[^"\\\r\n]|\\[nrt0"\\])*"|[{}();=+*\-]""",
+            """"(?:[^"\\\r\n]|\\[nrt0"\\])*"|[@{}();=+*\-]""",
     )
     private val identifier = Regex("[A-Za-z_][A-Za-z_0-9]*")
     private var offset = 0
@@ -107,17 +117,28 @@ class Parser(private val source: String) {
 
     fun parse(): Program {
         val functions = mutableListOf<Function>()
-        while (accept("fn")) {
-            val name = name()
-            expect("(")
-            val parameter = name()
-            expect(")")
-            functions += Function(name, parameter, block())
+        var inputHandler: InputHandler? = null
+        while (current == "fn" || current == "@") {
+            if (accept("fn")) {
+                functions += Function(name(), parameter(), block())
+            } else {
+                expect("@")
+                expect("input")
+                require(inputHandler == null) { "Duplicate input interrupt handler" }
+                inputHandler = InputHandler(parameter(), block())
+            }
         }
         val body = buildList {
             while (current != null) add(statement())
         }
-        return Program(functions, body)
+        return Program(functions, body, inputHandler)
+    }
+
+    private fun parameter(): String {
+        expect("(")
+        val parameter = name()
+        expect(")")
+        return parameter
     }
 
     private fun block(): List<Statement> {

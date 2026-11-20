@@ -63,7 +63,7 @@ data class Instruction(val opcode: Opcode, val argument: Int = 0) {
 
 const val WORD_BYTES = 4
 const val INPUT_VECTOR = 0
-const val ENTRY = 0x0004
+const val ENTRY = INPUT_VECTOR + WORD_BYTES
 
 class MemoryLayout(val ramSize: Int) {
     init {

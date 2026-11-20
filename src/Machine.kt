@@ -49,6 +49,7 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
             access = "out=0x%02x".format(value and 0xff)
         } else {
             checkWordAddress(address)
+            require(address !in INPUT_VECTOR until ENTRY) { "Input IRQ vector is read-only" }
             ram.putInt(address, value)
             access = "write32[${layout.hexAddress(address)}]=$value"
         }

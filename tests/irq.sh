@@ -63,3 +63,8 @@ rg -Fq 'expected a positive tick and a byte' irq.trace
 printf '00000004: 0000 0010\n' | xxd -r - irq.bin
 if run_irq; then exit 1; fi
 rg -Fq 'IRET outside an interrupt handler' irq.trace
+
+# ST 0 attempts to overwrite the vector loaded from the image.
+printf '00000004: 0000 0004\n' | xxd -r - irq.bin
+if run_irq; then exit 1; fi
+rg -Fq 'Input IRQ vector is read-only' irq.trace

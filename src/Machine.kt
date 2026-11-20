@@ -43,6 +43,13 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
         return byte
     }
 
+    fun writeByte(address: Int, value: Int) {
+        require(address in 0 until layout.ramSize) { "Invalid byte address: ${layout.hexAddress(address)}" }
+        require(address !in INPUT_VECTOR until ENTRY) { "Input IRQ vector is read-only" }
+        ram.put(address, value.toByte())
+        access = "write8[${layout.hexAddress(address)}]=${value and 0xff}"
+    }
+
     fun writeWord(address: Int, value: Int) {
         if (address == layout.outputPort) {
             output.write(value and 0xff)
@@ -70,7 +77,7 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
 
 private enum class Stage { IF, ID, EX, IRQ }
 
-private data class InterruptContext(val pc: Int, val acc: Int)
+private data class InterruptContext(val pc: Int, val acc: Int, val address: Int)
 
 class Machine(
     image: ByteArray,
@@ -85,6 +92,7 @@ class Machine(
     private var pc = ENTRY
     private var sp = layout.ramSize
     private var acc = 0
+    private var address = 0
     private var instructionAddress = ENTRY
     private var instructionWord = 0
     private var decoded = Instruction(Opcode.HALT)
@@ -107,7 +115,7 @@ class Machine(
                 require(handler in ENTRY..(layout.ramSize - WORD_BYTES) && handler % WORD_BYTES == 0) {
                     "Invalid input IRQ vector: ${layout.hexAddress(handler)}"
                 }
-                interrupted = InterruptContext(pc, acc)
+                interrupted = InterruptContext(pc, acc, address)
                 pc = handler
                 "accept IRQ"
             }
@@ -179,10 +187,14 @@ class Machine(
                 moveStack(WORD_BYTES)
             }
             Opcode.ADJSP -> moveStack(argument)
+            Opcode.SETA -> address = acc
+            Opcode.STBA -> memory.writeByte(address, acc)
+            Opcode.STWA -> memory.writeWord(address, acc)
             Opcode.IRET -> {
                 val saved = checkNotNull(interrupted) { "IRET outside an interrupt handler" }
                 pc = saved.pc
                 acc = saved.acc
+                address = saved.address
                 interrupted = null
             }
         }

@@ -1,0 +1,10 @@
+@input(byte) {
+    echo(byte);
+}
+
+fn echo(value) {
+    put_byte(value);
+}
+
+let result = 32 + 1;
+put_byte(result);

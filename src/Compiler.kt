@@ -58,10 +58,17 @@ private class Compiler(private val layout: MemoryLayout) {
             }
             functions[function.name] = Label()
         }
-        compileBody(program.body, null)
+        compileBody(program.body, null, Opcode.HALT)
         for (function in program.functions) {
             bind(functions.getValue(function.name))
-            compileBody(function.body, function.parameter)
+            compileBody(function.body, function.parameter, Opcode.RET)
+        }
+        val handlerAddress = program.inputHandler?.let { handler ->
+            val entry = address()
+            loadNumber(layout.inputPort)
+            emit(Opcode.LDB)
+            compileBody(handler.body, handler.parameter, Opcode.IRET)
+            entry
         }
 
         var imageSize = address()
@@ -74,7 +81,13 @@ private class Compiler(private val layout: MemoryLayout) {
         }
         val image = ByteBuffer.allocate(imageSize).order(ByteOrder.LITTLE_ENDIAN)
         val listing = buildString {
-            appendLine("${layout.hexAddress(0)} - 00000000 - reserved")
+            val vectorLocation = layout.hexAddress(INPUT_VECTOR)
+            if (handlerAddress == null) {
+                appendLine("$vectorLocation - 00000000 - reserved")
+            } else {
+                image.putInt(INPUT_VECTOR, handlerAddress)
+                appendLine("%s - %08x - input IRQ vector".format(vectorLocation, handlerAddress))
+            }
             for ((index, operation) in operations.withIndex()) {
                 val location = ENTRY + index * WORD_BYTES
                 val instruction = operation.resolve()
@@ -100,7 +113,7 @@ private class Compiler(private val layout: MemoryLayout) {
         return Compilation(image.array(), listing, program.tree())
     }
 
-    private fun compileBody(statements: List<Statement>, parameter: String?) {
+    private fun compileBody(statements: List<Statement>, parameter: String?, exit: Opcode) {
         val frame = Frame()
         val prologue = operations.size
         emit(Opcode.ADJSP)
@@ -111,7 +124,7 @@ private class Compiler(private val layout: MemoryLayout) {
 
         operations[prologue] = Operation(Opcode.ADJSP, -frame.size, null)
         emit(Opcode.ADJSP, frame.size)
-        emit(if (parameter == null) Opcode.HALT else Opcode.RET)
+        emit(exit)
     }
 
     private fun compileStatements(statements: List<Statement>, frame: Frame) {
@@ -153,14 +166,7 @@ private class Compiler(private val layout: MemoryLayout) {
 
     private fun expression(value: Expression, frame: Frame) {
         when (value) {
-            is Expression.Number -> {
-                if (value.value in -0x800000..0x7fffff) {
-                    emit(Opcode.LDI, value.value)
-                } else {
-                    emit(Opcode.LDI, target = staticData(word(value.value)))
-                    emit(Opcode.LDW)
-                }
-            }
+            is Expression.Number -> loadNumber(value.value)
             is Expression.StringLiteral -> {
                 val bytes = value.bytes()
                 emit(Opcode.LDI, target = staticData(word(bytes.size) + bytes))
@@ -177,6 +183,15 @@ private class Compiler(private val layout: MemoryLayout) {
                     },
                 )
             }
+        }
+    }
+
+    private fun loadNumber(value: Int) {
+        if (value in -0x800000..0x7fffff) {
+            emit(Opcode.LDI, value)
+        } else {
+            emit(Opcode.LDI, target = staticData(word(value)))
+            emit(Opcode.LDW)
         }
     }
 

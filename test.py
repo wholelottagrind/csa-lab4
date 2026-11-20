@@ -36,6 +36,7 @@ JAVA = str(Path(ENV["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in ENV else "java
 
 EVENTS = {
     ("hello", "sequential"): r" out=|EX @\S+ HALT ",
+    ("irq-handler", "sequential"): r"accept IRQ|in\[|out=|EX @\S+ (ADDI|CALL|RET|IRET|STF|HALT) ",
 }
 
 

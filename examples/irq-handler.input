@@ -1,0 +1,2 @@
+# tick  byte
+10      0x41   # A arrives between ADDI and STF in main

@@ -38,6 +38,8 @@ private class Frame {
     fun offset(name: String): Int =
         requireNotNull(locals[name]) { "Unknown variable: $name" }
 
+    fun contains(name: String): Boolean = name in locals
+
     fun block(body: () -> Unit) {
         val outer = locals.keys.toSet()
         body()
@@ -49,9 +51,15 @@ private class Compiler(private val layout: MemoryLayout) {
     private val operations = mutableListOf<Operation>()
     private val data = mutableListOf<Data>()
     private val functions = mutableMapOf<String, Label>()
+    private val buffers = mutableMapOf<String, Label>()
 
     fun compile(program: Program): Compilation {
-        val reservedNames = setOf("load_byte", "load_word", "put_byte")
+        require(program.buffers.sumOf { it.size.toLong() } < layout.ramSize) { "Buffers exceed RAM size" }
+        for (buffer in program.buffers) {
+            require(buffer.name !in buffers) { "Duplicate buffer: ${buffer.name}" }
+            buffers[buffer.name] = staticData(ByteArray(buffer.size))
+        }
+        val reservedNames = setOf("load_byte", "load_word", "put_byte", "store_byte", "store_word")
         for (function in program.functions) {
             require(function.name !in functions && function.name !in reservedNames) {
                 "Duplicate or reserved function name: ${function.name}"
@@ -138,6 +146,27 @@ private class Compiler(private val layout: MemoryLayout) {
                     expression(statement.value, frame)
                     emit(Opcode.STF, frame.offset(statement.name))
                 }
+                is Statement.Store -> {
+                    expression(statement.address, frame)
+                    emit(Opcode.SETA)
+                    expression(statement.value, frame)
+                    emit(if (statement.byte) Opcode.STBA else Opcode.STWA)
+                }
+                is Statement.If -> {
+                    val otherwise = Label()
+                    expression(statement.condition, frame)
+                    emit(Opcode.JZ, target = otherwise)
+                    frame.block { compileStatements(statement.thenBody, frame) }
+                    if (statement.elseBody.isEmpty()) {
+                        bind(otherwise)
+                    } else {
+                        val end = Label()
+                        emit(Opcode.JMP, target = end)
+                        bind(otherwise)
+                        frame.block { compileStatements(statement.elseBody, frame) }
+                        bind(end)
+                    }
+                }
                 is Statement.Invoke -> {
                     val call = statement.call
                     expression(call.argument, frame)
@@ -171,7 +200,11 @@ private class Compiler(private val layout: MemoryLayout) {
                 val bytes = value.bytes()
                 emit(Opcode.LDI, target = staticData(word(bytes.size) + bytes))
             }
-            is Expression.Variable -> emit(Opcode.LDF, frame.offset(value.name))
+            is Expression.Variable -> {
+                val buffer = buffers[value.name]
+                if (buffer != null && !frame.contains(value.name)) emit(Opcode.LDI, target = buffer)
+                else emit(Opcode.LDF, frame.offset(value.name))
+            }
             is Expression.Binary -> binary(value, frame)
             is Expression.Call -> {
                 expression(value.argument, frame)

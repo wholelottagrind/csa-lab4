@@ -73,6 +73,7 @@ printf AD > "$build/expected-expression.out"
 cmp "$build/expected-expression.out" "$build/expression.out"
 rg -Fqx '    put_byte((+ a (* b c)))' "$build/expression.bin.ast"
 
+sh "$root/tests/memory.sh" "$build" "$java_cmd"
 sh "$root/tests/irq.sh" "$root" "$build" "$java_cmd"
 sh "$root/tests/irq-handler.sh" "$root" "$build" "$java_cmd"
 diff -u "$root/golden/irq-handler.txt" "$build/irq-handler.txt"

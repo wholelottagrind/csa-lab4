@@ -2,9 +2,11 @@ data class Program(
     val functions: List<Function>,
     val body: List<Statement>,
     val inputHandler: InputHandler? = null,
+    val buffers: List<BufferDeclaration> = emptyList(),
 ) {
     fun tree(): String = buildString {
         appendLine("program")
+        for (buffer in buffers) appendTreeLine(1, "buffer ${buffer.name}[${buffer.size}]")
         for (function in functions) {
             appendTreeLine(1, "fn ${function.name}(${function.parameter})")
             appendTree(function.body, 2)
@@ -19,6 +21,7 @@ data class Program(
 }
 
 data class InputHandler(val parameter: String, val body: List<Statement>)
+data class BufferDeclaration(val name: String, val size: Int)
 
 data class Function(
     val name: String,
@@ -34,6 +37,12 @@ sealed interface Statement {
         val body: List<Statement>,
     ) : Statement
     data class Invoke(val call: Expression.Call) : Statement
+    data class Store(val byte: Boolean, val address: Expression, val value: Expression) : Statement
+    data class If(
+        val condition: Expression,
+        val thenBody: List<Statement>,
+        val elseBody: List<Statement>,
+    ) : Statement
 }
 
 sealed interface Expression {
@@ -88,6 +97,18 @@ private fun StringBuilder.appendTree(statements: List<Statement>, depth: Int) {
                 "set ${statement.name} = ${statement.value.tree()}",
             )
             is Statement.Invoke -> appendTreeLine(depth, statement.call.tree())
+            is Statement.Store -> {
+                val op = if (statement.byte) "store_byte" else "store_word"
+                appendTreeLine(depth, "$op(${statement.address.tree()}, ${statement.value.tree()})")
+            }
+            is Statement.If -> {
+                appendTreeLine(depth, "if ${statement.condition.tree()}")
+                appendTree(statement.thenBody, depth + 1)
+                if (statement.elseBody.isNotEmpty()) {
+                    appendTreeLine(depth, "else")
+                    appendTree(statement.elseBody, depth + 1)
+                }
+            }
             is Statement.While -> {
                 appendTreeLine(depth, "while ${statement.condition.tree()}")
                 appendTree(statement.body, depth + 1)
@@ -104,12 +125,12 @@ private fun Expression.tree(): String = when (this) {
     is Expression.Call -> "$name(${argument.tree()})"
 }
 
-private val RESERVED_KEYWORDS = setOf("fn", "let", "while")
+private val RESERVED_KEYWORDS = setOf("fn", "let", "while", "if", "else", "buffer")
 
 class Parser(private val source: String) {
     private val token = Regex(
         """\s+|//[^\r\n]*|0[xX][0-9a-fA-F]+|[0-9]+|[A-Za-z_][A-Za-z_0-9]*|""" +
-            """"(?:[^"\\\r\n]|\\[nrt0"\\])*"|[@{}();=+*\-]""",
+            """"(?:[^"\\\r\n]|\\[nrt0"\\])*"|[@{}();,=+*\[\]\-]""",
     )
     private val identifier = Regex("[A-Za-z_][A-Za-z_0-9]*")
     private var offset = 0
@@ -117,10 +138,20 @@ class Parser(private val source: String) {
 
     fun parse(): Program {
         val functions = mutableListOf<Function>()
+        val buffers = mutableListOf<BufferDeclaration>()
         var inputHandler: InputHandler? = null
-        while (current == "fn" || current == "@") {
+        while (current in setOf("fn", "@", "buffer")) {
             if (accept("fn")) {
                 functions += Function(name(), parameter(), block())
+            } else if (accept("buffer")) {
+                val name = name()
+                expect("[")
+                val size = current?.toIntOrNull()
+                require(size != null && size > 0) { "Expected positive buffer size in bytes" }
+                advance()
+                expect("]")
+                expect(";")
+                buffers += BufferDeclaration(name, size)
             } else {
                 expect("@")
                 expect("input")
@@ -131,7 +162,7 @@ class Parser(private val source: String) {
         val body = buildList {
             while (current != null) add(statement())
         }
-        return Program(functions, body, inputHandler)
+        return Program(functions, body, inputHandler, buffers)
     }
 
     private fun parameter(): String {
@@ -149,6 +180,14 @@ class Parser(private val source: String) {
     }
 
     private fun statement(): Statement {
+        if (accept("if")) {
+            expect("(")
+            val condition = expression()
+            expect(")")
+            val thenBody = block()
+            val elseBody = if (accept("else")) block() else emptyList()
+            return Statement.If(condition, thenBody, elseBody)
+        }
         if (accept("while")) {
             expect("(")
             val condition = expression()
@@ -163,6 +202,14 @@ class Parser(private val source: String) {
                 Statement.Let(name, expression())
             }
             accept("=") -> Statement.Assign(name, expression())
+            name == "store_word" || name == "store_byte" -> {
+                expect("(")
+                val address = expression()
+                expect(",")
+                val value = expression()
+                expect(")")
+                Statement.Store(name == "store_byte", address, value)
+            }
             else -> Statement.Invoke(call(name))
         }
         expect(";")

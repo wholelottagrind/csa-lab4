@@ -1,0 +1,233 @@
+[source]
+buffer name[36];  // Four-byte Pascal length followed by 32 bytes of text.
+buffer ready[4];
+
+@input(byte) {
+    if (1 - load_word(ready)) {
+        if (byte - 10) {
+            let length = load_word(name);
+            if (32 - length) {
+                store_byte(name + 4 + length, byte);
+                store_word(name, length + 1);
+            }
+        } else {
+            store_word(ready, 1);
+        }
+    }
+}
+
+fn print(s) {
+    let length = load_word(s);
+    let address = s + 4;
+    while (length) {
+        put_byte(load_byte(address));
+        address = address + 1;
+        length = length - 1;
+    }
+}
+
+print("What is your name?\n");
+while (1 - load_word(ready)) {}
+print("Hello, ");
+print(name);
+print("!\n");
+
+[ast]
+program
+  buffer name[36]
+  buffer ready[4]
+  fn print(s)
+    let length = load_word(s)
+    let address = (+ s 4)
+    while length
+      put_byte(load_byte(address))
+      set address = (+ address 1)
+      set length = (- length 1)
+  @input(byte)
+    if (- 1 load_word(ready))
+      if (- byte 10)
+        let length = load_word(name)
+        if (- 32 length)
+          store_byte((+ (+ name 4) length), byte)
+          store_word(name, (+ length 1))
+      else
+        store_word(ready, 1)
+  main
+    print("What is your name?\n")
+    while (- 1 load_word(ready))
+    print("Hello, ")
+    print(name)
+    print("!\n")
+
+[listing]
+0x0000 - 000000ac - input IRQ vector
+0x0004 - 0ffffff8 - ADJSP -8
+0x0008 - 01000188 - LDI 392
+0x000c - 0d000054 - CALL 0x0054
+0x0010 - 01000001 - LDI 1
+0x0014 - 06000000 - STF [SP+0]
+0x0018 - 01000184 - LDI 388
+0x001c - 02000000 - LDW
+0x0020 - 06000004 - STF [SP+4]
+0x0024 - 05000000 - LDF [SP+0]
+0x0028 - 09000004 - SUBF [SP+4]
+0x002c - 0c000034 - JZ 0x0034
+0x0030 - 0b000010 - JMP 0x0010
+0x0034 - 0100019f - LDI 415
+0x0038 - 0d000054 - CALL 0x0054
+0x003c - 01000160 - LDI 352
+0x0040 - 0d000054 - CALL 0x0054
+0x0044 - 010001aa - LDI 426
+0x0048 - 0d000054 - CALL 0x0054
+0x004c - 0f000008 - ADJSP 8
+0x0050 - 00000000 - HALT
+0x0054 - 0ffffff4 - ADJSP -12
+0x0058 - 06000000 - STF [SP+0]
+0x005c - 05000000 - LDF [SP+0]
+0x0060 - 02000000 - LDW
+0x0064 - 06000004 - STF [SP+4]
+0x0068 - 05000000 - LDF [SP+0]
+0x006c - 07000004 - ADDI 4
+0x0070 - 06000008 - STF [SP+8]
+0x0074 - 05000004 - LDF [SP+4]
+0x0078 - 0c0000a4 - JZ 0x00a4
+0x007c - 05000008 - LDF [SP+8]
+0x0080 - 03000000 - LDB
+0x0084 - 0400fff4 - ST 0xfff4
+0x0088 - 05000008 - LDF [SP+8]
+0x008c - 07000001 - ADDI 1
+0x0090 - 06000008 - STF [SP+8]
+0x0094 - 05000004 - LDF [SP+4]
+0x0098 - 07ffffff - ADDI -1
+0x009c - 06000004 - STF [SP+4]
+0x00a0 - 0b000074 - JMP 0x0074
+0x00a4 - 0f00000c - ADJSP 12
+0x00a8 - 0e000000 - RET
+0x00ac - 0100fff0 - LDI 65520
+0x00b0 - 03000000 - LDB
+0x00b4 - 0fffffe4 - ADJSP -28
+0x00b8 - 06000000 - STF [SP+0]
+0x00bc - 01000001 - LDI 1
+0x00c0 - 06000004 - STF [SP+4]
+0x00c4 - 01000184 - LDI 388
+0x00c8 - 02000000 - LDW
+0x00cc - 06000008 - STF [SP+8]
+0x00d0 - 05000004 - LDF [SP+4]
+0x00d4 - 09000008 - SUBF [SP+8]
+0x00d8 - 0c000158 - JZ 0x0158
+0x00dc - 05000000 - LDF [SP+0]
+0x00e0 - 07fffff6 - ADDI -10
+0x00e4 - 0c000148 - JZ 0x0148
+0x00e8 - 01000160 - LDI 352
+0x00ec - 02000000 - LDW
+0x00f0 - 0600000c - STF [SP+12]
+0x00f4 - 01000020 - LDI 32
+0x00f8 - 06000010 - STF [SP+16]
+0x00fc - 0500000c - LDF [SP+12]
+0x0100 - 06000014 - STF [SP+20]
+0x0104 - 05000010 - LDF [SP+16]
+0x0108 - 09000014 - SUBF [SP+20]
+0x010c - 0c000144 - JZ 0x0144
+0x0110 - 01000160 - LDI 352
+0x0114 - 07000004 - ADDI 4
+0x0118 - 06000018 - STF [SP+24]
+0x011c - 0500000c - LDF [SP+12]
+0x0120 - 08000018 - ADDF [SP+24]
+0x0124 - 11000000 - SETA
+0x0128 - 05000000 - LDF [SP+0]
+0x012c - 12000000 - STBA
+0x0130 - 01000160 - LDI 352
+0x0134 - 11000000 - SETA
+0x0138 - 0500000c - LDF [SP+12]
+0x013c - 07000001 - ADDI 1
+0x0140 - 13000000 - STWA
+0x0144 - 0b000158 - JMP 0x0158
+0x0148 - 01000184 - LDI 388
+0x014c - 11000000 - SETA
+0x0150 - 01000001 - LDI 1
+0x0154 - 13000000 - STWA
+0x0158 - 0f00001c - ADJSP 28
+0x015c - 10000000 - IRET
+0x0160 - 000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
+0x0184 - 00000000 - data (bytes in memory order)
+0x0188 - 130000005768617420697320796f7572206e616d653f0a - data (bytes in memory order)
+0x019f - 0700000048656c6c6f2c20 - data (bytes in memory order)
+0x01aa - 02000000210a - data (bytes in memory order)
+
+[binary bytes]
+ac 00 00 00 f8 ff ff 0f 88 01 00 01 54 00 00 0d
+01 00 00 01 00 00 00 06 84 01 00 01 00 00 00 02
+04 00 00 06 00 00 00 05 04 00 00 09 34 00 00 0c
+10 00 00 0b 9f 01 00 01 54 00 00 0d 60 01 00 01
+54 00 00 0d aa 01 00 01 54 00 00 0d 08 00 00 0f
+00 00 00 00 f4 ff ff 0f 00 00 00 06 00 00 00 05
+00 00 00 02 04 00 00 06 00 00 00 05 04 00 00 07
+08 00 00 06 04 00 00 05 a4 00 00 0c 08 00 00 05
+00 00 00 03 f4 ff 00 04 08 00 00 05 01 00 00 07
+08 00 00 06 04 00 00 05 ff ff ff 07 04 00 00 06
+74 00 00 0b 0c 00 00 0f 00 00 00 0e f0 ff 00 01
+00 00 00 03 e4 ff ff 0f 00 00 00 06 01 00 00 01
+04 00 00 06 84 01 00 01 00 00 00 02 08 00 00 06
+04 00 00 05 08 00 00 09 58 01 00 0c 00 00 00 05
+f6 ff ff 07 48 01 00 0c 60 01 00 01 00 00 00 02
+0c 00 00 06 20 00 00 01 10 00 00 06 0c 00 00 05
+14 00 00 06 10 00 00 05 14 00 00 09 44 01 00 0c
+60 01 00 01 04 00 00 07 18 00 00 06 0c 00 00 05
+18 00 00 08 00 00 00 11 00 00 00 05 00 00 00 12
+60 01 00 01 00 00 00 11 0c 00 00 05 01 00 00 07
+00 00 00 13 58 01 00 0b 84 01 00 01 00 00 00 11
+01 00 00 01 00 00 00 13 1c 00 00 0f 00 00 00 10
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 13 00 00 00 57 68 61 74
+20 69 73 20 79 6f 75 72 20 6e 61 6d 65 3f 0a 07
+00 00 00 48 65 6c 6c 6f 2c 20 02 00 00 00 21 0a
+
+[input]
+# tick  UTF-8 byte
+1000    0x41
+1200    0x6c
+1400    0x69
+1600    0x63
+1800    0x65
+2000    0x0a
+
+[output]
+What is your name?
+Hello, Alice!
+
+[trace: arrivals, handler entry, port reads, shared writes and return]
+1000 IRQ @0x0010 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 arrival=0x41 irq read32[0x0000]
+1006 EX @0x00b0 LDB                PC=0x00b4 ACC=65 SP=0xffe8 irq in[0xfff0]=0x41
+1099 EX @0x012c STBA               PC=0x0130 ACC=65 SP=0xffcc irq write8[0x0164]=65
+1114 EX @0x0140 STWA               PC=0x0144 ACC=1 SP=0xffcc irq write32[0x0160]=1
+1123 EX @0x015c IRET               PC=0x0010 ACC=1 SP=0xffe8 irq
+1200 ID @0x002c JZ 0x0034          PC=0x0030 ACC=1 SP=0xffe8 arrival=0x6c
+1202 IRQ @0x0030 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 irq read32[0x0000]
+1208 EX @0x00b0 LDB                PC=0x00b4 ACC=108 SP=0xffe8 irq in[0xfff0]=0x6c
+1301 EX @0x012c STBA               PC=0x0130 ACC=108 SP=0xffcc irq write8[0x0165]=108
+1316 EX @0x0140 STWA               PC=0x0144 ACC=2 SP=0xffcc irq write32[0x0160]=2
+1325 EX @0x015c IRET               PC=0x0030 ACC=1 SP=0xffe8 irq
+1400 EX @0x0024 LDF [SP+0]         PC=0x0028 ACC=1 SP=0xffe8 arrival=0x69 read32[0xffe8]
+1401 IRQ @0x0028 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 irq read32[0x0000]
+1407 EX @0x00b0 LDB                PC=0x00b4 ACC=105 SP=0xffe8 irq in[0xfff0]=0x69
+1500 EX @0x012c STBA               PC=0x0130 ACC=105 SP=0xffcc irq write8[0x0166]=105
+1515 EX @0x0140 STWA               PC=0x0144 ACC=3 SP=0xffcc irq write32[0x0160]=3
+1524 EX @0x015c IRET               PC=0x0028 ACC=1 SP=0xffe8 irq
+1600 IRQ @0x0020 accept IRQ         PC=0x00ac ACC=0 SP=0xffe8 arrival=0x63 irq read32[0x0000]
+1606 EX @0x00b0 LDB                PC=0x00b4 ACC=99 SP=0xffe8 irq in[0xfff0]=0x63
+1699 EX @0x012c STBA               PC=0x0130 ACC=99 SP=0xffcc irq write8[0x0167]=99
+1714 EX @0x0140 STWA               PC=0x0144 ACC=4 SP=0xffcc irq write32[0x0160]=4
+1723 EX @0x015c IRET               PC=0x0020 ACC=0 SP=0xffe8 irq
+1800 ID @0x0018 LDI 388            PC=0x001c ACC=1 SP=0xffe8 arrival=0x65
+1802 IRQ @0x001c accept IRQ         PC=0x00ac ACC=388 SP=0xffe8 irq read32[0x0000]
+1808 EX @0x00b0 LDB                PC=0x00b4 ACC=101 SP=0xffe8 irq in[0xfff0]=0x65
+1901 EX @0x012c STBA               PC=0x0130 ACC=101 SP=0xffcc irq write8[0x0168]=101
+1916 EX @0x0140 STWA               PC=0x0144 ACC=5 SP=0xffcc irq write32[0x0160]=5
+1925 EX @0x015c IRET               PC=0x001c ACC=388 SP=0xffe8 irq
+2000 EX @0x0010 LDI 1              PC=0x0014 ACC=1 SP=0xffe8 arrival=0x0a
+2001 IRQ @0x0014 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 irq read32[0x0000]
+2007 EX @0x00b0 LDB                PC=0x00b4 ACC=10 SP=0xffe8 irq in[0xfff0]=0x0a
+2058 EX @0x0154 STWA               PC=0x0158 ACC=1 SP=0xffcc irq write32[0x0184]=1
+2064 EX @0x015c IRET               PC=0x0014 ACC=1 SP=0xffe8 irq
+2721 EX @0x0050 HALT               PC=0x0054 ACC=0 SP=0xfff0

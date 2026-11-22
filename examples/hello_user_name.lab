@@ -1,0 +1,32 @@
+buffer name[36];  // Four-byte Pascal length followed by 32 bytes of text.
+buffer ready[4];
+
+@input(byte) {
+    if (1 - load_word(ready)) {
+        if (byte - 10) {
+            let length = load_word(name);
+            if (32 - length) {
+                store_byte(name + 4 + length, byte);
+                store_word(name, length + 1);
+            }
+        } else {
+            store_word(ready, 1);
+        }
+    }
+}
+
+fn print(s) {
+    let length = load_word(s);
+    let address = s + 4;
+    while (length) {
+        put_byte(load_byte(address));
+        address = address + 1;
+        length = length - 1;
+    }
+}
+
+print("What is your name?\n");
+while (1 - load_word(ready)) {}
+print("Hello, ");
+print(name);
+print("!\n");

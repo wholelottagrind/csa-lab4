@@ -128,3 +128,4 @@ java -cp build/lab4.jar MachineKt build/irq-handler.bin --input=examples/irq-han
 | --- | --- |
 | [hello.toml](golden/hello.toml) | Печать строки, байты образа и такт первого вывода. |
 | [irq-handler.toml](golden/irq-handler.toml) | Вызов процедуры из обработчика и возврат к прерванному присваиванию. |
+| [hello_user_name.toml](golden/hello_user_name.toml) | Обработчик собирает до 32 байтов имени в Pascal-строку. На переводе строки ставит флаг, основная программа печатает приветствие. |

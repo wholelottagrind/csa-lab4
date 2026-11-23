@@ -66,10 +66,12 @@ private class Compiler(private val layout: MemoryLayout) {
             }
             functions[function.name] = Label()
         }
-        compileBody(program.body, null, Opcode.HALT)
+        val mainFrameSize = compileBody(program.body, null, Opcode.HALT)
+        var maxCallSize = 0
         for (function in program.functions) {
             bind(functions.getValue(function.name))
-            compileBody(function.body, function.parameter, Opcode.RET)
+            val frameSize = compileBody(function.body, function.parameter, Opcode.RET)
+            maxCallSize = maxOf(maxCallSize, WORD_BYTES + frameSize)
         }
         val handlerAddress = program.inputHandler?.let { handler ->
             val entry = address()
@@ -84,8 +86,11 @@ private class Compiler(private val layout: MemoryLayout) {
             item.label.address = imageSize
             imageSize += item.bytes.size
         }
-        require(imageSize < layout.ramSize) {
-            "Program image leaves no room for the stack or exceeds RAM size"
+        require(imageSize <= layout.ramSize) { "Program image exceeds RAM size" }
+        val availableStack = layout.ramSize - imageSize
+        val requiredStack = mainFrameSize + maxCallSize
+        require(requiredStack <= availableStack) {
+            "Stack needs $requiredStack bytes, only $availableStack available"
         }
         val image = ByteBuffer.allocate(imageSize).order(ByteOrder.LITTLE_ENDIAN)
         val listing = buildString {
@@ -121,7 +126,7 @@ private class Compiler(private val layout: MemoryLayout) {
         return Compilation(image.array(), listing, program.tree())
     }
 
-    private fun compileBody(statements: List<Statement>, parameter: String?, exit: Opcode) {
+    private fun compileBody(statements: List<Statement>, parameter: String?, exit: Opcode): Int {
         val frame = Frame()
         val prologue = operations.size
         emit(Opcode.ADJSP)
@@ -133,6 +138,7 @@ private class Compiler(private val layout: MemoryLayout) {
         operations[prologue] = Operation(Opcode.ADJSP, -frame.size, null)
         emit(Opcode.ADJSP, frame.size)
         emit(exit)
+        return frame.size
     }
 
     private fun compileStatements(statements: List<Statement>, frame: Frame) {

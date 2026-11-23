@@ -77,6 +77,8 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
 
 private enum class Stage { IF, ID, EX, IRQ }
 
+private data class ExecutionResult(val nextPc: Int, val redirect: Boolean)
+
 private data class InterruptContext(val pc: Int, val acc: Int, val address: Int)
 
 class Machine(
@@ -111,12 +113,7 @@ class Machine(
         val action = when (currentStage) {
             Stage.IRQ -> {
                 instructionAddress = pc
-                val handler = memory.readRamWord(INPUT_VECTOR)
-                require(handler in ENTRY..(layout.ramSize - WORD_BYTES) && handler % WORD_BYTES == 0) {
-                    "Invalid input IRQ vector: ${layout.hexAddress(handler)}"
-                }
-                interrupted = InterruptContext(pc, acc, address)
-                pc = handler
+                pc = enterInterrupt(returnPc = pc)
                 "accept IRQ"
             }
             Stage.IF -> {
@@ -133,7 +130,7 @@ class Machine(
                 decoded.disassemble(layout)
             }
             Stage.EX -> {
-                execute(decoded)
+                pc = execute(instructionAddress, decoded).nextPc
                 stage = Stage.IF
                 decoded.disassemble(layout)
             }
@@ -159,7 +156,17 @@ class Machine(
 
     fun output(): ByteArray = memory.output()
 
-    private fun execute(instruction: Instruction) {
+    private fun enterInterrupt(returnPc: Int): Int {
+        val handler = memory.readRamWord(INPUT_VECTOR)
+        require(handler in ENTRY..(layout.ramSize - WORD_BYTES) && handler % WORD_BYTES == 0) {
+            "Invalid input IRQ vector: ${layout.hexAddress(handler)}"
+        }
+        interrupted = InterruptContext(returnPc, acc, address)
+        return handler
+    }
+
+    private fun execute(instructionPc: Int, instruction: Instruction): ExecutionResult {
+        val fallThrough = instructionPc + WORD_BYTES
         val argument = instruction.argument
 
         when (instruction.opcode) {
@@ -174,17 +181,18 @@ class Machine(
             Opcode.ADDF -> acc += memory.readWord(sp + argument)
             Opcode.SUBF -> acc -= memory.readWord(sp + argument)
             Opcode.MULF -> acc *= memory.readWord(sp + argument)
-            Opcode.JMP -> pc = argument
-            Opcode.JZ -> if (acc == 0) pc = argument
+            Opcode.JMP -> return ExecutionResult(argument, redirect = true)
+            Opcode.JZ -> if (acc == 0) return ExecutionResult(argument, redirect = true)
             Opcode.CALL -> {
                 moveStack(-WORD_BYTES)
-                memory.writeWord(sp, pc)
-                pc = argument
+                memory.writeWord(sp, fallThrough)
+                return ExecutionResult(argument, redirect = true)
             }
             Opcode.RET -> {
                 require(sp <= layout.ramSize - WORD_BYTES) { "Return address missing from stack" }
-                pc = memory.readWord(sp)
+                val returnPc = memory.readWord(sp)
                 moveStack(WORD_BYTES)
+                return ExecutionResult(returnPc, redirect = true)
             }
             Opcode.ADJSP -> moveStack(argument)
             Opcode.SETA -> address = acc
@@ -192,12 +200,13 @@ class Machine(
             Opcode.STWA -> memory.writeWord(address, acc)
             Opcode.IRET -> {
                 val saved = checkNotNull(interrupted) { "IRET outside an interrupt handler" }
-                pc = saved.pc
                 acc = saved.acc
                 address = saved.address
                 interrupted = null
+                return ExecutionResult(saved.pc, redirect = true)
             }
         }
+        return ExecutionResult(fallThrough, redirect = false)
     }
 
     private fun moveStack(offset: Int) {

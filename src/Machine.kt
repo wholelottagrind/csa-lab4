@@ -225,10 +225,13 @@ class Machine(
             }
             execute(slot.pc, instruction)
         }
-        val fetching = if (memory.owner == null) pipelineSlot(fetchAddress) { memory.fetchWord(fetchAddress) } else null
+        val fetchFault = fetched?.value?.isFailure == true
+        val fetching = if (!fetchFault && memory.owner == null) {
+            pipelineSlot(fetchAddress) { memory.fetchWord(fetchAddress) }
+        } else null
 
         val (nextPc, flushReason) = when {
-            halted -> checkNotNull(result).nextPc to "halt"
+            halted -> fetchAddress to "halt"
             result?.redirect == true -> result.nextPc to "redirect"
             fetched != null && memory.overwroteInstruction(fetched.pc) -> fetched.pc to "refetch"
             fetching != null -> (fetchAddress + WORD_BYTES) to null
@@ -242,7 +245,11 @@ class Machine(
 
         return buildString {
             append("%4d IF=".format(ticks))
-            if (fetching == null) append("wait") else append("@${layout.hexAddress(fetchAddress)}")
+            when {
+                fetchFault -> append("blocked(CU:fetch-fault)")
+                fetching == null -> append("wait")
+                else -> append("@${layout.hexAddress(fetchAddress)}")
+            }
             append(" ID=${describe(decoding)} EX=${describe(current)}")
             append(" bus=${memory.owner ?: "-"}")
             if (memory.access.isNotEmpty()) append(" ${memory.access}")

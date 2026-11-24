@@ -75,6 +75,7 @@ rg -Fqx '    put_byte((+ a (* b c)))' "$build/expression.bin.ast"
 
 sh "$root/tests/memory.sh" "$build" "$java_cmd"
 sh "$root/tests/stack.sh" "$build" "$java_cmd"
+sh "$root/tests/pipeline.sh" "$build" "$java_cmd"
 sh "$root/tests/irq.sh" "$root" "$build" "$java_cmd"
 sh "$root/tests/irq-handler.sh" "$root" "$build" "$java_cmd"
 diff -u "$root/golden/irq-handler.txt" "$build/irq-handler.txt"
@@ -102,5 +103,5 @@ if [ "${1:-}" = --record ]; then
     cat "$build/hello.txt"
 else
     diff -u "$root/golden/hello.txt" "$build/hello.txt"
-    printf 'Passed: hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds and input IRQ\n'
+    printf 'Passed: hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds, pipeline and input IRQ\n'
 fi

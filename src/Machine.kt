@@ -4,12 +4,19 @@ import java.nio.ByteOrder
 import java.nio.file.Files
 import java.nio.file.Path
 
+enum class ExecutionMode { SEQUENTIAL, PIPELINE }
+
+private enum class Stage { IF, ID, EX, IRQ }
+
 private class Memory(image: ByteArray, private val layout: MemoryLayout, private val input: InputDevice) {
     private val ram = ByteBuffer.allocate(layout.ramSize)
         .order(ByteOrder.LITTLE_ENDIAN)
     private val output = ByteArrayOutputStream()
     var access = ""
         private set
+    var owner: Stage? = null
+        private set
+    private var writtenBytes: IntRange = IntRange.EMPTY
 
     init {
         require(image.size in (ENTRY + WORD_BYTES)..layout.ramSize) {
@@ -18,17 +25,30 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
         ram.put(0, image)
     }
 
+    fun fetchWord(address: Int): Int {
+        claim(Stage.IF)
+        require(address % WORD_BYTES == 0) { "Unaligned instruction address: ${layout.hexAddress(address)}" }
+        return readRamWord(address)
+    }
+
+    fun readVector(): Int {
+        claim(Stage.IRQ)
+        return readRamWord(INPUT_VECTOR)
+    }
+
     fun readWord(address: Int): Int {
+        claim(Stage.EX)
         return if (address == layout.inputPort) readInput(address) else readRamWord(address)
     }
 
-    fun readRamWord(address: Int): Int {
+    private fun readRamWord(address: Int): Int {
         checkWordAddress(address)
         access = "read32[${layout.hexAddress(address)}]"
         return ram.getInt(address)
     }
 
     fun readByte(address: Int): Int {
+        claim(Stage.EX)
         if (address == layout.inputPort) return readInput(address)
         require(address in 0 until layout.ramSize) {
             "Invalid byte address: ${layout.hexAddress(address)}"
@@ -44,13 +64,16 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
     }
 
     fun writeByte(address: Int, value: Int) {
+        claim(Stage.EX)
         require(address in 0 until layout.ramSize) { "Invalid byte address: ${layout.hexAddress(address)}" }
         require(address !in INPUT_VECTOR until ENTRY) { "Input IRQ vector is read-only" }
         ram.put(address, value.toByte())
+        writtenBytes = address..address
         access = "write8[${layout.hexAddress(address)}]=${value and 0xff}"
     }
 
     fun writeWord(address: Int, value: Int) {
+        claim(Stage.EX)
         if (address == layout.outputPort) {
             output.write(value and 0xff)
             access = "out=0x%02x".format(value and 0xff)
@@ -58,15 +81,26 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
             checkWordAddress(address)
             require(address !in INPUT_VECTOR until ENTRY) { "Input IRQ vector is read-only" }
             ram.putInt(address, value)
+            writtenBytes = address until address + WORD_BYTES
             access = "write32[${layout.hexAddress(address)}]=$value"
         }
     }
 
     fun beginTick() {
         access = ""
+        owner = null
+        writtenBytes = IntRange.EMPTY
     }
 
     fun output(): ByteArray = output.toByteArray()
+
+    fun overwroteInstruction(pc: Int): Boolean =
+        !writtenBytes.isEmpty() && writtenBytes.first < pc + WORD_BYTES && pc <= writtenBytes.last
+
+    private fun claim(stage: Stage) {
+        check(owner == null) { "Memory already in use by $owner, requested by $stage" }
+        owner = stage
+    }
 
     private fun checkWordAddress(address: Int) {
         require(address in 0..layout.ramSize - WORD_BYTES) {
@@ -75,7 +109,17 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
     }
 }
 
-private enum class Stage { IF, ID, EX, IRQ }
+// A speculative fetch or decode fault travels with its instruction until EX.
+private data class PipelineSlot<T>(val pc: Int, val value: Result<T>)
+
+private fun <T> pipelineSlot(pc: Int, read: () -> T): PipelineSlot<T> {
+    val value = try {
+        Result.success(read())
+    } catch (error: IllegalArgumentException) {
+        Result.failure(error)
+    }
+    return PipelineSlot(pc, value)
+}
 
 private data class ExecutionResult(val nextPc: Int, val redirect: Boolean)
 
@@ -85,13 +129,16 @@ class Machine(
     image: ByteArray,
     private val layout: MemoryLayout = MemoryLayout.DEFAULT,
     inputEvents: List<InputEvent> = emptyList(),
+    private val mode: ExecutionMode = ExecutionMode.SEQUENTIAL,
 ) {
     private val input = InputDevice(inputEvents)
     private val memory = Memory(image, layout, input)
     private var interrupted: InterruptContext? = null
     private val stackFloor = image.size
     private var stage = Stage.IF
-    private var pc = ENTRY
+    private var fetchPc = ENTRY
+    private var ifId: PipelineSlot<Int>? = null
+    private var idEx: PipelineSlot<Instruction>? = null
     private var sp = layout.ramSize
     private var acc = 0
     private var address = 0
@@ -103,24 +150,35 @@ class Machine(
     var halted = false
         private set
 
+    init {
+        require(mode != ExecutionMode.PIPELINE || inputEvents.isEmpty()) {
+            "Pipeline mode does not yet support an input schedule"
+        }
+    }
+
     fun tick(): String {
         check(!halted) { "Machine has halted" }
         ticks++
         memory.beginTick()
-        val arrivals = input.arrive(ticks)
+        return when (mode) {
+            ExecutionMode.SEQUENTIAL -> tickSequential(input.arrive(ticks))
+            ExecutionMode.PIPELINE -> tickPipeline()
+        }
+    }
+
+    private fun tickSequential(arrivals: String): String {
         val inHandler = interrupted != null
         val currentStage = if (stage == Stage.IF && input.pending && !inHandler) Stage.IRQ else stage
         val action = when (currentStage) {
             Stage.IRQ -> {
-                instructionAddress = pc
-                pc = enterInterrupt(returnPc = pc)
+                instructionAddress = fetchPc
+                fetchPc = enterInterrupt(returnPc = fetchPc)
                 "accept IRQ"
             }
             Stage.IF -> {
-                require(pc % WORD_BYTES == 0) { "Unaligned instruction address: ${layout.hexAddress(pc)}" }
-                instructionAddress = pc
-                instructionWord = memory.readRamWord(pc)
-                pc += WORD_BYTES
+                instructionAddress = fetchPc
+                instructionWord = memory.fetchWord(fetchPc)
+                fetchPc += WORD_BYTES
                 stage = Stage.ID
                 "%08x".format(instructionWord)
             }
@@ -130,7 +188,7 @@ class Machine(
                 decoded.disassemble(layout)
             }
             Stage.EX -> {
-                pc = execute(instructionAddress, decoded).nextPc
+                fetchPc = execute(instructionAddress, decoded).nextPc
                 stage = Stage.IF
                 decoded.disassemble(layout)
             }
@@ -143,7 +201,7 @@ class Machine(
                     currentStage,
                     layout.hexAddress(instructionAddress),
                     action,
-                    layout.hexAddress(pc),
+                    layout.hexAddress(fetchPc),
                     acc,
                     layout.hexAddress(sp),
                 )
@@ -156,8 +214,51 @@ class Machine(
 
     fun output(): ByteArray = memory.output()
 
+    private fun tickPipeline(): String {
+        val fetchAddress = fetchPc
+        val current = idEx
+        val fetched = ifId
+        val decoding = fetched?.let { pipelineSlot(it.pc) { Instruction.decode(it.value.getOrThrow()) } }
+        val result = current?.let { slot ->
+            val instruction = slot.value.getOrElse { error ->
+                throw IllegalArgumentException("Instruction at ${layout.hexAddress(slot.pc)}: ${error.message}", error)
+            }
+            execute(slot.pc, instruction)
+        }
+        val fetching = if (memory.owner == null) pipelineSlot(fetchAddress) { memory.fetchWord(fetchAddress) } else null
+
+        val (nextPc, flushReason) = when {
+            halted -> checkNotNull(result).nextPc to "halt"
+            result?.redirect == true -> result.nextPc to "redirect"
+            fetched != null && memory.overwroteInstruction(fetched.pc) -> fetched.pc to "refetch"
+            fetching != null -> (fetchAddress + WORD_BYTES) to null
+            else -> fetchAddress to null
+        }
+
+        // Both stage registers latch their new inputs on the same edge.
+        ifId = if (flushReason == null) fetching else null
+        idEx = if (flushReason == null) decoding else null
+        fetchPc = nextPc
+
+        return buildString {
+            append("%4d IF=".format(ticks))
+            if (fetching == null) append("wait") else append("@${layout.hexAddress(fetchAddress)}")
+            append(" ID=${describe(decoding)} EX=${describe(current)}")
+            append(" bus=${memory.owner ?: "-"}")
+            if (memory.access.isNotEmpty()) append(" ${memory.access}")
+            if (flushReason != null) append(" flush=$flushReason IF/ID=- ID/EX=-")
+            append(" PC=${layout.hexAddress(fetchPc)} ACC=$acc SP=${layout.hexAddress(sp)}")
+        }
+    }
+
+    private fun describe(slot: PipelineSlot<Instruction>?): String {
+        if (slot == null) return "-"
+        val action = slot.value.getOrNull()?.disassemble(layout) ?: "fault"
+        return "@${layout.hexAddress(slot.pc)} $action"
+    }
+
     private fun enterInterrupt(returnPc: Int): Int {
-        val handler = memory.readRamWord(INPUT_VECTOR)
+        val handler = memory.readVector()
         require(handler in ENTRY..(layout.ramSize - WORD_BYTES) && handler % WORD_BYTES == 0) {
             "Invalid input IRQ vector: ${layout.hexAddress(handler)}"
         }
@@ -221,10 +322,17 @@ class Machine(
 fun main(args: Array<String>) {
     val (inputOptions, remaining) = args.partition { it.startsWith("--input=") }
     require(inputOptions.size <= 1) { "Specify --input only once" }
-    val (layout, positional) = parseMemoryOption(remaining.toTypedArray())
+    val (modeOptions, other) = remaining.partition { it.startsWith("--mode=") }
+    require(modeOptions.size <= 1) { "Specify --mode only once" }
+    val mode = when (val name = modeOptions.singleOrNull()?.substringAfter('=')) {
+        null, "sequential" -> ExecutionMode.SEQUENTIAL
+        "pipeline" -> ExecutionMode.PIPELINE
+        else -> throw IllegalArgumentException("Unknown execution mode: $name")
+    }
+    val (layout, positional) = parseMemoryOption(other.toTypedArray())
 
     require(positional.size in 1..2) {
-        "Usage: MachineKt IMAGE [MAX_TICKS] [--memory-size=BYTES] [--input=FILE]"
+        "Usage: MachineKt IMAGE [MAX_TICKS] [--memory-size=BYTES] [--input=FILE] [--mode=sequential|pipeline]"
     }
 
     val maxTicks = positional.getOrNull(1)?.toInt() ?: 10_000
@@ -233,6 +341,7 @@ fun main(args: Array<String>) {
     val machine = Machine(
         image = Files.readAllBytes(Path.of(positional[0])),
         layout = layout,
+        mode = mode,
         inputEvents = inputOptions.singleOrNull()?.let {
             readInputSchedule(Path.of(it.substringAfter('=')))
         }.orEmpty(),

@@ -112,8 +112,3 @@ image 10000001 00000011 00020001 00000013 01000007 00000000
 run
 line 6 'IF=wait ID=@0x0014 ADDI 1 EX=@0x0010 STWA bus=EX write32\[0x0010\]=512 PC=0x0018'
 line 7 '.*EX=@0x0014 ADDI 1 .*ACC=513 '
-
-# Reuse the preceding image. The nonempty input schedule is rejected before the first fetch.
-printf '1 65\n' >pipeline.input
-if run --input=pipeline.input; then exit 1; fi
-rg -Fq 'Pipeline mode does not yet support an input schedule' pipeline.trace

@@ -13,7 +13,7 @@ image 05000001 02000007 00000000
 run
 line 3 'IF=@0x000c ID=@0x0008 ADDI 2 EX=@0x0004 LDI 5 .*ACC=5 '
 line 4 '.*EX=@0x0008 ADDI 2 .*ACC=7 '
-line 5 '.*EX=@0x000c HALT .*flush=halt .*ACC=7 '
+line 5 'IF=@0x0014 .*EX=@0x000c HALT .*flush=halt .*PC=0x0014 ACC=7 '
 test "$(wc -l <pipeline.trace)" -eq 5
 test "$(rg -c ' EX=@' pipeline.trace)" -eq 3
 
@@ -72,14 +72,18 @@ rg -q 'EX=@0x001c RET bus=EX read32\[0xffec\] flush=redirect .*PC=0x000c' pipeli
 # Invalid opcode behind JMP, then an invalid speculative fetch behind the last HALT.
 image 0c00000b 000000ff 00000000
 run --memory-size=16
-line 3 '.*ID=@0x08 fault EX=@0x04 JMP 0x0c .*flush=redirect'
-line 6 '.*ID=@0x10 fault EX=@0x0c HALT .*flush=halt'
+line 3 'IF=@0x0c ID=@0x08 fault EX=@0x04 JMP 0x0c .*flush=redirect'
+line 5 'IF=@0x10 ID=@0x0c HALT EX=- bus=IF PC=0x14 '
+line 6 'IF=blocked\(CU:fetch-fault\) ID=@0x10 fault EX=@0x0c HALT bus=- flush=halt IF/ID=- ID/EX=- PC=0x14 '
+test "$(wc -l <pipeline.trace)" -eq 6
 
 # 0x0004  JMP 0x0005
 # The unaligned target causes a fetch fault that reaches EX two ticks later.
 image 0500000b
 if run; then exit 1; fi
-line 5 '.*ID=@0x0005 fault EX=- '
+line 4 'IF=@0x0005 ID=- EX=- bus=IF PC=0x0009 '
+line 5 'IF=blocked\(CU:fetch-fault\) ID=@0x0005 fault EX=- bus=- PC=0x0009 '
+test "$(rg -c '^ *[0-9]+ IF=' pipeline.trace)" -eq 5
 rg -Fq 'Instruction at 0x0005: Unaligned instruction address: 0x0005' pipeline.trace
 
 # Invalid opcode 0xff. The first instruction causes a decode fault that reaches EX.

@@ -150,19 +150,14 @@ class Machine(
     var halted = false
         private set
 
-    init {
-        require(mode != ExecutionMode.PIPELINE || inputEvents.isEmpty()) {
-            "Pipeline mode does not yet support an input schedule"
-        }
-    }
-
     fun tick(): String {
         check(!halted) { "Machine has halted" }
         ticks++
         memory.beginTick()
+        val arrivals = input.arrive(ticks)
         return when (mode) {
-            ExecutionMode.SEQUENTIAL -> tickSequential(input.arrive(ticks))
-            ExecutionMode.PIPELINE -> tickPipeline()
+            ExecutionMode.SEQUENTIAL -> tickSequential(arrivals)
+            ExecutionMode.PIPELINE -> tickPipeline(arrivals)
         }
     }
 
@@ -214,10 +209,11 @@ class Machine(
 
     fun output(): ByteArray = memory.output()
 
-    private fun tickPipeline(): String {
+    private fun tickPipeline(arrivals: String): String {
         val fetchAddress = fetchPc
         val current = idEx
         val fetched = ifId
+        val inHandler = interrupted != null
         val decoding = fetched?.let { pipelineSlot(it.pc) { Instruction.decode(it.value.getOrThrow()) } }
         val result = current?.let { slot ->
             val instruction = slot.value.getOrElse { error ->
@@ -225,13 +221,19 @@ class Machine(
             }
             execute(slot.pc, instruction)
         }
+        // EX may consume the last byte, re-enable IRQs on IRET, or halt.
+        val irq = !halted && interrupted == null && input.pending
         val fetchFault = fetched?.value?.isFailure == true
-        val fetching = if (!fetchFault && memory.owner == null) {
+        val fetching = if (!irq && !fetchFault && memory.owner == null) {
             pipelineSlot(fetchAddress) { memory.fetchWord(fetchAddress) }
         } else null
 
+        val returnPc = fetched?.pc ?: fetchAddress
         val (nextPc, flushReason) = when {
             halted -> fetchAddress to "halt"
+            // Both slots are flushed. The pending byte keeps IRQ asserted for the vector read.
+            irq && result != null -> result.nextPc to "irq"
+            irq -> enterInterrupt(returnPc) to "irq"
             result?.redirect == true -> result.nextPc to "redirect"
             fetched != null && memory.overwroteInstruction(fetched.pc) -> fetched.pc to "refetch"
             fetching != null -> (fetchAddress + WORD_BYTES) to null
@@ -246,6 +248,7 @@ class Machine(
         return buildString {
             append("%4d IF=".format(ticks))
             when {
+                irq -> append("blocked(CU:irq)")
                 fetchFault -> append("blocked(CU:fetch-fault)")
                 fetching == null -> append("wait")
                 else -> append("@${layout.hexAddress(fetchAddress)}")
@@ -255,6 +258,9 @@ class Machine(
             if (memory.access.isNotEmpty()) append(" ${memory.access}")
             if (flushReason != null) append(" flush=$flushReason IF/ID=- ID/EX=-")
             append(" PC=${layout.hexAddress(fetchPc)} ACC=$acc SP=${layout.hexAddress(sp)}")
+            append(arrivals)
+            if (memory.owner == Stage.IRQ) append(" accept IRQ return=${layout.hexAddress(returnPc)}")
+            if (inHandler) append(" irq")
         }
     }
 

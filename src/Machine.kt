@@ -142,7 +142,7 @@ class Machine(
     private var sp = layout.ramSize
     private var acc = 0
     private var address = 0
-    private var instructionAddress = ENTRY
+    private var stagePc = ENTRY
     private var instructionWord = 0
     private var decoded = Instruction(Opcode.HALT)
     var ticks = 0
@@ -171,12 +171,12 @@ class Machine(
         val currentStage = if (stage == Stage.IF && input.pending && !inHandler) Stage.IRQ else stage
         val action = when (currentStage) {
             Stage.IRQ -> {
-                instructionAddress = fetchPc
+                stagePc = fetchPc
                 fetchPc = enterInterrupt(returnPc = fetchPc)
                 "accept IRQ"
             }
             Stage.IF -> {
-                instructionAddress = fetchPc
+                stagePc = fetchPc
                 instructionWord = memory.fetchWord(fetchPc)
                 fetchPc += WORD_BYTES
                 stage = Stage.ID
@@ -188,7 +188,7 @@ class Machine(
                 decoded.disassemble(layout)
             }
             Stage.EX -> {
-                fetchPc = execute(instructionAddress, decoded).nextPc
+                fetchPc = execute(stagePc, decoded).nextPc
                 stage = Stage.IF
                 decoded.disassemble(layout)
             }
@@ -199,7 +199,7 @@ class Machine(
                 "%4d %s @%s %-18s PC=%s ACC=%d SP=%s".format(
                     ticks,
                     currentStage,
-                    layout.hexAddress(instructionAddress),
+                    layout.hexAddress(stagePc),
                     action,
                     layout.hexAddress(fetchPc),
                     acc,

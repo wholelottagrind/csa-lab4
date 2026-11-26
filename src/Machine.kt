@@ -129,7 +129,7 @@ class Machine(
     image: ByteArray,
     private val layout: MemoryLayout = MemoryLayout.DEFAULT,
     inputEvents: List<InputEvent> = emptyList(),
-    private val mode: ExecutionMode = ExecutionMode.SEQUENTIAL,
+    private val mode: ExecutionMode = ExecutionMode.PIPELINE,
 ) {
     private val input = InputDevice(inputEvents)
     private val memory = Memory(image, layout, input)
@@ -341,8 +341,8 @@ fun main(args: Array<String>) {
     val (modeOptions, other) = remaining.partition { it.startsWith("--mode=") }
     require(modeOptions.size <= 1) { "Specify --mode only once" }
     val mode = when (val name = modeOptions.singleOrNull()?.substringAfter('=')) {
-        null, "sequential" -> ExecutionMode.SEQUENTIAL
-        "pipeline" -> ExecutionMode.PIPELINE
+        "sequential" -> ExecutionMode.SEQUENTIAL
+        null, "pipeline" -> ExecutionMode.PIPELINE
         else -> throw IllegalArgumentException("Unknown execution mode: $name")
     }
     val (stats, memoryArgs) = other.partition { it == "--stats" }

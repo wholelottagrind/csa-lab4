@@ -18,47 +18,11 @@ case ${1:-} in
 esac
 
 kotlinc "$root"/src/*.kt -Werror -jvm-target 17 -include-runtime -d "$build/lab4.jar"
-"$java_cmd" -cp "$build/lab4.jar" CompilerKt "$root/examples/hello.lab" "$build/hello.bin"
-"$java_cmd" -cp "$build/lab4.jar" MachineKt "$build/hello.bin" > "$build/hello.out" 2> "$build/hello.trace"
-printf 'Hello, world!\n' > "$build/expected.out"
-cmp "$build/expected.out" "$build/hello.out"
-
-for memory_size in 4096 0x20000; do
-    "$java_cmd" -cp "$build/lab4.jar" CompilerKt "$root/examples/hello.lab" "$build/resized.bin" \
-        --memory-size="$memory_size"
-    "$java_cmd" -cp "$build/lab4.jar" MachineKt "$build/resized.bin" --memory-size="$memory_size" \
-        > "$build/resized.out" 2> "$build/resized.trace"
-    cmp "$build/expected.out" "$build/resized.out"
-done
-rg -Fq '0x00004 - ' "$build/resized.bin.lst"
-rg -Fq 'ST 0x20004' "$build/resized.bin.lst"
-rg -Fq '@0x00004' "$build/resized.trace"
-rg -Fq 'SP=0x20000' "$build/resized.trace"
-rg -q 'ST 0x20004 .*out=0x48' "$build/resized.trace"
-
-if "$java_cmd" -cp "$build/lab4.jar" CompilerKt "$root/examples/hello.lab" "$build/small.bin" \
-    --memory-size=128 2> "$build/small-compile.log"; then
-    printf 'Compiler accepted an image that exceeds RAM\n' >&2
-    exit 1
-fi
-rg -Fq 'Program image exceeds RAM size' "$build/small-compile.log"
-if "$java_cmd" -cp "$build/lab4.jar" MachineKt "$build/hello.bin" --memory-size=128 \
-    2> "$build/small-machine.log"; then
-    printf 'Machine accepted an image that exceeds RAM\n' >&2
-    exit 1
-fi
-rg -Fq 'Invalid image size' "$build/small-machine.log"
-
-first_output_tick=$(awk '/ out=/{print $1; exit}' "$build/hello.trace")
-"$java_cmd" -cp "$build/lab4.jar" MachineKt "$build/hello.bin" "$((first_output_tick - 1))" \
-    > "$build/paused.out" 2> "$build/paused.trace"
-test ! -s "$build/paused.out"
-rg -qx "Paused after $((first_output_tick - 1)) ticks" "$build/paused.trace"
-"$java_cmd" -cp "$build/lab4.jar" MachineKt "$build/hello.bin" "$first_output_tick" \
-    > "$build/paused.out" 2> "$build/paused.trace"
-printf H > "$build/expected-first.out"
-cmp "$build/expected-first.out" "$build/paused.out"
-
+cd "$build"
+mkdir sequential pipeline
+. "$root/tests/model.sh"
+compile() { "$java_cmd" -cp lab4.jar CompilerKt "$@"; }
+compile "$root/examples/hello.lab" hello.bin
 cat > "$build/expression.lab" <<'SOURCE'
 let a = 45;
 let b = 2;
@@ -66,23 +30,66 @@ let c = 10;
 put_byte(a + b * c);
 put_byte(70 - b);
 SOURCE
-"$java_cmd" -cp "$build/lab4.jar" CompilerKt "$build/expression.lab" "$build/expression.bin"
-"$java_cmd" -cp "$build/lab4.jar" MachineKt "$build/expression.bin" \
-    > "$build/expression.out" 2> "$build/expression.trace"
-printf AD > "$build/expected-expression.out"
-cmp "$build/expected-expression.out" "$build/expression.out"
-rg -Fqx '    put_byte((+ a (* b c)))' "$build/expression.bin.ast"
+compile expression.lab expression.bin
+rg -Fqx '    put_byte((+ a (* b c)))' expression.bin.ast
+printf 'Hello, world!\n' >expected.out
+printf AD >expected-expression.out
+printf H >expected-first.out
 
-sh "$root/tests/memory.sh" "$build" "$java_cmd"
-sh "$root/tests/stack.sh" "$build" "$java_cmd"
+for mode in sequential pipeline; do
+    run_model "$mode" expression
+    cmp expected-expression.out "$mode/expression.out"
+    run_model "$mode" hello
+    cmp expected.out "$mode/hello.out"
+    first_output_tick=$(awk '/ out=/{print $1; exit}' "$mode/hello.trace")
+    for limit in "$((first_output_tick - 1))" "$first_output_tick"; do
+        "$java_cmd" -cp lab4.jar MachineKt hello.bin "$limit" "--mode=$mode" \
+            >"$mode/paused.out" 2>"$mode/paused.trace"
+        rg -qx "Paused after $limit ticks" "$mode/paused.trace"
+        test "$(awk '/^ *[0-9]+ /{last=$1} END{print last}' "$mode/paused.trace")" -eq "$limit"
+        if [ "$limit" -eq "$first_output_tick" ]; then
+            cmp expected-first.out "$mode/paused.out"
+        else
+            test ! -s "$mode/paused.out"
+        fi
+    done
+    if "$java_cmd" -cp lab4.jar MachineKt hello.bin "--mode=$mode" --memory-size=128 2>"$mode/small.trace"; then exit 1; fi
+    rg -Fq 'Invalid image size' "$mode/small.trace"
+done
+
+for memory_size in 4096 0x20000; do
+    compile "$root/examples/hello.lab" resized.bin --memory-size="$memory_size"
+    for mode in sequential pipeline; do
+        run_model "$mode" resized --memory-size="$memory_size"
+        cmp expected.out "$mode/resized.out"
+    done
+done
+rg -Fq '0x00004 - ' resized.bin.lst
+rg -Fq 'ST 0x20004' resized.bin.lst
+for mode in sequential pipeline; do
+    rg -Fq '@0x00004' "$mode/resized.trace"
+    rg -Fq 'SP=0x20000' "$mode/resized.trace"
+    rg -q 'ST 0x20004 .*out=0x48' "$mode/resized.trace"
+done
+if compile "$root/examples/hello.lab" small.bin --memory-size=128 2>small-compile.log; then exit 1; fi
+rg -Fq 'Program image exceeds RAM size' small-compile.log
+
+sh "$root/tests/memory.sh" "$build" "$java_cmd" "$root"
+sh "$root/tests/stack.sh" "$build" "$java_cmd" "$root"
 sh "$root/tests/pipeline.sh" "$build" "$java_cmd"
 sh "$root/tests/pipeline-irq.sh" "$build" "$java_cmd"
-sh "$root/tests/irq.sh" "$root" "$build" "$java_cmd"
+xxd -r "$root/examples/irq.hex" irq.bin
+for mode in sequential pipeline; do
+    sh "$root/tests/irq.sh" "$root" "$build" "$java_cmd" "$mode"
+done
 sh "$root/tests/irq-handler.sh" "$root" "$build" "$java_cmd"
 diff -u "$root/golden/irq-handler.txt" "$build/irq-handler.txt"
 sh "$root/tests/hello_user_name.sh" "$root" "$build" "$java_cmd"
 diff -u "$root/golden/hello_user_name.txt" "$build/hello_user_name.txt"
 
+sed -n '1,3p;28,30p;325p' pipeline/hello.trace >pipeline/hello.golden
+diff -u "$root/golden/hello.pipeline.trace" pipeline/hello.golden
+first_output_tick=$(awk '/ out=/{print $1; exit}' sequential/hello.trace)
 {
     printf '[source]\n'
     cat "$root/examples/hello.lab"
@@ -94,15 +101,15 @@ diff -u "$root/golden/hello_user_name.txt" "$build/hello_user_name.txt"
     od -An -v -tx1 "$build/hello.bin" | awk 'NF { $1 = $1; print }'
     printf '\n[input]\n[]\n'
     printf '\n[output]\n'
-    cat "$build/hello.out"
+    cat sequential/hello.out
     printf '\n[trace: entry, first byte and halt]\n'
-    sed -n "1,12p;$((first_output_tick - 5)),${first_output_tick}p" "$build/hello.trace"
-    tail -n 9 "$build/hello.trace"
+    sed -n "1,12p;$((first_output_tick - 5)),${first_output_tick}p" sequential/hello.trace
+    tail -n 9 sequential/hello.trace
 } > "$build/hello.txt"
 
 if [ "${1:-}" = --record ]; then
     cat "$build/hello.txt"
 else
     diff -u "$root/golden/hello.txt" "$build/hello.txt"
-    printf 'Passed: hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds, pipeline and input IRQ\n'
+    printf 'Passed in sequential and pipeline modes: hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds, pipeline and input IRQ\n'
 fi

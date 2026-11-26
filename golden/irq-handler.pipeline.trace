@@ -1,0 +1,5 @@
+  10 IF=blocked(CU:irq) ID=@0x001c ADJSP 4 EX=@0x0018 ST 0xfff4 bus=EX out=0x21 flush=irq IF/ID=- ID/EX=- PC=0x001c ACC=33 SP=0xffec arrival=0x41
+  11 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x003c ACC=33 SP=0xffec accept IRQ return=0x001c
+  30 IF=wait ID=@0x0034 ADJSP 4 EX=@0x0030 ST 0xfff4 bus=EX out=0x41 PC=0x0038 ACC=65 SP=0xffe0 irq
+  37 IF=@0x0060 ID=@0x005c HALT EX=@0x0058 IRET bus=IF read32[0x0060] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=33 SP=0xffec irq
+  41 IF=@0x0028 ID=@0x0024 ADJSP -4 EX=@0x0020 HALT bus=IF read32[0x0028] flush=halt IF/ID=- ID/EX=- PC=0x0028 ACC=33 SP=0xfff0

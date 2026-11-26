@@ -3,7 +3,7 @@ set -eu
 cd "$1"
 java_cmd=$2
 compile() { "$java_cmd" -cp lab4.jar CompilerKt memory.lab memory.bin "$@"; }
-run() { "$java_cmd" -cp lab4.jar MachineKt memory.bin "$@" >memory.out 2>memory.trace; }
+. "$3/tests/model.sh"
 
 cat >memory.lab <<'SOURCE'
 buffer prefix[1];
@@ -21,24 +21,32 @@ put_byte(load_byte(suffix));
 if (load_word(value) - 0x44434241) { put_byte(63); }
 SOURCE
 compile
-run
-printf '<ABCD>' >expected
-cmp expected memory.out
-rg -q 'STWA .*write32\[0x[0-9a-f]*[159d]\]' memory.trace
+for mode in sequential pipeline; do
+    run_model "$mode" memory
+    printf '<ABCD>' >expected
+    cmp expected "$mode/memory.out"
+    rg -q 'STWA .*write32\[0x[0-9a-f]*[159d]\]' "$mode/memory.trace"
+done
 
 for operation in 'put_byte(load_word(253));' 'store_word(253, 0);'; do
     printf '%s\n' "$operation" >memory.lab
     compile --memory-size=256
-    if run --memory-size=256; then exit 1; fi
-    rg -Fq 'Invalid word address: 0x0fd' memory.trace
+    for mode in sequential pipeline; do
+        if run_model "$mode" memory --memory-size=256; then exit 1; fi
+        rg -Fq 'Invalid word address: 0x0fd' "$mode/memory.trace"
+    done
 done
 
 printf 'store_word(3, 0);\n' >memory.lab
 compile
-if run; then exit 1; fi
-rg -Fq 'Input IRQ vector is read-only' memory.trace
+for mode in sequential pipeline; do
+    if run_model "$mode" memory; then exit 1; fi
+    rg -Fq 'Input IRQ vector is read-only' "$mode/memory.trace"
+done
 
 # Jump to byte 5, inside the JMP instruction.
 printf '000000000500000b' | xxd -r -p >memory.bin
-if run; then exit 1; fi
-rg -Fq 'Unaligned instruction address: 0x0005' memory.trace
+for mode in sequential pipeline; do
+    if run_model "$mode" memory; then exit 1; fi
+    rg -Fq 'Unaligned instruction address: 0x0005' "$mode/memory.trace"
+done

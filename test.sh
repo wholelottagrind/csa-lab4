@@ -107,9 +107,11 @@ first_output_tick=$(awk '/ out=/{print $1; exit}' sequential/hello.trace)
     tail -n 9 sequential/hello.trace
 } > "$build/hello.txt"
 
+sh "$root/tests/stats.sh" "$root" "$build" "$java_cmd"
+
 if [ "${1:-}" = --record ]; then
     cat "$build/hello.txt"
 else
     diff -u "$root/golden/hello.txt" "$build/hello.txt"
-    printf 'Passed in sequential and pipeline modes: hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds, pipeline and input IRQ\n'
+    printf 'Passed in sequential and pipeline modes: hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds, pipeline, input IRQ and execution statistics\n'
 fi

@@ -147,6 +147,8 @@ class Machine(
     private var decoded = Instruction(Opcode.HALT)
     var ticks = 0
         private set
+    var retired = 0
+        private set
     var halted = false
         private set
 
@@ -184,6 +186,7 @@ class Machine(
             }
             Stage.EX -> {
                 fetchPc = execute(stagePc, decoded).nextPc
+                retired++
                 stage = Stage.IF
                 decoded.disassemble(layout)
             }
@@ -219,7 +222,7 @@ class Machine(
             val instruction = slot.value.getOrElse { error ->
                 throw IllegalArgumentException("Instruction at ${layout.hexAddress(slot.pc)}: ${error.message}", error)
             }
-            execute(slot.pc, instruction)
+            execute(slot.pc, instruction).also { retired++ }
         }
         // EX may consume the last byte, re-enable IRQs on IRET, or halt.
         val irq = !halted && interrupted == null && input.pending
@@ -342,10 +345,12 @@ fun main(args: Array<String>) {
         "pipeline" -> ExecutionMode.PIPELINE
         else -> throw IllegalArgumentException("Unknown execution mode: $name")
     }
-    val (layout, positional) = parseMemoryOption(other.toTypedArray())
+    val (stats, memoryArgs) = other.partition { it == "--stats" }
+    require(stats.size <= 1) { "Specify --stats only once" }
+    val (layout, positional) = parseMemoryOption(memoryArgs.toTypedArray())
 
     require(positional.size in 1..2) {
-        "Usage: MachineKt IMAGE [MAX_TICKS] [--memory-size=BYTES] [--input=FILE] [--mode=sequential|pipeline]"
+        "Usage: MachineKt IMAGE [MAX_TICKS] [--memory-size=BYTES] [--input=FILE] [--mode=sequential|pipeline] [--stats]"
     }
 
     val maxTicks = positional.getOrNull(1)?.toInt() ?: 10_000
@@ -364,6 +369,8 @@ fun main(args: Array<String>) {
         System.err.println(machine.tick())
     }
     if (!machine.halted) System.err.println("Paused after ${machine.ticks} ticks")
+
+    if (stats.isNotEmpty()) System.err.println("ticks=${machine.ticks} retired=${machine.retired}")
 
     System.out.write(machine.output())
     System.out.flush()

@@ -1,0 +1,7 @@
+let n = 11;
+let sum = 0;
+while (n) {
+    sum = sum + n;
+    n = n - 1;
+}
+put_byte(sum);

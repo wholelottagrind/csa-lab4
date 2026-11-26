@@ -1,4 +1,4 @@
-"""Run every example and compare the result with its golden TOML.
+"""Run every example in both modes and compare the result with its golden TOML.
 
 python3 test.py                 check all goldens
 python3 test.py --record NAME   print the current result for golden/NAME.toml
@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent
 EXAMPLES = ROOT / "examples"
 GOLDEN = ROOT / "golden"
 
-Mode = Literal["sequential"]
-MODES: tuple[Mode, ...] = ("sequential",)
+Mode = Literal["sequential", "pipeline"]
+MODES: tuple[Mode, ...] = ("sequential", "pipeline")
 Golden = dict[str, str | dict[str, str]]
 
 _build = TemporaryDirectory(prefix="lab4-")
@@ -34,8 +34,12 @@ if "JAVA_HOME" not in ENV and Path("/usr/libexec/java_home").is_file():
     ENV["JAVA_HOME"] = subprocess.check_output(["/usr/libexec/java_home", "-v", "17"], text=True).strip()
 JAVA = str(Path(ENV["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in ENV else "java"
 
+PIPELINE_IRQ_IO = r"arrival=|accept IRQ| in\[| out=|EX=@\S+ (IRET|HALT) "
 EVENTS = {
     ("hello", "sequential"): r" out=|EX @\S+ HALT ",
+    ("hello", "pipeline"): r" out=|flush=halt",
+    ("hello_user_name", "pipeline"): r"arrival=|accept IRQ| in\[|EX=@\S+ (IRET|HALT) ",
+    ("irq-handler", "pipeline"): PIPELINE_IRQ_IO,
     ("hello_user_name", "sequential"): r"arrival=|accept IRQ| in\[|EX .* (STBA|STWA|IRET|HALT) ",
     ("irq-handler", "sequential"): r"accept IRQ|in\[|out=|EX @\S+ (ADDI|CALL|RET|IRET|STF|HALT) ",
 }
@@ -62,7 +66,7 @@ def java(main: str, *args: str | Path) -> subprocess.CompletedProcess[bytes]:
 
 
 def run(name: str, image: Path, mode: Mode, input_path: Path | None) -> dict[str, str]:
-    args = ["10000"]
+    args = [f"--mode={mode}", "10000"]
     if input_path is not None:
         args.append(f"--input={input_path}")
     result = java("MachineKt", image, *args)

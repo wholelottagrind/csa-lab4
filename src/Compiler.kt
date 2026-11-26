@@ -35,8 +35,7 @@ private class Frame {
         return allocate().also { locals[name] = it }
     }
 
-    fun offset(name: String): Int =
-        requireNotNull(locals[name]) { "Unknown variable: $name" }
+    fun offset(name: String): Int = requireNotNull(locals[name]) { "Unknown variable: $name" }
 
     fun contains(name: String): Boolean = name in locals
 
@@ -208,8 +207,11 @@ private class Compiler(private val layout: MemoryLayout) {
             }
             is Expression.Variable -> {
                 val buffer = buffers[value.name]
-                if (buffer != null && !frame.contains(value.name)) emit(Opcode.LDI, target = buffer)
-                else emit(Opcode.LDF, frame.offset(value.name))
+                if (buffer != null && !frame.contains(value.name)) {
+                    emit(Opcode.LDI, target = buffer)
+                } else {
+                    emit(Opcode.LDF, frame.offset(value.name))
+                }
             }
             is Expression.Binary -> binary(value, frame)
             is Expression.Call -> {
@@ -260,14 +262,12 @@ private class Compiler(private val layout: MemoryLayout) {
         }
     }
 
-    private fun staticData(bytes: ByteArray): Label =
-        Label().also { data += Data(it, bytes) }
+    private fun staticData(bytes: ByteArray): Label = Label().also { data += Data(it, bytes) }
 
-    private fun word(value: Int): ByteArray =
-        ByteBuffer.allocate(WORD_BYTES)
-            .order(ByteOrder.LITTLE_ENDIAN)
-            .putInt(value)
-            .array()
+    private fun word(value: Int): ByteArray = ByteBuffer.allocate(WORD_BYTES)
+        .order(ByteOrder.LITTLE_ENDIAN)
+        .putInt(value)
+        .array()
 
     private fun address(): Int = ENTRY + operations.size * WORD_BYTES
 
@@ -295,7 +295,7 @@ fun main(args: Array<String>) {
     val (source, image) = positional
     val result = compile(
         source = Files.readString(Path.of(source)),
-        layout = layout
+        layout = layout,
     )
 
     Files.write(Path.of(image), result.image)

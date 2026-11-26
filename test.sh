@@ -57,6 +57,15 @@ for mode in sequential pipeline; do
     rg -Fq 'Invalid image size' "$mode/small.trace"
 done
 
+"$java_cmd" -cp lab4.jar MachineKt hello.bin >default.out 2>default.trace
+cmp pipeline/hello.out default.out
+cmp pipeline/hello.trace default.trace
+
+if "$java_cmd" -cp lab4.jar MachineKt hello.bin --mode=unknown 2>mode.err; then exit 1; fi
+rg -Fq 'Unknown execution mode: unknown' mode.err
+if "$java_cmd" -cp lab4.jar MachineKt hello.bin --mode=sequential --mode=pipeline 2>mode.err; then exit 1; fi
+rg -Fq 'Specify --mode only once' mode.err
+
 for memory_size in 4096 0x20000; do
     compile "$root/examples/hello.lab" resized.bin --memory-size="$memory_size"
     for mode in sequential pipeline; do

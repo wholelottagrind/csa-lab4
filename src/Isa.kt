@@ -18,7 +18,8 @@ enum class Opcode(val code: Int, val operand: Operand = Operand.NONE) {
     IRET(0x10),
     SETA(0x11),
     STBA(0x12),
-    STWA(0x13);
+    STWA(0x13),
+    ;
 
     companion object {
         val byCode: Map<Int, Opcode> = entries.associateBy { it.code }

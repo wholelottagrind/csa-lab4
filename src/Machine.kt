@@ -94,8 +94,7 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
 
     fun output(): ByteArray = output.toByteArray()
 
-    fun overwroteInstruction(pc: Int): Boolean =
-        !writtenBytes.isEmpty() && writtenBytes.first < pc + WORD_BYTES && pc <= writtenBytes.last
+    fun overwroteInstruction(pc: Int): Boolean = !writtenBytes.isEmpty() && writtenBytes.first < pc + WORD_BYTES && pc <= writtenBytes.last
 
     private fun claim(stage: Stage) {
         check(owner == null) { "Memory already in use by $owner, requested by $stage" }
@@ -202,7 +201,7 @@ class Machine(
                     layout.hexAddress(fetchPc),
                     acc,
                     layout.hexAddress(sp),
-                )
+                ),
             )
             append(arrivals)
             if (currentStage == Stage.IRQ || inHandler) append(" irq")
@@ -229,7 +228,9 @@ class Machine(
         val fetchFault = fetched?.value?.isFailure == true
         val fetching = if (!irq && !fetchFault && memory.owner == null) {
             pipelineSlot(fetchAddress) { memory.fetchWord(fetchAddress) }
-        } else null
+        } else {
+            null
+        }
 
         val returnPc = fetched?.pc ?: fetchAddress
         val (nextPc, flushReason) = when {

@@ -133,19 +133,19 @@ program
 0x0118 - 06000018 - STF [SP+24]
 0x011c - 0500000c - LDF [SP+12]
 0x0120 - 08000018 - ADDF [SP+24]
-0x0124 - 11000000 - SETA
+0x0124 - 11000000 - SETAR
 0x0128 - 05000000 - LDF [SP+0]
-0x012c - 12000000 - STBA
+0x012c - 12000000 - STBAR
 0x0130 - 01000160 - LDI 352
-0x0134 - 11000000 - SETA
+0x0134 - 11000000 - SETAR
 0x0138 - 0500000c - LDF [SP+12]
 0x013c - 07000001 - ADDI 1
-0x0140 - 13000000 - STWA
+0x0140 - 13000000 - STWAR
 0x0144 - 0b000158 - JMP 0x0158
 0x0148 - 01000184 - LDI 388
-0x014c - 11000000 - SETA
+0x014c - 11000000 - SETAR
 0x0150 - 01000001 - LDI 1
-0x0154 - 13000000 - STWA
+0x0154 - 13000000 - STWAR
 0x0158 - 0f00001c - ADJSP 28
 0x015c - 10000000 - IRET
 0x0160 - 000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
@@ -199,35 +199,35 @@ Hello, Alice!
 [trace: arrivals, handler entry, port reads, shared writes and return]
 1000 IRQ @0x0010 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 arrival=0x41 irq read32[0x0000]
 1006 EX @0x00b0 LDB                PC=0x00b4 ACC=65 SP=0xffe8 irq in[0xfff0]=0x41
-1099 EX @0x012c STBA               PC=0x0130 ACC=65 SP=0xffcc irq write8[0x0164]=65
-1114 EX @0x0140 STWA               PC=0x0144 ACC=1 SP=0xffcc irq write32[0x0160]=1
+1099 EX @0x012c STBAR              PC=0x0130 ACC=65 SP=0xffcc irq write8[0x0164]=65
+1114 EX @0x0140 STWAR              PC=0x0144 ACC=1 SP=0xffcc irq write32[0x0160]=1
 1123 EX @0x015c IRET               PC=0x0010 ACC=1 SP=0xffe8 irq
 1200 ID @0x002c JZ 0x0034          PC=0x0030 ACC=1 SP=0xffe8 arrival=0x6c
 1202 IRQ @0x0030 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 irq read32[0x0000]
 1208 EX @0x00b0 LDB                PC=0x00b4 ACC=108 SP=0xffe8 irq in[0xfff0]=0x6c
-1301 EX @0x012c STBA               PC=0x0130 ACC=108 SP=0xffcc irq write8[0x0165]=108
-1316 EX @0x0140 STWA               PC=0x0144 ACC=2 SP=0xffcc irq write32[0x0160]=2
+1301 EX @0x012c STBAR              PC=0x0130 ACC=108 SP=0xffcc irq write8[0x0165]=108
+1316 EX @0x0140 STWAR              PC=0x0144 ACC=2 SP=0xffcc irq write32[0x0160]=2
 1325 EX @0x015c IRET               PC=0x0030 ACC=1 SP=0xffe8 irq
 1400 EX @0x0024 LDF [SP+0]         PC=0x0028 ACC=1 SP=0xffe8 arrival=0x69 read32[0xffe8]
 1401 IRQ @0x0028 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 irq read32[0x0000]
 1407 EX @0x00b0 LDB                PC=0x00b4 ACC=105 SP=0xffe8 irq in[0xfff0]=0x69
-1500 EX @0x012c STBA               PC=0x0130 ACC=105 SP=0xffcc irq write8[0x0166]=105
-1515 EX @0x0140 STWA               PC=0x0144 ACC=3 SP=0xffcc irq write32[0x0160]=3
+1500 EX @0x012c STBAR              PC=0x0130 ACC=105 SP=0xffcc irq write8[0x0166]=105
+1515 EX @0x0140 STWAR              PC=0x0144 ACC=3 SP=0xffcc irq write32[0x0160]=3
 1524 EX @0x015c IRET               PC=0x0028 ACC=1 SP=0xffe8 irq
 1600 IRQ @0x0020 accept IRQ         PC=0x00ac ACC=0 SP=0xffe8 arrival=0x63 irq read32[0x0000]
 1606 EX @0x00b0 LDB                PC=0x00b4 ACC=99 SP=0xffe8 irq in[0xfff0]=0x63
-1699 EX @0x012c STBA               PC=0x0130 ACC=99 SP=0xffcc irq write8[0x0167]=99
-1714 EX @0x0140 STWA               PC=0x0144 ACC=4 SP=0xffcc irq write32[0x0160]=4
+1699 EX @0x012c STBAR              PC=0x0130 ACC=99 SP=0xffcc irq write8[0x0167]=99
+1714 EX @0x0140 STWAR              PC=0x0144 ACC=4 SP=0xffcc irq write32[0x0160]=4
 1723 EX @0x015c IRET               PC=0x0020 ACC=0 SP=0xffe8 irq
 1800 ID @0x0018 LDI 388            PC=0x001c ACC=1 SP=0xffe8 arrival=0x65
 1802 IRQ @0x001c accept IRQ         PC=0x00ac ACC=388 SP=0xffe8 irq read32[0x0000]
 1808 EX @0x00b0 LDB                PC=0x00b4 ACC=101 SP=0xffe8 irq in[0xfff0]=0x65
-1901 EX @0x012c STBA               PC=0x0130 ACC=101 SP=0xffcc irq write8[0x0168]=101
-1916 EX @0x0140 STWA               PC=0x0144 ACC=5 SP=0xffcc irq write32[0x0160]=5
+1901 EX @0x012c STBAR              PC=0x0130 ACC=101 SP=0xffcc irq write8[0x0168]=101
+1916 EX @0x0140 STWAR              PC=0x0144 ACC=5 SP=0xffcc irq write32[0x0160]=5
 1925 EX @0x015c IRET               PC=0x001c ACC=388 SP=0xffe8 irq
 2000 EX @0x0010 LDI 1              PC=0x0014 ACC=1 SP=0xffe8 arrival=0x0a
 2001 IRQ @0x0014 accept IRQ         PC=0x00ac ACC=1 SP=0xffe8 irq read32[0x0000]
 2007 EX @0x00b0 LDB                PC=0x00b4 ACC=10 SP=0xffe8 irq in[0xfff0]=0x0a
-2058 EX @0x0154 STWA               PC=0x0158 ACC=1 SP=0xffcc irq write32[0x0184]=1
+2058 EX @0x0154 STWAR              PC=0x0158 ACC=1 SP=0xffcc irq write32[0x0184]=1
 2064 EX @0x015c IRET               PC=0x0014 ACC=1 SP=0xffe8 irq
 2721 EX @0x0050 HALT               PC=0x0054 ACC=0 SP=0xfff0

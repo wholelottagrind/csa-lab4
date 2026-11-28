@@ -122,7 +122,7 @@ private fun <T> pipelineSlot(pc: Int, read: () -> T): PipelineSlot<T> {
 
 private data class ExecutionResult(val nextPc: Int, val redirect: Boolean)
 
-private data class InterruptContext(val pc: Int, val acc: Int, val address: Int)
+private data class InterruptContext(val pc: Int, val acc: Int, val ar: Int)
 
 class Machine(
     image: ByteArray,
@@ -140,7 +140,7 @@ class Machine(
     private var idEx: PipelineSlot<Instruction>? = null
     private var sp = layout.ramSize
     private var acc = 0
-    private var address = 0
+    private var ar = 0
     private var stagePc = ENTRY
     private var instructionWord = 0
     private var decoded = Instruction(Opcode.HALT)
@@ -279,7 +279,7 @@ class Machine(
         require(handler in ENTRY..(layout.ramSize - WORD_BYTES) && handler % WORD_BYTES == 0) {
             "Invalid input IRQ vector: ${layout.hexAddress(handler)}"
         }
-        interrupted = InterruptContext(returnPc, acc, address)
+        interrupted = InterruptContext(returnPc, acc, ar)
         return handler
     }
 
@@ -313,13 +313,13 @@ class Machine(
                 return ExecutionResult(returnPc, redirect = true)
             }
             Opcode.ADJSP -> moveStack(argument)
-            Opcode.SETA -> address = acc
-            Opcode.STBA -> memory.writeByte(address, acc)
-            Opcode.STWA -> memory.writeWord(address, acc)
+            Opcode.SETAR -> ar = acc
+            Opcode.STBAR -> memory.writeByte(ar, acc)
+            Opcode.STWAR -> memory.writeWord(ar, acc)
             Opcode.IRET -> {
                 val saved = checkNotNull(interrupted) { "IRET outside an interrupt handler" }
                 acc = saved.acc
-                address = saved.address
+                ar = saved.ar
                 interrupted = null
                 return ExecutionResult(saved.pc, redirect = true)
             }

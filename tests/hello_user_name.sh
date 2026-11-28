@@ -45,7 +45,7 @@ for mode in sequential pipeline; do
             printf '\n[output]\n'
             cat "$mode/name.out"
             printf '\n[trace: arrivals, handler entry, port reads, shared writes and return]\n'
-            rg 'arrival=|accept IRQ| in\[|EX .* (STBA|STWA|IRET|HALT) ' "$mode/name.trace"
+            rg 'arrival=|accept IRQ| in\[|EX .* (STBAR|STWAR|IRET|HALT) ' "$mode/name.trace"
         } >hello_user_name.txt
     else
         sed -n '999,1000p;1004p;1066p;2425p' "$mode/name.trace" >pipeline/name.golden
@@ -71,7 +71,7 @@ for mode in sequential pipeline; do
     cmp expected "$mode/name.out"
     rg -qx 'Paused after 2000 ticks' "$mode/name.trace"
 
-    # SETA at 0x0010 retires on sequential tick 12 and pipeline tick 6.
+    # SETAR at 0x0010 retires on sequential tick 12 and pipeline tick 6.
     case $mode in
         sequential) tick=13; resumed=46 ;;
         pipeline) tick=6; resumed=26 ;;
@@ -81,7 +81,7 @@ for mode in sequential pipeline; do
     printf '!' >expected
     cmp expected "$mode/address.out"
     rg -q "^ *$resumed .*EX[ =]@0x0014 LDI 33 " "$mode/address.trace"
-    rg -q 'STWA .*irq write32|STWA .*write32.* irq$' "$mode/address.trace"
+    rg -q 'STWAR .*irq write32|STWAR .*write32.* irq$' "$mode/address.trace"
 
     if run_model "$mode" vector; then exit 1; fi
     rg -Fq 'Input IRQ vector is read-only' "$mode/vector.trace"

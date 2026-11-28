@@ -92,23 +92,23 @@ if run; then exit 1; fi
 line 2 '.*ID=@0x0004 fault EX=- '
 rg -Fq 'Instruction at 0x0004: Unknown opcode: 0xff' pipeline.trace
 
-# LDI 20, SETA, LDI 2, STBA, ADDI 1, HALT.
-# STBA changes the low byte of the following ADDI from 1 to 2.
+# LDI 20, SETAR, LDI 2, STBAR, ADDI 1, HALT.
+# STBAR changes the low byte of the following ADDI from 1 to 2.
 image 14000001 00000011 02000001 00000012 01000007 00000000
 run
-line 6 'IF=wait ID=@0x0014 ADDI 1 EX=@0x0010 STBA .*flush=refetch .*PC=0x0014'
+line 6 'IF=wait ID=@0x0014 ADDI 1 EX=@0x0010 STBAR .*flush=refetch .*PC=0x0014'
 line 9 '.*EX=@0x0014 ADDI 2 .*ACC=4 '
 
-# LDI 19, SETA, LDI 512, STWA, ADDI 1, HALT.
-# STWA writes 00 02 00 00 at 0x13..0x16. The ADDI opcode at 0x17 survives.
+# LDI 19, SETAR, LDI 512, STWAR, ADDI 1, HALT.
+# STWAR writes 00 02 00 00 at 0x13..0x16. The ADDI opcode at 0x17 survives.
 image 13000001 00000011 00020001 00000013 01000007 00000000
 run
-line 6 '.*EX=@0x0010 STWA bus=EX write32\[0x0013\]=512 flush=refetch .*PC=0x0014'
+line 6 '.*EX=@0x0010 STWAR bus=EX write32\[0x0013\]=512 flush=refetch .*PC=0x0014'
 line 9 '.*EX=@0x0014 ADDI 2 .*ACC=514 '
 
-# LDI 16, SETA, LDI 512, STWA, ADDI 1, HALT.
+# LDI 16, SETAR, LDI 512, STWAR, ADDI 1, HALT.
 # The same write at 0x10..0x13 ends just before ADDI; ID can advance.
 image 10000001 00000011 00020001 00000013 01000007 00000000
 run
-line 6 'IF=wait ID=@0x0014 ADDI 1 EX=@0x0010 STWA bus=EX write32\[0x0010\]=512 PC=0x0018'
+line 6 'IF=wait ID=@0x0014 ADDI 1 EX=@0x0010 STWAR bus=EX write32\[0x0010\]=512 PC=0x0018'
 line 7 '.*EX=@0x0014 ADDI 1 .*ACC=513 '

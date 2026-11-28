@@ -153,9 +153,9 @@ private class Compiler(private val layout: MemoryLayout) {
                 }
                 is Statement.Store -> {
                     expression(statement.address, frame)
-                    emit(Opcode.SETA)
+                    emit(Opcode.SETAR)
                     expression(statement.value, frame)
-                    emit(if (statement.byte) Opcode.STBA else Opcode.STWA)
+                    emit(if (statement.byte) Opcode.STBAR else Opcode.STWAR)
                 }
                 is Statement.If -> {
                     val otherwise = Label()

@@ -25,7 +25,7 @@ for mode in sequential pipeline; do
     run_model "$mode" memory
     printf '<ABCD>' >expected
     cmp expected "$mode/memory.out"
-    rg -q 'STWA .*write32\[0x[0-9a-f]*[159d]\]' "$mode/memory.trace"
+    rg -q 'STWAR .*write32\[0x[0-9a-f]*[159d]\]' "$mode/memory.trace"
 done
 
 for operation in 'put_byte(load_word(253));' 'store_word(253, 0);'; do

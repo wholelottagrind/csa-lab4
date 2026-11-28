@@ -7,20 +7,20 @@ run() { "$java_cmd" -cp lab4.jar MachineKt pipe-irq.bin --mode=pipeline --input=
 line() { rg -q "^ *$1 $2" pipe-irq.trace; }
 output() { printf '%s' "$1" >pipe-irq.expected && cmp pipe-irq.expected pipe-irq.out; }
 
-# The taken JZ skips an invalid opcode. The handler overwrites both ACC and A.
+# The taken JZ skips an invalid opcode. The handler overwrites both ACC and AR.
 xxd -r >pipe-irq.bin <<'IMAGE'
 0000: 0c00 0000  vector -> 0x000c
 0004: 4000 000c  JZ 0x0040
 0008: 0000 00ff  invalid opcode
 000c: f0ff 0001  LDI 0xfff0
-0010: 0000 0011  SETA
+0010: 0000 0011  SETAR
 0014: 0000 0003  LDB
 0018: f4ff 0004  ST output
 001c: 0000 0010  IRET
 0040: f4ff 0001  LDI 0xfff4
-0044: 0000 0011  SETA
+0044: 0000 0011  SETAR
 0048: 2100 0001  LDI 33 ('!')
-004c: 0000 0013  STWA
+004c: 0000 0013  STWAR
 0050: 0000 0000  HALT
 IMAGE
 
@@ -42,15 +42,15 @@ line 4 '.*ID=- EX=- bus=IRQ read32\[0x0000\] .*accept IRQ return=0x0040'
 line 16 '.*EX=@0x0040 LDI 65524 '
 output 'A!'
 
-# IRQ on SETA, on LDI before STWA, and on STWA itself. The handler uses A too.
+# IRQ on SETAR, on LDI before STWAR, and on STWAR itself. The handler uses AR too.
 for tick in 7 8 9; do
     printf '%d 65\n' "$tick" >pipe-irq.input
     run
     case $tick in
         7) resume=0x0048; instruction='LDI 33'; output 'A!' ;;
-        8) resume=0x004c; instruction='STWA'; output 'A!' ;;
+        8) resume=0x004c; instruction='STWAR'; output 'A!' ;;
         9) resume=0x0050; instruction='HALT'; output '!A'
-           line 9 '.*EX=@0x004c STWA bus=EX out=0x21 flush=irq' ;;
+           line 9 '.*EX=@0x004c STWAR bus=EX out=0x21 flush=irq' ;;
     esac
     line "$((tick + 1))" ".*bus=IRQ .*accept IRQ return=$resume"
     line "$((tick + 13))" ".*EX=@$resume $instruction "
@@ -77,7 +77,7 @@ for initial in one two; do
     line 14 ".*EX=@0x0014 LDB bus=EX in\[0xfff0\]=0x41 .* $event irq"
     line 18 '.*EX=@0x001c IRET .*flush=irq .*PC=0x004c ACC=33 '
     line 19 '.*ID=- EX=- bus=IRQ .*accept IRQ return=0x004c'
-    line 31 '.*EX=@0x004c STWA bus=EX out=0x21 '
+    line 31 '.*EX=@0x004c STWAR bus=EX out=0x21 '
     test "$(rg -c 'accept IRQ' pipe-irq.trace)" -eq 2
     output 'AB!'
 done

@@ -52,8 +52,8 @@
             <mxPoint x="640" y="179" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="10" parent="1" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#111111;strokeColor=#171717;fillColor=none;strokeColor=none;fontColor=#b00000;fontStyle=0;" value="redirect, next_sel (при JMP, CALL, RET, IRET или JZ с ACC = 0)" vertex="1">
-          <mxGeometry height="22" width="524" x="620" y="166" as="geometry" />
+        <mxCell id="10" parent="1" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#111111;strokeColor=#171717;fillColor=none;strokeColor=none;fontColor=#b00000;fontStyle=0;align=left;" value="redirect = 1 при JMP, CALL, RET, IRET или взятом JZ (ACC = 0)" vertex="1">
+          <mxGeometry height="22" width="541" x="648" y="168" as="geometry" />
         </mxCell>
         <mxCell id="11" edge="1" parent="1" source="6" style="rounded=0;endArrow=open;dashed=1;strokeColor=#c40000;exitX=0.5;exitY=1;">
           <mxGeometry relative="1" x="0.5897" as="geometry">
@@ -64,7 +64,7 @@
             <mxPoint x="480" y="240" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="12" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontColor=#b00000;strokeColor=none;fillColor=none;" value="fault_stop" vertex="1">
+        <mxCell id="12" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontColor=#b00000;strokeColor=none;fillColor=none;" value="fault_halt" vertex="1">
           <mxGeometry height="22" width="90" x="435" y="238" as="geometry" />
         </mxCell>
         <mxCell id="15" parent="1" style="rounded=0;html=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#111111;strokeColor=#171717;fillColor=none;strokeColor=none;fontColor=#111111;fontStyle=1;align=left;" value="Запрос прерывания и арбитраж порта" vertex="1">
@@ -414,6 +414,15 @@
         </mxCell>
         <mxCell id="KP_5IVyJ4E8970_BDYBi-55" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontColor=#b00000;strokeColor=none;fillColor=none;" value="iret_ex, halt_ex" vertex="1">
           <mxGeometry height="22" width="118" x="270" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="next-select-output" edge="1" parent="1" style="rounded=0;endArrow=open;dashed=1;strokeColor=#c40000;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="595" y="197" as="sourcePoint" />
+            <mxPoint x="640" y="197" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="next-select-label" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=15;fontColor=#b00000;" value="next_sel выбирает цель перехода или EX.pc + 4 для EX.next" vertex="1">
+          <mxGeometry height="22" width="555" x="648" y="188" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

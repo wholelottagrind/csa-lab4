@@ -40,7 +40,7 @@ EVENTS = {
     ("hello", "pipeline"): r" out=|flush=halt",
     ("hello_user_name", "pipeline"): r"arrival=|accept IRQ| in\[|EX=@\S+ (IRET|HALT) ",
     ("irq-handler", "pipeline"): PIPELINE_IRQ_IO,
-    ("hello_user_name", "sequential"): r"arrival=|accept IRQ| in\[|EX .* (STBA|STWA|IRET|HALT) ",
+    ("hello_user_name", "sequential"): r"arrival=|accept IRQ| in\[|EX .* (STBAR|STWAR|IRET|HALT) ",
     ("irq-handler", "sequential"): r"accept IRQ|in\[|out=|EX @\S+ (ADDI|CALL|RET|IRET|STF|HALT) ",
 }
 

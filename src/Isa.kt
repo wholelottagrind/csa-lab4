@@ -16,9 +16,9 @@ enum class Opcode(val code: Int, val operand: Operand = Operand.NONE) {
     RET(0x0e),
     ADJSP(0x0f, Operand.SIGNED),
     IRET(0x10),
-    SETA(0x11),
-    STBA(0x12),
-    STWA(0x13),
+    SETAR(0x11),
+    STBAR(0x12),
+    STWAR(0x13),
     ;
 
     companion object {

@@ -193,13 +193,14 @@ class Machine(
         return buildString {
             append(
                 // The longest representation of a command is 18 chars long.
-                "%4d %s @%s %-18s PC=%s ACC=%d SP=%s".format(
+                "%4d %s @%s %-18s PC=%s ACC=%d AR=%s SP=%s".format(
                     ticks,
                     currentStage,
                     layout.hexAddress(stagePc),
                     action,
                     layout.hexAddress(fetchPc),
                     acc,
+                    layout.hexAddress(ar),
                     layout.hexAddress(sp),
                 ),
             )
@@ -261,7 +262,7 @@ class Machine(
             append(" bus=${memory.owner ?: "-"}")
             if (memory.access.isNotEmpty()) append(" ${memory.access}")
             if (flushReason != null) append(" flush=$flushReason IF/ID=- ID/EX=-")
-            append(" PC=${layout.hexAddress(fetchPc)} ACC=$acc SP=${layout.hexAddress(sp)}")
+            append(" PC=${layout.hexAddress(fetchPc)} ACC=$acc AR=${layout.hexAddress(ar)} SP=${layout.hexAddress(sp)}")
             append(arrivals)
             if (memory.owner == Stage.IRQ) append(" accept IRQ return=${layout.hexAddress(returnPc)}")
             if (inHandler) append(" irq")

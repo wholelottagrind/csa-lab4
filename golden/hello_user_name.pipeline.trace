@@ -1,5 +1,5 @@
- 999 IF=@0x002c ID=- EX=- bus=IF read32[0x002c] PC=0x0030 ACC=1 SP=0xffe8
-1000 IF=blocked(CU:irq) ID=@0x002c JZ 0x0034 EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00ac ACC=1 SP=0xffe8 arrival=0x41 accept IRQ return=0x002c
-1004 IF=wait ID=@0x00b4 ADJSP -28 EX=@0x00b0 LDB bus=EX in[0xfff0]=0x41 PC=0x00b8 ACC=65 SP=0xffe8 irq
-1066 IF=@0x0164 ID=@0x0160 fault EX=@0x015c IRET bus=IF read32[0x0164] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=1 SP=0xffe8 irq
-2425 IF=@0x0058 ID=@0x0054 ADJSP -12 EX=@0x0050 HALT bus=IF read32[0x0058] flush=halt IF/ID=- ID/EX=- PC=0x0058 ACC=0 SP=0xfff0
+ 999 IF=@0x002c ID=- EX=- bus=IF read32[0x002c] PC=0x0030 ACC=1 AR=0x0000 SP=0xffe8
+1000 IF=blocked(CU:irq) ID=@0x002c JZ 0x0034 EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00ac ACC=1 AR=0x0000 SP=0xffe8 arrival=0x41 accept IRQ return=0x002c
+1004 IF=wait ID=@0x00b4 ADJSP -28 EX=@0x00b0 LDB bus=EX in[0xfff0]=0x41 PC=0x00b8 ACC=65 AR=0x0000 SP=0xffe8 irq
+1066 IF=@0x0164 ID=@0x0160 fault EX=@0x015c IRET bus=IF read32[0x0164] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xffe8 irq
+2425 IF=@0x0058 ID=@0x0054 ADJSP -12 EX=@0x0050 HALT bus=IF read32[0x0058] flush=halt IF/ID=- ID/EX=- PC=0x0058 ACC=0 AR=0x0000 SP=0xfff0

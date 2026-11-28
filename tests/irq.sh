@@ -19,7 +19,7 @@ if [ "$mode" = sequential ]; then
     rg -q '^ *6 EX @0x0008 JMP 0x0010 .*PC=0x0010 ACC=33' irq.trace
     rg -q '^ *7 IRQ @0x0010 accept IRQ .*PC=0x0018 ACC=33 .*irq read32\[0x0000\]' irq.trace
     rg -q '^ *13 EX @0x001c LDB .*ACC=65 .*irq in\[0xfff0\]=0x41' irq.trace
-    rg -q '^ *19 EX @0x0024 IRET .*PC=0x0010 ACC=33 SP=0xfff0 irq$' irq.trace
+    rg -q '^ *19 EX @0x0024 IRET .*PC=0x0010 ACC=33 AR=0x0000 SP=0xfff0 irq$' irq.trace
     rg -q '^ *22 EX @0x0010 ST .*out=0x21$' irq.trace
     rg -q '^ *25 EX @0x0014 HALT' irq.trace
 else

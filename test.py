@@ -41,6 +41,7 @@ EVENTS = {
     ("hello_user_name", "pipeline"): r"arrival=|accept IRQ| in\[|EX=@\S+ (IRET|HALT) ",
     ("irq-handler", "pipeline"): PIPELINE_IRQ_IO,
     ("cat", "pipeline"): PIPELINE_IRQ_IO,
+    ("sort", "pipeline"): r" in\[| write8\[| out=|EX=@\S+ HALT ",
     ("hello_user_name", "sequential"): r"arrival=|accept IRQ| in\[|EX .* (STBAR|STWAR|IRET|HALT) ",
     ("irq-handler", "sequential"): r"accept IRQ|in\[|out=|EX @\S+ (ADDI|CALL|RET|IRET|STF|HALT) ",
 }
@@ -75,7 +76,10 @@ def run(name: str, image: Path, mode: Mode, input_path: Path | None) -> dict[str
     if not re.search(r"\bEX[ =]@\S+ HALT\b", log):
         raise Failure(f"{mode}: expected HALT\n{log[-1000:]}")
 
-    outcome = {"output": result.stdout.decode()}
+    if name in {"sort"}:
+        outcome = {"output_hex": result.stdout.hex(" ")}
+    else:
+        outcome = {"output": result.stdout.decode()}
     if (name, mode) in EVENTS:
         events = re.compile(EVENTS[name, mode])
         ticks = [line for line in log.splitlines() if line.lstrip()[:1].isdigit()]

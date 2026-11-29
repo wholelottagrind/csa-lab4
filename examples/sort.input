@@ -1,0 +1,7 @@
+# tick  byte (length, then five unsigned numbers)
+10      5
+260     9
+510     2
+760     0
+1010    9
+1260    3

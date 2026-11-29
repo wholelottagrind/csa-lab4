@@ -1,0 +1,13 @@
+buffer done[4];
+
+@input(byte) {
+    if (1 - load_word(done)) {
+        if (byte) {
+            put_byte(byte);
+        } else {
+            store_word(done, 1);
+        }
+    }
+}
+
+while (1 - load_word(done)) {}

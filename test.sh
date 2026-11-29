@@ -83,6 +83,8 @@ done
 if compile "$root/examples/hello.lab" small.bin --memory-size=128 2>small-compile.log; then exit 1; fi
 rg -Fq 'Program image exceeds RAM size' small-compile.log
 
+sh "$root/tests/cat.sh" "$root" "$build" "$java_cmd"
+diff -u "$root/golden/cat.txt" "$build/cat.txt"
 sh "$root/tests/memory.sh" "$build" "$java_cmd" "$root"
 sh "$root/tests/stack.sh" "$build" "$java_cmd" "$root"
 sh "$root/tests/pipeline.sh" "$build" "$java_cmd"
@@ -122,5 +124,5 @@ if [ "${1:-}" = --record ]; then
     cat "$build/hello.txt"
 else
     diff -u "$root/golden/hello.txt" "$build/hello.txt"
-    printf 'Passed in sequential and pipeline modes: hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds, pipeline, input IRQ and execution statistics\n'
+    printf 'Passed in sequential and pipeline modes: cat, hello, IRQ handler and hello_user_name goldens, tick boundary, arithmetic, AST, configurable RAM, word access, stack bounds, pipeline, input IRQ and execution statistics\n'
 fi

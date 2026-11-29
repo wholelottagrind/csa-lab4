@@ -1,0 +1,243 @@
+[source]
+buffer length[4];
+buffer received[4];
+buffer have_length[4];
+buffer counts[256];
+
+@input(byte) {
+    if (load_word(have_length)) {
+        let n = load_word(received);
+        if (load_word(length) - n) {
+            let slot = counts + byte;
+            store_byte(slot, load_byte(slot) + 1);
+            store_word(received, n + 1);
+        }
+    } else {
+        store_word(length, byte);
+        store_word(have_length, 1);
+    }
+}
+
+while (1 - load_word(have_length)) {}
+let remaining = load_word(length);
+while (remaining - load_word(received)) {}
+
+put_byte(remaining);
+let value = 0;
+while (remaining) {
+    let copies = load_byte(counts + value);
+    while (copies) {
+        put_byte(value);
+        copies = copies - 1;
+        remaining = remaining - 1;
+    }
+    value = value + 1;
+}
+
+[ast]
+program
+  buffer length[4]
+  buffer received[4]
+  buffer have_length[4]
+  buffer counts[256]
+  @input(byte)
+    if load_word(have_length)
+      let n = load_word(received)
+      if (- load_word(length) n)
+        let slot = (+ counts byte)
+        store_byte(slot, (+ load_byte(slot) 1))
+        store_word(received, (+ n 1))
+    else
+      store_word(length, byte)
+      store_word(have_length, 1)
+  main
+    while (- 1 load_word(have_length))
+    let remaining = load_word(length)
+    while (- remaining load_word(received))
+    put_byte(remaining)
+    let value = 0
+    while remaining
+      let copies = load_byte((+ counts value))
+      while copies
+        put_byte(value)
+        set copies = (- copies 1)
+        set remaining = (- remaining 1)
+      set value = (+ value 1)
+
+[listing]
+0x0000 - 000000d0 - input IRQ vector
+0x0004 - 0fffffe0 - ADJSP -32
+0x0008 - 01000001 - LDI 1
+0x000c - 06000000 - STF [SP+0]
+0x0010 - 0100018c - LDI 396
+0x0014 - 02000000 - LDW
+0x0018 - 06000004 - STF [SP+4]
+0x001c - 05000000 - LDF [SP+0]
+0x0020 - 09000004 - SUBF [SP+4]
+0x0024 - 0c00002c - JZ 0x002c
+0x0028 - 0b000008 - JMP 0x0008
+0x002c - 01000184 - LDI 388
+0x0030 - 02000000 - LDW
+0x0034 - 06000008 - STF [SP+8]
+0x0038 - 05000008 - LDF [SP+8]
+0x003c - 0600000c - STF [SP+12]
+0x0040 - 01000188 - LDI 392
+0x0044 - 02000000 - LDW
+0x0048 - 06000010 - STF [SP+16]
+0x004c - 0500000c - LDF [SP+12]
+0x0050 - 09000010 - SUBF [SP+16]
+0x0054 - 0c00005c - JZ 0x005c
+0x0058 - 0b000038 - JMP 0x0038
+0x005c - 05000008 - LDF [SP+8]
+0x0060 - 0400fff4 - ST 0xfff4
+0x0064 - 01000000 - LDI 0
+0x0068 - 06000014 - STF [SP+20]
+0x006c - 05000008 - LDF [SP+8]
+0x0070 - 0c0000c8 - JZ 0x00c8
+0x0074 - 01000190 - LDI 400
+0x0078 - 06000018 - STF [SP+24]
+0x007c - 05000014 - LDF [SP+20]
+0x0080 - 08000018 - ADDF [SP+24]
+0x0084 - 03000000 - LDB
+0x0088 - 0600001c - STF [SP+28]
+0x008c - 0500001c - LDF [SP+28]
+0x0090 - 0c0000b8 - JZ 0x00b8
+0x0094 - 05000014 - LDF [SP+20]
+0x0098 - 0400fff4 - ST 0xfff4
+0x009c - 0500001c - LDF [SP+28]
+0x00a0 - 07ffffff - ADDI -1
+0x00a4 - 0600001c - STF [SP+28]
+0x00a8 - 05000008 - LDF [SP+8]
+0x00ac - 07ffffff - ADDI -1
+0x00b0 - 06000008 - STF [SP+8]
+0x00b4 - 0b00008c - JMP 0x008c
+0x00b8 - 05000014 - LDF [SP+20]
+0x00bc - 07000001 - ADDI 1
+0x00c0 - 06000014 - STF [SP+20]
+0x00c4 - 0b00006c - JMP 0x006c
+0x00c8 - 0f000020 - ADJSP 32
+0x00cc - 00000000 - HALT
+0x00d0 - 0100fff0 - LDI 65520
+0x00d4 - 03000000 - LDB
+0x00d8 - 0fffffe8 - ADJSP -24
+0x00dc - 06000000 - STF [SP+0]
+0x00e0 - 0100018c - LDI 396
+0x00e4 - 02000000 - LDW
+0x00e8 - 0c00015c - JZ 0x015c
+0x00ec - 01000188 - LDI 392
+0x00f0 - 02000000 - LDW
+0x00f4 - 06000004 - STF [SP+4]
+0x00f8 - 01000184 - LDI 388
+0x00fc - 02000000 - LDW
+0x0100 - 06000008 - STF [SP+8]
+0x0104 - 05000004 - LDF [SP+4]
+0x0108 - 0600000c - STF [SP+12]
+0x010c - 05000008 - LDF [SP+8]
+0x0110 - 0900000c - SUBF [SP+12]
+0x0114 - 0c000158 - JZ 0x0158
+0x0118 - 01000190 - LDI 400
+0x011c - 06000010 - STF [SP+16]
+0x0120 - 05000000 - LDF [SP+0]
+0x0124 - 08000010 - ADDF [SP+16]
+0x0128 - 06000014 - STF [SP+20]
+0x012c - 05000014 - LDF [SP+20]
+0x0130 - 11000000 - SETAR
+0x0134 - 05000014 - LDF [SP+20]
+0x0138 - 03000000 - LDB
+0x013c - 07000001 - ADDI 1
+0x0140 - 12000000 - STBAR
+0x0144 - 01000188 - LDI 392
+0x0148 - 11000000 - SETAR
+0x014c - 05000004 - LDF [SP+4]
+0x0150 - 07000001 - ADDI 1
+0x0154 - 13000000 - STWAR
+0x0158 - 0b00017c - JMP 0x017c
+0x015c - 01000184 - LDI 388
+0x0160 - 11000000 - SETAR
+0x0164 - 05000000 - LDF [SP+0]
+0x0168 - 13000000 - STWAR
+0x016c - 0100018c - LDI 396
+0x0170 - 11000000 - SETAR
+0x0174 - 01000001 - LDI 1
+0x0178 - 13000000 - STWAR
+0x017c - 0f000018 - ADJSP 24
+0x0180 - 10000000 - IRET
+0x0184 - 00000000 - data (bytes in memory order)
+0x0188 - 00000000 - data (bytes in memory order)
+0x018c - 00000000 - data (bytes in memory order)
+0x0190 - 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
+
+[binary bytes]
+d0 00 00 00 e0 ff ff 0f 01 00 00 01 00 00 00 06
+8c 01 00 01 00 00 00 02 04 00 00 06 00 00 00 05
+04 00 00 09 2c 00 00 0c 08 00 00 0b 84 01 00 01
+00 00 00 02 08 00 00 06 08 00 00 05 0c 00 00 06
+88 01 00 01 00 00 00 02 10 00 00 06 0c 00 00 05
+10 00 00 09 5c 00 00 0c 38 00 00 0b 08 00 00 05
+f4 ff 00 04 00 00 00 01 14 00 00 06 08 00 00 05
+c8 00 00 0c 90 01 00 01 18 00 00 06 14 00 00 05
+18 00 00 08 00 00 00 03 1c 00 00 06 1c 00 00 05
+b8 00 00 0c 14 00 00 05 f4 ff 00 04 1c 00 00 05
+ff ff ff 07 1c 00 00 06 08 00 00 05 ff ff ff 07
+08 00 00 06 8c 00 00 0b 14 00 00 05 01 00 00 07
+14 00 00 06 6c 00 00 0b 20 00 00 0f 00 00 00 00
+f0 ff 00 01 00 00 00 03 e8 ff ff 0f 00 00 00 06
+8c 01 00 01 00 00 00 02 5c 01 00 0c 88 01 00 01
+00 00 00 02 04 00 00 06 84 01 00 01 00 00 00 02
+08 00 00 06 04 00 00 05 0c 00 00 06 08 00 00 05
+0c 00 00 09 58 01 00 0c 90 01 00 01 10 00 00 06
+00 00 00 05 10 00 00 08 14 00 00 06 14 00 00 05
+00 00 00 11 14 00 00 05 00 00 00 03 01 00 00 07
+00 00 00 12 88 01 00 01 00 00 00 11 04 00 00 05
+01 00 00 07 00 00 00 13 7c 01 00 0b 84 01 00 01
+00 00 00 11 00 00 00 05 00 00 00 13 8c 01 00 01
+00 00 00 11 01 00 00 01 00 00 00 13 18 00 00 0f
+00 00 00 10 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+[input]
+# tick  byte (length, then five unsigned numbers)
+10      5
+260     9
+510     2
+760     0
+1010    9
+1260    3
+
+[output: hex bytes]
+05 00 02 03 09 09
+
+[trace: pipeline input, frequency updates, output and halt]
+  14 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x05 PC=0x00dc ACC=5 AR=0x0000 SP=0xffd0 irq
+ 265 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x09 PC=0x00dc ACC=9 AR=0x0000 SP=0xffd0 irq
+ 310 IF=wait ID=@0x0144 LDI 392 EX=@0x0140 STBAR bus=EX write8[0x0199]=1 PC=0x0148 ACC=1 AR=0x0199 SP=0xffb8 irq
+ 514 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x02 PC=0x00dc ACC=2 AR=0x0000 SP=0xffd0 irq
+ 559 IF=wait ID=@0x0144 LDI 392 EX=@0x0140 STBAR bus=EX write8[0x0192]=1 PC=0x0148 ACC=1 AR=0x0192 SP=0xffb8 irq
+ 764 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x00 PC=0x00dc ACC=0 AR=0x0000 SP=0xffd0 irq
+ 809 IF=wait ID=@0x0144 LDI 392 EX=@0x0140 STBAR bus=EX write8[0x0190]=1 PC=0x0148 ACC=1 AR=0x0190 SP=0xffb8 irq
+1014 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x09 PC=0x00dc ACC=9 AR=0x0000 SP=0xffd0 irq
+1059 IF=wait ID=@0x0144 LDI 392 EX=@0x0140 STBAR bus=EX write8[0x0199]=2 PC=0x0148 ACC=2 AR=0x0199 SP=0xffb8 irq
+1264 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x03 PC=0x00dc ACC=3 AR=0x0000 SP=0xffd0 irq
+1309 IF=wait ID=@0x0144 LDI 392 EX=@0x0140 STBAR bus=EX write8[0x0193]=1 PC=0x0148 ACC=1 AR=0x0193 SP=0xffb8 irq
+1349 IF=wait ID=- EX=@0x0060 ST 0xfff4 bus=EX out=0x05 PC=0x0064 ACC=5 AR=0x0000 SP=0xffd0
+1373 IF=wait ID=- EX=@0x0098 ST 0xfff4 bus=EX out=0x00 PC=0x009c ACC=0 AR=0x0000 SP=0xffd0
+1443 IF=wait ID=- EX=@0x0098 ST 0xfff4 bus=EX out=0x02 PC=0x009c ACC=2 AR=0x0000 SP=0xffd0
+1487 IF=wait ID=- EX=@0x0098 ST 0xfff4 bus=EX out=0x03 PC=0x009c ACC=3 AR=0x0000 SP=0xffd0
+1661 IF=wait ID=- EX=@0x0098 ST 0xfff4 bus=EX out=0x09 PC=0x009c ACC=9 AR=0x0000 SP=0xffd0
+1680 IF=wait ID=- EX=@0x0098 ST 0xfff4 bus=EX out=0x09 PC=0x009c ACC=9 AR=0x0000 SP=0xffd0
+1711 IF=@0x00d4 ID=@0x00d0 LDI 65520 EX=@0x00cc HALT bus=IF read32[0x00d4] flush=halt IF/ID=- ID/EX=- PC=0x00d4 ACC=0 AR=0x0000 SP=0xfff0

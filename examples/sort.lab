@@ -1,0 +1,34 @@
+buffer length[4];
+buffer received[4];
+buffer have_length[4];
+buffer counts[256];
+
+@input(byte) {
+    if (load_word(have_length)) {
+        let n = load_word(received);
+        if (load_word(length) - n) {
+            let slot = counts + byte;
+            store_byte(slot, load_byte(slot) + 1);
+            store_word(received, n + 1);
+        }
+    } else {
+        store_word(length, byte);
+        store_word(have_length, 1);
+    }
+}
+
+while (1 - load_word(have_length)) {}
+let remaining = load_word(length);
+while (remaining - load_word(received)) {}
+
+put_byte(remaining);
+let value = 0;
+while (remaining) {
+    let copies = load_byte(counts + value);
+    while (copies) {
+        put_byte(value);
+        copies = copies - 1;
+        remaining = remaining - 1;
+    }
+    value = value + 1;
+}

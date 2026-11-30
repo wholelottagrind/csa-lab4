@@ -224,6 +224,20 @@ java -cp build/lab4.jar MachineKt build/irq-handler.bin --mode=sequential --inpu
 | [irq-handler.toml](golden/irq-handler.toml) | Вызов процедуры из обработчика и возврат к прерванному присваиванию. |
 | [hello_user_name.toml](golden/hello_user_name.toml) | Обработчик собирает до 32 байтов имени в Pascal-строку. На переводе строки ставит флаг, основная программа печатает приветствие. |
 
+### Приветствие по имени
+
+[hello_user_name.lab](examples/hello_user_name.lab) печатает вопрос и ждёт имя. В [расписании ввода](examples/hello_user_name.input) по одному приходят буквы имени Alice, а за ними перевод строки. Обработчик складывает буквы в Pascal-строку. Когда приходит перевод строки, он ставит флаг, и основная программа печатает приветствие.
+
+```sh
+java -cp build/lab4.jar CompilerKt examples/hello_user_name.lab build/hello_user_name.bin
+java -cp build/lab4.jar MachineKt build/hello_user_name.bin --input=examples/hello_user_name.input 2>build/hello_user_name.trace
+```
+
+```text
+What is your name?
+Hello, Alice!
+```
+
 ### Потоковый `cat`
 
 В [cat.lab](examples/cat.lab) обработчик отправляет каждый ненулевой байт в выходной порт. Байт `0x00` означает конец ввода. При его получении обработчик ставит флаг `done`, после возврата основная программа выходит из цикла и доходит до `HALT`. Для пустого ввода достаточно прислать один ноль.
@@ -233,7 +247,7 @@ java -cp build/lab4.jar CompilerKt examples/cat.lab build/cat.bin
 java -cp build/lab4.jar MachineKt build/cat.bin --input=examples/cat.input 2>build/cat.trace
 ```
 
-В [расписании](examples/cat.input) буква `O` приходит на такте 10, `K` на такте 90, перевод строки на такте 170 и ноль на такте 250. Получаем `OK` с переводом строки. До прихода нуля программа может ждать сколько угодно и использует один и тот же кадр стека для каждого байта.
+В [расписании](examples/cat.input) буква `O` приходит на такте 10, `K` на такте 90, перевод строки на такте 170 и ноль на такте 250. Получаем `OK` с переводом строки. До прихода нуля основная программа остаётся в цикле ожидания, а обработчик использует один и тот же кадр стека для каждого байта. По умолчанию модель даёт программе до 10 000 тактов. Если этого мало, после имени образа указываем больший предел, чтобы программа успела принять ноль и дойти до `HALT`.
 
 ### Сортировка списка
 

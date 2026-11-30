@@ -30,5 +30,8 @@ jobs:
           java -jar "$RUNNER_TEMP/ktlint.jar" --format 'src/**/*.kt'
           git diff --exit-code -- src
 
+      - name: Type-check the Python test suite
+        run: npx --yes pyright@1.1.408
+
       - name: Compile and test both execution modes
         run: python3 test.py

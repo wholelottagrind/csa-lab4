@@ -238,28 +238,46 @@ private class Compiler(private val layout: MemoryLayout) {
 
     private fun binary(value: Expression.Binary, frame: Frame) {
         expression(value.left, frame)
-        if (value.operator != "*" && value.right is Expression.Number) {
-            val sign = if (value.operator == "+") 1 else -1
-            val immediate = value.right.value.toLong() * sign
-            if (immediate in -0x800000..0x7fffff) {
-                emit(Opcode.ADDI, immediate.toInt())
-                return
+        val immediate = immediateAddend(value)
+        if (immediate != null) {
+            emit(Opcode.ADDI, immediate)
+        } else {
+            val left = frame.allocate()
+            emit(Opcode.STF, left)
+            expression(value.right, frame)
+            when (value.operator) {
+                "+" -> emit(Opcode.ADDF, left)
+                "*" -> emit(Opcode.MULF, left)
+                "==", "!=" -> emit(Opcode.SUBF, left)
+                "-" -> {
+                    val right = frame.allocate()
+                    emit(Opcode.STF, right)
+                    emit(Opcode.LDF, left)
+                    emit(Opcode.SUBF, right)
+                }
+                else -> error("Unknown operator: ${value.operator}")
             }
         }
-        val left = frame.allocate()
-        emit(Opcode.STF, left)
-        expression(value.right, frame)
-        when (value.operator) {
-            "+" -> emit(Opcode.ADDF, left)
-            "*" -> emit(Opcode.MULF, left)
-            "-" -> {
-                val right = frame.allocate()
-                emit(Opcode.STF, right)
-                emit(Opcode.LDF, left)
-                emit(Opcode.SUBF, right)
-            }
-            else -> error("Unknown operator: ${value.operator}")
+        if (value.operator == "==" || value.operator == "!=") {
+            val equal = Label()
+            val end = Label()
+            emit(Opcode.JZ, target = equal)
+            emit(Opcode.LDI, if (value.operator == "!=") 1 else 0)
+            emit(Opcode.JMP, target = end)
+            bind(equal)
+            emit(Opcode.LDI, if (value.operator == "==") 1 else 0)
+            bind(end)
         }
+    }
+
+    private fun immediateAddend(value: Expression.Binary): Int? {
+        val right = (value.right as? Expression.Number)?.value?.toLong() ?: return null
+        val addend = when (value.operator) {
+            "+" -> right
+            "-", "==", "!=" -> -right
+            else -> return null
+        }
+        return if (addend in -0x800000..0x7fffff) addend.toInt() else null
     }
 
     private fun staticData(bytes: ByteArray): Label = Label().also { data += Data(it, bytes) }

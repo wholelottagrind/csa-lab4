@@ -130,7 +130,7 @@ private val RESERVED_KEYWORDS = setOf("fn", "let", "while", "if", "else", "buffe
 class Parser(private val source: String) {
     private val token = Regex(
         """\s+|//[^\r\n]*|0[xX][0-9a-fA-F]+|[0-9]+|[A-Za-z_][A-Za-z_0-9]*|""" +
-            """"(?:[^"\\\r\n]|\\[nrt0"\\])*"|[@{}();,=+*\[\]\-]""",
+            """"(?:[^"\\\r\n]|\\[nrt0"\\])*"|==|!=|[@{}();,=+*\[\]\-]""",
     )
     private val identifier = Regex("[A-Za-z_][A-Za-z_0-9]*")
     private var offset = 0
@@ -216,7 +216,9 @@ class Parser(private val source: String) {
         return statement
     }
 
-    private fun expression(): Expression = binary(::product, setOf("+", "-"))
+    private fun expression(): Expression = binary(::sum, setOf("==", "!="))
+
+    private fun sum(): Expression = binary(::product, setOf("+", "-"))
 
     private fun product(): Expression = binary(::primary, setOf("*"))
 

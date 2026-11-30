@@ -5,18 +5,18 @@ buffer partial[4];
 
 @input(byte) {
     let n = load_word(received);
-    if (16 - n) {
+    if (n != 16) {
         store_byte(operands + n, byte);
         store_word(received, n + 1);
     }
 }
 
-while (16 - load_word(received)) {}
+while (load_word(received) != 16) {}
 
 // Each low-word byte sum fits in nine bits.
 let i = 0;
 let carry = 0;
-while (4 - i) {
+while (i != 4) {
     let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
     store_word(partial, sum);
     store_byte(result + i, sum);
@@ -28,7 +28,7 @@ let high = load_word(operands + 4) + load_word(operands + 12) + carry;
 store_word(result + 4, high);
 
 i = 0;
-while (8 - i) {
+while (i != 8) {
     put_byte(load_byte(result + i));
     i = i + 1;
 }

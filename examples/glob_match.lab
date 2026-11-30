@@ -5,12 +5,12 @@ buffer result[4];
 
 @input(byte) {
     let line = load_word(lines);
-    if (2 - line) {
+    if (line != 2) {
         let target = pattern;
         if (line) { target = text; }
-        if (byte - 10) {
+        if (byte != 10) {
             let size = load_word(target);
-            if (31 - size) {
+            if (size != 31) {
                 store_byte(target + 4 + size, byte);
                 store_word(target, size + 1);
             } else {
@@ -32,11 +32,11 @@ fn match(pattern_address) {
     let retry = t;
     let failed = 0;
 
-    while (text_end - t) {
+    while (t != text_end) {
         let token = 256;
-        if (pattern_end - p) { token = load_byte(p); }
-        if (token - 42) {
-            if ((token - 63) * (token - load_byte(t))) {
+        if (p != pattern_end) { token = load_byte(p); }
+        if (token != 42) {
+            if ((token != 63) * (token != load_byte(t))) {
                 if (after_star) {
                     retry = retry + 1;
                     t = retry;
@@ -57,21 +57,21 @@ fn match(pattern_address) {
     }
 
     // Only trailing stars can still match an empty suffix.
-    while (pattern_end - p) {
-        if (load_byte(p) - 42) {
+    while (p != pattern_end) {
+        if (load_byte(p) != 42) {
             failed = 1;
             p = pattern_end;
         } else {
             p = p + 1;
         }
     }
-    store_word(result, 1 - failed);
+    store_word(result, failed == 0);
 }
 
-while (2 - load_word(lines)) {}
-if (load_word(result)) {} else { match(pattern); }
+while (load_word(lines) != 2) {}
+if (load_word(result) == 0) { match(pattern); }
 let i = 0;
-while (4 - i) {
+while (i != 4) {
     put_byte(load_byte(result + i));
     i = i + 1;
 }

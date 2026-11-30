@@ -17,6 +17,40 @@ class CompilerAndMachine(unittest.TestCase):
         self.assertEqual(run(program, mode).output, b"AD")
 
     @both_modes
+    def test_comparison_precedence_and_associativity(self, mode: Mode) -> None:
+        program = compile_source("""
+            put_byte(1 + 2 * 3 == 7 != 0);
+            put_byte(1 + (2 == 7));
+        """)
+        self.assertIn("    put_byte((!= (== (+ 1 (* 2 3)) 7) 0))", program.ast.splitlines())
+        self.assertIn("    put_byte((+ 1 (== 2 7)))", program.ast.splitlines())
+        self.assertEqual(run(program, mode).output, bytes([1, 1]))
+
+    @both_modes
+    def test_comparisons_produce_zero_or_one(self, mode: Mode) -> None:
+        program = compile_source("""
+            let a = 0x80000000;
+            let b = 0x7fffffff;
+            put_byte(a == a);
+            put_byte(a == b);
+            put_byte(a != a);
+            put_byte(a != b);
+            put_byte(a == 0x80000000);
+            put_byte((b != 0x80000000) + 10);
+        """)
+        self.assertEqual(run(program, mode).output, bytes([1, 0, 0, 1, 1, 11]))
+
+    @both_modes
+    def test_comparisons_with_small_literals_in_conditions(self, mode: Mode) -> None:
+        program = compile_source("""
+            let n=2;
+            while (n!=4) { n = n + 1; }
+            if (n==4) { put_byte(n); }
+        """)
+        self.assertEqual(program.listing.count(" - ADDI -4\n"), 2)
+        self.assertEqual(run(program, mode).output, bytes([4]))
+
+    @both_modes
     def test_hello_writes_its_first_byte_on_the_store_tick(self, mode: Mode) -> None:
         first_write = 48 if mode == "sequential" else 29
         program = example("hello")

@@ -52,7 +52,7 @@ class CompilerAndMachine(unittest.TestCase):
 
     @both_modes
     def test_hello_writes_its_first_byte_on_the_store_tick(self, mode: Mode) -> None:
-        first_write = 48 if mode == "sequential" else 29
+        first_write = 60 if mode == "sequential" else 35
         program = example("hello")
         self.assertEqual(run(program, mode, pause_at=first_write - 1).output, b"")
         self.assertEqual(run(program, mode, pause_at=first_write).output, b"H")
@@ -96,8 +96,8 @@ class ExecutionStatistics(unittest.TestCase):
         straight_line = machine_code("LDI 5", "ADDI 2", "HALT")
         for program, schedule, output, retired, sequential, pipeline in [
             (straight_line, None, b"", 3, 9, 5),
-            (example("pipeline-sum"), None, b"B", 132, 396, 239),
-            (example("hello"), None, b"Hello, world!\n", 185, 555, 325),
+            (example("pipeline-sum"), None, b"B", 179, 537, 311),
+            (example("hello"), None, b"Hello, world!\n", 244, 732, 415),
             (irq_example(), example_input("irq"), b"A!", 8, 25, 17),
         ]:
             for mode, ticks in zip(MODES, (sequential, pipeline), strict=True):

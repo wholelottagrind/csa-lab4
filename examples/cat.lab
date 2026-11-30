@@ -1,7 +1,7 @@
 buffer done[4];
 
 @input(byte) {
-    if (1 - load_word(done)) {
+    if (load_word(done) == 0) {
         if (byte) {
             put_byte(byte);
         } else {
@@ -10,4 +10,4 @@ buffer done[4];
     }
 }
 
-while (1 - load_word(done)) {}
+while (load_word(done) == 0) {}

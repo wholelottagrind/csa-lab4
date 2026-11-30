@@ -6,7 +6,7 @@ buffer counts[256];
 @input(byte) {
     if (load_word(have_length)) {
         let n = load_word(received);
-        if (load_word(length) - n) {
+        if (n != load_word(length)) {
             let slot = counts + byte;
             store_byte(slot, load_byte(slot) + 1);
             store_word(received, n + 1);
@@ -17,15 +17,15 @@ buffer counts[256];
     }
 }
 
-while (1 - load_word(have_length)) {}
+while (load_word(have_length) == 0) {}
 let remaining = load_word(length);
-while (remaining - load_word(received)) {}
+while (load_word(received) != remaining) {}
 
 put_byte(remaining);
 let value = 0;
-while (remaining) {
+while (remaining != 0) {
     let copies = load_byte(counts + value);
-    while (copies) {
+    while (copies != 0) {
         put_byte(value);
         copies = copies - 1;
         remaining = remaining - 1;

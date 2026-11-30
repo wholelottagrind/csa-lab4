@@ -2,7 +2,7 @@ source = '''
 fn print(s) {
     let length = load_word(s);
     let address = s + 4;
-    while (length) {
+    while (length != 0) {
         put_byte(load_byte(address));
         address = address + 1;
         length = length - 1;
@@ -19,7 +19,7 @@ program
   fn print(s)
     let length = load_word(s)
     let address = (+ s 4)
-    while length
+    while (!= length 0)
       put_byte(load_byte(address))
       set address = (+ address 1)
       set length = (- length 1)
@@ -30,7 +30,7 @@ program
 listing = '''
 0x0000 - 00000000 - reserved
 0x0004 - 0f000000 - ADJSP 0
-0x0008 - 01000070 - LDI 112
+0x0008 - 01000084 - LDI 132
 0x000c - 0d000018 - CALL 0x0018
 0x0010 - 0f000000 - ADJSP 0
 0x0014 - 00000000 - HALT
@@ -43,32 +43,38 @@ listing = '''
 0x0030 - 07000004 - ADDI 4
 0x0034 - 06000008 - STF [SP+8]
 0x0038 - 05000004 - LDF [SP+4]
-0x003c - 0c000068 - JZ 0x0068
-0x0040 - 05000008 - LDF [SP+8]
-0x0044 - 03000000 - LDB
-0x0048 - 0400fff4 - ST 0xfff4
-0x004c - 05000008 - LDF [SP+8]
-0x0050 - 07000001 - ADDI 1
-0x0054 - 06000008 - STF [SP+8]
-0x0058 - 05000004 - LDF [SP+4]
-0x005c - 07ffffff - ADDI -1
-0x0060 - 06000004 - STF [SP+4]
-0x0064 - 0b000038 - JMP 0x0038
-0x0068 - 0f00000c - ADJSP 12
-0x006c - 0e000000 - RET
-0x0070 - 0e00000048656c6c6f2c20776f726c64210a - data (bytes in memory order)
+0x003c - 07000000 - ADDI 0
+0x0040 - 0c00004c - JZ 0x004c
+0x0044 - 01000001 - LDI 1
+0x0048 - 0b000050 - JMP 0x0050
+0x004c - 01000000 - LDI 0
+0x0050 - 0c00007c - JZ 0x007c
+0x0054 - 05000008 - LDF [SP+8]
+0x0058 - 03000000 - LDB
+0x005c - 0400fff4 - ST 0xfff4
+0x0060 - 05000008 - LDF [SP+8]
+0x0064 - 07000001 - ADDI 1
+0x0068 - 06000008 - STF [SP+8]
+0x006c - 05000004 - LDF [SP+4]
+0x0070 - 07ffffff - ADDI -1
+0x0074 - 06000004 - STF [SP+4]
+0x0078 - 0b000038 - JMP 0x0038
+0x007c - 0f00000c - ADJSP 12
+0x0080 - 0e000000 - RET
+0x0084 - 0e00000048656c6c6f2c20776f726c64210a - data (bytes in memory order)
 '''
 
 binary_hex = '''
-00 00 00 00 00 00 00 0f 70 00 00 01 18 00 00 0d
+00 00 00 00 00 00 00 0f 84 00 00 01 18 00 00 0d
 00 00 00 0f 00 00 00 00 f4 ff ff 0f 00 00 00 06
 00 00 00 05 00 00 00 02 04 00 00 06 00 00 00 05
-04 00 00 07 08 00 00 06 04 00 00 05 68 00 00 0c
-08 00 00 05 00 00 00 03 f4 ff 00 04 08 00 00 05
-01 00 00 07 08 00 00 06 04 00 00 05 ff ff ff 07
-04 00 00 06 38 00 00 0b 0c 00 00 0f 00 00 00 0e
-0e 00 00 00 48 65 6c 6c 6f 2c 20 77 6f 72 6c 64
-21 0a
+04 00 00 07 08 00 00 06 04 00 00 05 00 00 00 07
+4c 00 00 0c 01 00 00 01 50 00 00 0b 00 00 00 01
+7c 00 00 0c 08 00 00 05 00 00 00 03 f4 ff 00 04
+08 00 00 05 01 00 00 07 08 00 00 06 04 00 00 05
+ff ff ff 07 04 00 00 06 38 00 00 0b 0c 00 00 0f
+00 00 00 0e 0e 00 00 00 48 65 6c 6c 6f 2c 20 77
+6f 72 6c 64 21 0a
 '''
 
 [sequential]
@@ -77,30 +83,30 @@ trace = '''
    1 IF @0x0004 0f000000           PC=0x0008 ACC=0 AR=0x0000 SP=0xfff0 read32[0x0004]
    2 ID @0x0004 ADJSP 0            PC=0x0008 ACC=0 AR=0x0000 SP=0xfff0
    3 EX @0x0004 ADJSP 0            PC=0x0008 ACC=0 AR=0x0000 SP=0xfff0
-   4 IF @0x0008 01000070           PC=0x000c ACC=0 AR=0x0000 SP=0xfff0 read32[0x0008]
-   5 ID @0x0008 LDI 112            PC=0x000c ACC=0 AR=0x0000 SP=0xfff0
-   6 EX @0x0008 LDI 112            PC=0x000c ACC=112 AR=0x0000 SP=0xfff0
-   7 IF @0x000c 0d000018           PC=0x0010 ACC=112 AR=0x0000 SP=0xfff0 read32[0x000c]
-   8 ID @0x000c CALL 0x0018        PC=0x0010 ACC=112 AR=0x0000 SP=0xfff0
-   9 EX @0x000c CALL 0x0018        PC=0x0018 ACC=112 AR=0x0000 SP=0xffec write32[0xffec]=16
-  10 IF @0x0018 0ffffff4           PC=0x001c ACC=112 AR=0x0000 SP=0xffec read32[0x0018]
-  11 ID @0x0018 ADJSP -12          PC=0x001c ACC=112 AR=0x0000 SP=0xffec
-  12 EX @0x0018 ADJSP -12          PC=0x001c ACC=112 AR=0x0000 SP=0xffe0
-  43 IF @0x0044 03000000           PC=0x0048 ACC=116 AR=0x0000 SP=0xffe0 read32[0x0044]
-  44 ID @0x0044 LDB                PC=0x0048 ACC=116 AR=0x0000 SP=0xffe0
-  45 EX @0x0044 LDB                PC=0x0048 ACC=72 AR=0x0000 SP=0xffe0 read8[0x0074]
-  46 IF @0x0048 0400fff4           PC=0x004c ACC=72 AR=0x0000 SP=0xffe0 read32[0x0048]
-  47 ID @0x0048 ST 0xfff4          PC=0x004c ACC=72 AR=0x0000 SP=0xffe0
-  48 EX @0x0048 ST 0xfff4          PC=0x004c ACC=72 AR=0x0000 SP=0xffe0 out=0x48
- 547 IF @0x006c 0e000000           PC=0x0070 ACC=0 AR=0x0000 SP=0xffec read32[0x006c]
- 548 ID @0x006c RET                PC=0x0070 ACC=0 AR=0x0000 SP=0xffec
- 549 EX @0x006c RET                PC=0x0010 ACC=0 AR=0x0000 SP=0xfff0 read32[0xffec]
- 550 IF @0x0010 0f000000           PC=0x0014 ACC=0 AR=0x0000 SP=0xfff0 read32[0x0010]
- 551 ID @0x0010 ADJSP 0            PC=0x0014 ACC=0 AR=0x0000 SP=0xfff0
- 552 EX @0x0010 ADJSP 0            PC=0x0014 ACC=0 AR=0x0000 SP=0xfff0
- 553 IF @0x0014 00000000           PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 read32[0x0014]
- 554 ID @0x0014 HALT               PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0
- 555 EX @0x0014 HALT               PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0
+   4 IF @0x0008 01000084           PC=0x000c ACC=0 AR=0x0000 SP=0xfff0 read32[0x0008]
+   5 ID @0x0008 LDI 132            PC=0x000c ACC=0 AR=0x0000 SP=0xfff0
+   6 EX @0x0008 LDI 132            PC=0x000c ACC=132 AR=0x0000 SP=0xfff0
+   7 IF @0x000c 0d000018           PC=0x0010 ACC=132 AR=0x0000 SP=0xfff0 read32[0x000c]
+   8 ID @0x000c CALL 0x0018        PC=0x0010 ACC=132 AR=0x0000 SP=0xfff0
+   9 EX @0x000c CALL 0x0018        PC=0x0018 ACC=132 AR=0x0000 SP=0xffec write32[0xffec]=16
+  10 IF @0x0018 0ffffff4           PC=0x001c ACC=132 AR=0x0000 SP=0xffec read32[0x0018]
+  11 ID @0x0018 ADJSP -12          PC=0x001c ACC=132 AR=0x0000 SP=0xffec
+  12 EX @0x0018 ADJSP -12          PC=0x001c ACC=132 AR=0x0000 SP=0xffe0
+  55 IF @0x0058 03000000           PC=0x005c ACC=136 AR=0x0000 SP=0xffe0 read32[0x0058]
+  56 ID @0x0058 LDB                PC=0x005c ACC=136 AR=0x0000 SP=0xffe0
+  57 EX @0x0058 LDB                PC=0x005c ACC=72 AR=0x0000 SP=0xffe0 read8[0x0088]
+  58 IF @0x005c 0400fff4           PC=0x0060 ACC=72 AR=0x0000 SP=0xffe0 read32[0x005c]
+  59 ID @0x005c ST 0xfff4          PC=0x0060 ACC=72 AR=0x0000 SP=0xffe0
+  60 EX @0x005c ST 0xfff4          PC=0x0060 ACC=72 AR=0x0000 SP=0xffe0 out=0x48
+ 724 IF @0x0080 0e000000           PC=0x0084 ACC=0 AR=0x0000 SP=0xffec read32[0x0080]
+ 725 ID @0x0080 RET                PC=0x0084 ACC=0 AR=0x0000 SP=0xffec
+ 726 EX @0x0080 RET                PC=0x0010 ACC=0 AR=0x0000 SP=0xfff0 read32[0xffec]
+ 727 IF @0x0010 0f000000           PC=0x0014 ACC=0 AR=0x0000 SP=0xfff0 read32[0x0010]
+ 728 ID @0x0010 ADJSP 0            PC=0x0014 ACC=0 AR=0x0000 SP=0xfff0
+ 729 EX @0x0010 ADJSP 0            PC=0x0014 ACC=0 AR=0x0000 SP=0xfff0
+ 730 IF @0x0014 00000000           PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 read32[0x0014]
+ 731 ID @0x0014 HALT               PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0
+ 732 EX @0x0014 HALT               PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0
 '''
 
 [pipeline]
@@ -108,9 +114,9 @@ output = "Hello, world!\n"
 trace = '''
    1 IF=@0x0004 ID=- EX=- bus=IF read32[0x0004] PC=0x0008 ACC=0 AR=0x0000 SP=0xfff0
    2 IF=@0x0008 ID=@0x0004 ADJSP 0 EX=- bus=IF read32[0x0008] PC=0x000c ACC=0 AR=0x0000 SP=0xfff0
-   3 IF=@0x000c ID=@0x0008 LDI 112 EX=@0x0004 ADJSP 0 bus=IF read32[0x000c] PC=0x0010 ACC=0 AR=0x0000 SP=0xfff0
-  28 IF=@0x004c ID=@0x0048 ST 0xfff4 EX=- bus=IF read32[0x004c] PC=0x0050 ACC=72 AR=0x0000 SP=0xffe0
-  29 IF=wait ID=@0x004c LDF [SP+8] EX=@0x0048 ST 0xfff4 bus=EX out=0x48 PC=0x0050 ACC=72 AR=0x0000 SP=0xffe0
-  30 IF=wait ID=- EX=@0x004c LDF [SP+8] bus=EX read32[0xffe8] PC=0x0050 ACC=116 AR=0x0000 SP=0xffe0
- 325 IF=@0x001c ID=@0x0018 ADJSP -12 EX=@0x0014 HALT bus=IF read32[0x001c] flush=halt IF/ID=- ID/EX=- PC=0x001c ACC=0 AR=0x0000 SP=0xfff0
+   3 IF=@0x000c ID=@0x0008 LDI 132 EX=@0x0004 ADJSP 0 bus=IF read32[0x000c] PC=0x0010 ACC=0 AR=0x0000 SP=0xfff0
+  34 IF=@0x0060 ID=@0x005c ST 0xfff4 EX=- bus=IF read32[0x0060] PC=0x0064 ACC=72 AR=0x0000 SP=0xffe0
+  35 IF=wait ID=@0x0060 LDF [SP+8] EX=@0x005c ST 0xfff4 bus=EX out=0x48 PC=0x0064 ACC=72 AR=0x0000 SP=0xffe0
+  36 IF=wait ID=- EX=@0x0060 LDF [SP+8] bus=EX read32[0xffe8] PC=0x0064 ACC=136 AR=0x0000 SP=0xffe0
+ 415 IF=@0x001c ID=@0x0018 ADJSP -12 EX=@0x0014 HALT bus=IF read32[0x001c] flush=halt IF/ID=- ID/EX=- PC=0x001c ACC=0 AR=0x0000 SP=0xfff0
 '''

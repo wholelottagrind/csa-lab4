@@ -21,10 +21,10 @@ EVENTS = {
 }
 TICKS = {
     # Compare b with a, extend the last star, and restore both cursors.
-    ("glob_match", "pipeline"): range(2186, 2212),
-    ("hello", "sequential"): [*range(1, 13), *range(43, 49), *range(547, 556)],
-    ("hello", "pipeline"): [1, 2, 3, 28, 29, 30, 325],
-    ("hello_user_name", "pipeline"): [999, 1000, 1004, 1066, 2425],
+    ("glob_match", "pipeline"): range(2229, 2256),
+    ("hello", "sequential"): [*range(1, 13), *range(55, 61), *range(724, 733)],
+    ("hello", "pipeline"): [1, 2, 3, 34, 35, 36, 415],
+    ("hello_user_name", "pipeline"): [999, 1000, 1001, 1005, 1065, 2532],
     ("irq-handler", "pipeline"): [10, 11, 30, 37, 41],
 }
 

@@ -12,17 +12,17 @@ buffer factor[6];
 buffer sign_bits[4];
 
 @input(byte) {
-    if (1 - load_word(ready)) {
+    if (load_word(ready) == 0) {
         let n = load_word(received);
         store_byte(request + n, byte);
         n = n + 1;
         store_word(received, n);
-        if (n - 4) {} else {
+        if (n == 4) {
             let count = load_word(request);
-            if (count - load_byte(request)) {
+            if (count != load_byte(request)) {
                 store_word(error, 0xffffffff);
             } else {
-                if (count) {} else { store_word(error, 0xffffffff); }
+                if (count == 0) { store_word(error, 0xffffffff); }
             }
             if (load_word(error)) {
                 store_word(target, 4);
@@ -30,7 +30,7 @@ buffer sign_bits[4];
                 store_word(target, 4 + 8 * count);
             }
         }
-        if (n - load_word(target)) {} else { store_word(ready, 1); }
+        if (n == load_word(target)) { store_word(ready, 1); }
     }
 }
 
@@ -58,7 +58,7 @@ fn power(pair) {
         let value = 1;
         if (exp) {
             value = base;
-            if (exp - 1) {
+            if (exp != 1) {
                 store_word(sign_bits, load_byte(pair + 3) * 2);
                 let negative = load_byte(sign_bits + 1);
                 let k = base;
@@ -69,9 +69,9 @@ fn power(pair) {
                 } else {
                     store_word(magnitude, k);
                     let left = exp - 1;
-                    if (k) {} else { left = 0; }
-                    if (k - 1) {} else { left = 0; }
-                    while (left) {
+                    if (k == 0) { left = 0; }
+                    if (k == 1) { left = 0; }
+                    while (left != 0) {
                         multiply(k);
                         left = left - 1;
                         if (load_word(error)) { left = 0; }
@@ -81,10 +81,10 @@ fn power(pair) {
                     let negative_result = negative * exp * 0x80000000;
                     store_word(sign_bits, load_byte(magnitude + 3) * 2);
                     if (load_byte(sign_bits + 1)) {
-                        if (value - 0x80000000) {
+                        if (value != 0x80000000) {
                             store_word(error, 0xcccccccc);
                         } else {
-                            if (negative_result) {} else { store_word(error, 0xcccccccc); }
+                            if (negative_result == 0) { store_word(error, 0xcccccccc); }
                         }
                     }
                     if (negative_result) { value = 0 - value; }
@@ -97,16 +97,16 @@ fn power(pair) {
 
 fn print_word(address) {
     let i = 0;
-    while (4 - i) {
+    while (i != 4) {
         put_byte(load_byte(address + i));
         i = i + 1;
     }
 }
 
-while (1 - load_word(ready)) {}
+while (load_word(ready) == 0) {}
 let count = load_word(request);
 let i = 0;
-while (count - i) {
+while (i != count) {
     if (load_word(error)) {
         i = count;
     } else {
@@ -118,7 +118,7 @@ if (load_word(error)) {
     print_word(error);
 } else {
     i = 0;
-    while (count - i) {
+    while (i != count) {
         print_word(request + 4 + 8 * i);
         i = i + 1;
     }

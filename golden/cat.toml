@@ -1,4 +1,4 @@
-[source]
+source = '''
 buffer done[4];
 
 @input(byte) {
@@ -12,8 +12,17 @@ buffer done[4];
 }
 
 while (1 - load_word(done)) {}
+'''
 
-[ast]
+input = '''
+# tick  byte
+10      0x4f
+90      0x4b
+170     0x0a
+250     0x00
+'''
+
+ast = '''
 program
   buffer done[4]
   @input(byte)
@@ -24,8 +33,9 @@ program
         store_word(done, 1)
   main
     while (- 1 load_word(done))
+'''
 
-[listing]
+listing = '''
 0x0000 - 00000034 - input IRQ vector
 0x0004 - 0ffffff8 - ADJSP -8
 0x0008 - 01000001 - LDI 1
@@ -63,8 +73,9 @@ program
 0x0088 - 0f00000c - ADJSP 12
 0x008c - 10000000 - IRET
 0x0090 - 00000000 - data (bytes in memory order)
+'''
 
-[binary bytes]
+binary_hex = '''
 34 00 00 00 f8 ff ff 0f 01 00 00 01 00 00 00 06
 90 00 00 01 00 00 00 02 04 00 00 06 00 00 00 05
 04 00 00 09 2c 00 00 0c 08 00 00 0b 08 00 00 0f
@@ -75,18 +86,14 @@ program
 f4 ff 00 04 88 00 00 0b 90 00 00 01 00 00 00 11
 01 00 00 01 00 00 00 13 0c 00 00 0f 00 00 00 10
 00 00 00 00
+'''
 
-[input]
-# tick  byte
-10      0x4f
-90      0x4b
-170     0x0a
-250     0x00
+[sequential]
+output = "OK\n"
 
-[output]
-OK
-
-[trace: pipeline, NUL terminator and halt]
+[pipeline]
+output = "OK\n"
+trace = '''
   10 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0034 ACC=0 AR=0x0000 SP=0xffe8 arrival=0x4f accept IRQ return=0x001c
   14 IF=wait ID=@0x003c ADJSP -12 EX=@0x0038 LDB bus=EX in[0xfff0]=0x4f PC=0x0040 ACC=79 AR=0x0000 SP=0xffe8 irq
   36 IF=wait ID=- EX=@0x0070 ST 0xfff4 bus=EX out=0x4f PC=0x0074 ACC=79 AR=0x0000 SP=0xffdc irq
@@ -105,3 +112,4 @@ OK
  254 IF=wait ID=@0x003c ADJSP -12 EX=@0x0038 LDB bus=EX in[0xfff0]=0x00 PC=0x0040 ACC=0 AR=0x0000 SP=0xffe8 irq
  282 IF=@0x0094 ID=@0x0090 fault EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0008 ACC=1 AR=0x0000 SP=0xffe8 irq
  301 IF=@0x0038 ID=@0x0034 LDI 65520 EX=@0x0030 HALT bus=IF read32[0x0038] flush=halt IF/ID=- ID/EX=- PC=0x0038 ACC=0 AR=0x0000 SP=0xfff0
+'''

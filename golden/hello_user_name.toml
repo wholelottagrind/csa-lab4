@@ -1,4 +1,4 @@
-[source]
+source = '''
 buffer name[36];  // Four-byte Pascal length followed by 32 bytes of text.
 buffer ready[4];
 
@@ -31,8 +31,19 @@ while (1 - load_word(ready)) {}
 print("Hello, ");
 print(name);
 print("!\n");
+'''
 
-[ast]
+input = '''
+# tick  UTF-8 byte
+1000    0x41
+1200    0x6c
+1400    0x69
+1600    0x63
+1800    0x65
+2000    0x0a
+'''
+
+ast = '''
 program
   buffer name[36]
   buffer ready[4]
@@ -58,8 +69,9 @@ program
     print("Hello, ")
     print(name)
     print("!\n")
+'''
 
-[listing]
+listing = '''
 0x0000 - 000000ac - input IRQ vector
 0x0004 - 0ffffff8 - ADJSP -8
 0x0008 - 01000188 - LDI 392
@@ -153,8 +165,9 @@ program
 0x0188 - 130000005768617420697320796f7572206e616d653f0a - data (bytes in memory order)
 0x019f - 0700000048656c6c6f2c20 - data (bytes in memory order)
 0x01aa - 02000000210a - data (bytes in memory order)
+'''
 
-[binary bytes]
+binary_hex = '''
 ac 00 00 00 f8 ff ff 0f 88 01 00 01 54 00 00 0d
 01 00 00 01 00 00 00 06 84 01 00 01 00 00 00 02
 04 00 00 06 00 00 00 05 04 00 00 09 34 00 00 0c
@@ -182,21 +195,11 @@ f6 ff ff 07 48 01 00 0c 60 01 00 01 00 00 00 02
 00 00 00 00 00 00 00 00 13 00 00 00 57 68 61 74
 20 69 73 20 79 6f 75 72 20 6e 61 6d 65 3f 0a 07
 00 00 00 48 65 6c 6c 6f 2c 20 02 00 00 00 21 0a
+'''
 
-[input]
-# tick  UTF-8 byte
-1000    0x41
-1200    0x6c
-1400    0x69
-1600    0x63
-1800    0x65
-2000    0x0a
-
-[output]
-What is your name?
-Hello, Alice!
-
-[trace: arrivals, handler entry, port reads, shared writes and return]
+[sequential]
+output = "What is your name?\nHello, Alice!\n"
+trace = '''
 1000 IRQ @0x0010 accept IRQ         PC=0x00ac ACC=1 AR=0x0000 SP=0xffe8 arrival=0x41 irq read32[0x0000]
 1006 EX @0x00b0 LDB                PC=0x00b4 ACC=65 AR=0x0000 SP=0xffe8 irq in[0xfff0]=0x41
 1099 EX @0x012c STBAR              PC=0x0130 ACC=65 AR=0x0164 SP=0xffcc irq write8[0x0164]=65
@@ -231,3 +234,14 @@ Hello, Alice!
 2058 EX @0x0154 STWAR              PC=0x0158 ACC=1 AR=0x0184 SP=0xffcc irq write32[0x0184]=1
 2064 EX @0x015c IRET               PC=0x0014 ACC=1 AR=0x0000 SP=0xffe8 irq
 2721 EX @0x0050 HALT               PC=0x0054 ACC=0 AR=0x0000 SP=0xfff0
+'''
+
+[pipeline]
+output = "What is your name?\nHello, Alice!\n"
+trace = '''
+ 999 IF=@0x002c ID=- EX=- bus=IF read32[0x002c] PC=0x0030 ACC=1 AR=0x0000 SP=0xffe8
+1000 IF=blocked(CU:irq) ID=@0x002c JZ 0x0034 EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00ac ACC=1 AR=0x0000 SP=0xffe8 arrival=0x41 accept IRQ return=0x002c
+1004 IF=wait ID=@0x00b4 ADJSP -28 EX=@0x00b0 LDB bus=EX in[0xfff0]=0x41 PC=0x00b8 ACC=65 AR=0x0000 SP=0xffe8 irq
+1066 IF=@0x0164 ID=@0x0160 fault EX=@0x015c IRET bus=IF read32[0x0164] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xffe8 irq
+2425 IF=@0x0058 ID=@0x0054 ADJSP -12 EX=@0x0050 HALT bus=IF read32[0x0058] flush=halt IF/ID=- ID/EX=- PC=0x0058 ACC=0 AR=0x0000 SP=0xfff0
+'''

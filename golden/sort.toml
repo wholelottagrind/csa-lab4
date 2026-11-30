@@ -1,4 +1,4 @@
-[source]
+source = '''
 buffer length[4];
 buffer received[4];
 buffer have_length[4];
@@ -33,8 +33,19 @@ while (remaining) {
     }
     value = value + 1;
 }
+'''
 
-[ast]
+input = '''
+# tick  byte (length, then five unsigned numbers)
+10      5
+260     9
+510     2
+760     0
+1010    9
+1260    3
+'''
+
+ast = '''
 program
   buffer length[4]
   buffer received[4]
@@ -63,8 +74,9 @@ program
         set copies = (- copies 1)
         set remaining = (- remaining 1)
       set value = (+ value 1)
+'''
 
-[listing]
+listing = '''
 0x0000 - 000000d0 - input IRQ vector
 0x0004 - 0fffffe0 - ADJSP -32
 0x0008 - 01000001 - LDI 1
@@ -166,8 +178,9 @@ program
 0x0188 - 00000000 - data (bytes in memory order)
 0x018c - 00000000 - data (bytes in memory order)
 0x0190 - 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
+'''
 
-[binary bytes]
+binary_hex = '''
 d0 00 00 00 e0 ff ff 0f 01 00 00 01 00 00 00 06
 8c 01 00 01 00 00 00 02 04 00 00 06 00 00 00 05
 04 00 00 09 2c 00 00 0c 08 00 00 0b 84 01 00 01
@@ -209,20 +222,14 @@ f0 ff 00 01 00 00 00 03 e8 ff ff 0f 00 00 00 06
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+'''
 
-[input]
-# tick  byte (length, then five unsigned numbers)
-10      5
-260     9
-510     2
-760     0
-1010    9
-1260    3
+[sequential]
+output_hex = "05 00 02 03 09 09"
 
-[output: hex bytes]
-05 00 02 03 09 09
-
-[trace: pipeline input, frequency updates, output and halt]
+[pipeline]
+output_hex = "05 00 02 03 09 09"
+trace = '''
   14 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x05 PC=0x00dc ACC=5 AR=0x0000 SP=0xffd0 irq
  265 IF=wait ID=@0x00d8 ADJSP -24 EX=@0x00d4 LDB bus=EX in[0xfff0]=0x09 PC=0x00dc ACC=9 AR=0x0000 SP=0xffd0 irq
  310 IF=wait ID=@0x0144 LDI 392 EX=@0x0140 STBAR bus=EX write8[0x0199]=1 PC=0x0148 ACC=1 AR=0x0199 SP=0xffb8 irq
@@ -241,3 +248,4 @@ f0 ff 00 01 00 00 00 03 e8 ff ff 0f 00 00 00 06
 1661 IF=wait ID=- EX=@0x0098 ST 0xfff4 bus=EX out=0x09 PC=0x009c ACC=9 AR=0x0000 SP=0xffd0
 1680 IF=wait ID=- EX=@0x0098 ST 0xfff4 bus=EX out=0x09 PC=0x009c ACC=9 AR=0x0000 SP=0xffd0
 1711 IF=@0x00d4 ID=@0x00d0 LDI 65520 EX=@0x00cc HALT bus=IF read32[0x00d4] flush=halt IF/ID=- ID/EX=- PC=0x00d4 ACC=0 AR=0x0000 SP=0xfff0
+'''

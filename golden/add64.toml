@@ -1,4 +1,4 @@
-[source]
+source = '''
 buffer operands[16];
 buffer received[4];
 buffer result[8];
@@ -33,8 +33,29 @@ while (8 - i) {
     put_byte(load_byte(result + i));
     i = i + 1;
 }
+'''
 
-[ast]
+input = '''
+# tick  byte (two little-endian operands)
+1       0xff
+201     0xff
+401     0xff
+601     0xff
+801     0x00
+1001    0x00
+1201    0x00
+1401    0x00
+1601    0x01
+1801    0x00
+2001    0x00
+2201    0x00
+2401    0x00
+2601    0x00
+2801    0x00
+3001    0x00
+'''
+
+ast = '''
 program
   buffer operands[16]
   buffer received[4]
@@ -61,8 +82,9 @@ program
     while (- 8 i)
       put_byte(load_byte((+ result i)))
       set i = (+ i 1)
+'''
 
-[listing]
+listing = '''
 0x0000 - 00000180 - input IRQ vector
 0x0004 - 0fffffb8 - ADJSP -72
 0x0008 - 01000010 - LDI 16
@@ -191,8 +213,9 @@ program
 0x0200 - 00000000 - data (bytes in memory order)
 0x0204 - 0000000000000000 - data (bytes in memory order)
 0x020c - 00000000 - data (bytes in memory order)
+'''
 
-[binary bytes]
+binary_hex = '''
 80 01 00 00 b8 ff ff 0f 10 00 00 01 00 00 00 06
 00 02 00 01 00 00 00 02 04 00 00 06 00 00 00 05
 04 00 00 09 2c 00 00 0c 08 00 00 0b 00 00 00 01
@@ -226,30 +249,14 @@ f0 ff 00 01 00 00 00 03 ec ff ff 0f 00 00 00 06
 01 00 00 07 00 00 00 13 14 00 00 0f 00 00 00 10
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+'''
 
-[input]
-# tick  byte (two little-endian operands)
-1       0xff
-201     0xff
-401     0xff
-601     0xff
-801     0x00
-1001    0x00
-1201    0x00
-1401    0x00
-1601    0x01
-1801    0x00
-2001    0x00
-2201    0x00
-2401    0x00
-2601    0x00
-2801    0x00
-3001    0x00
+[sequential]
+output_hex = "00 00 00 00 01 00 00 00"
 
-[output: hex bytes]
-00 00 00 00 01 00 00 00
-
-[trace: pipeline byte sums, result and halt]
+[pipeline]
+output_hex = "00 00 00 00 01 00 00 00"
+trace = '''
 3125 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffa8
 3137 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0204]=0 PC=0x00c8 ACC=256 AR=0x0204 SP=0xffa8
 3199 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffa8
@@ -268,3 +275,4 @@ f0 ff 00 01 00 00 00 03 ec ff ff 0f 00 00 00 06
 3619 IF=wait ID=@0x0168 LDF [SP+8] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffa8
 3649 IF=wait ID=@0x0168 LDF [SP+8] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffa8
 3672 IF=@0x0184 ID=@0x0180 LDI 65520 EX=@0x017c HALT bus=IF read32[0x0184] flush=halt IF/ID=- ID/EX=- PC=0x0184 ACC=0 AR=0x0208 SP=0xfff0
+'''

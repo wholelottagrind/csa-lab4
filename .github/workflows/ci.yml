@@ -15,11 +15,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Kotlin and test tools
+      - name: Install Kotlin and ktlint
         working-directory: ${{ runner.temp }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ripgrep xxd
           curl -fsSL --retry 3 -o kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.2.21/kotlin-compiler-2.2.21.zip
           echo 'a623871f1cd9c938946948b70ef9170879f0758043885bbd30c32f024e511714  kotlin.zip' | sha256sum -c -
           unzip -q kotlin.zip
@@ -32,5 +30,8 @@ jobs:
           java -jar "$RUNNER_TEMP/ktlint.jar" --format 'src/**/*.kt'
           git diff --exit-code -- src
 
+      - name: Type-check the Python test suite
+        run: npx --yes pyright@1.1.408
+
       - name: Compile and test both execution modes
-        run: sh test.sh
+        run: python3 test.py

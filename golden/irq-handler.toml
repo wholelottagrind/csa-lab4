@@ -1,4 +1,4 @@
-[source]
+source = '''
 @input(byte) {
     echo(byte);
 }
@@ -9,8 +9,14 @@ fn echo(value) {
 
 let result = 32 + 1;
 put_byte(result);
+'''
 
-[ast]
+input = '''
+# tick  byte
+10      0x41   # A arrives between ADDI and STF in main
+'''
+
+ast = '''
 program
   fn echo(value)
     put_byte(value)
@@ -19,8 +25,9 @@ program
   main
     let result = (+ 32 1)
     put_byte(result)
+'''
 
-[listing]
+listing = '''
 0x0000 - 0000003c - input IRQ vector
 0x0004 - 0ffffffc - ADJSP -4
 0x0008 - 01000020 - LDI 32
@@ -44,23 +51,20 @@ program
 0x0050 - 0d000024 - CALL 0x0024
 0x0054 - 0f000004 - ADJSP 4
 0x0058 - 10000000 - IRET
+'''
 
-[binary bytes]
+binary_hex = '''
 3c 00 00 00 fc ff ff 0f 20 00 00 01 01 00 00 07
 00 00 00 06 00 00 00 05 f4 ff 00 04 04 00 00 0f
 00 00 00 00 fc ff ff 0f 00 00 00 06 00 00 00 05
 f4 ff 00 04 04 00 00 0f 00 00 00 0e f0 ff 00 01
 00 00 00 03 fc ff ff 0f 00 00 00 06 00 00 00 05
 24 00 00 0d 04 00 00 0f 00 00 00 10
+'''
 
-[input]
-# tick  byte
-10      0x41   # A arrives between ADDI and STF in main
-
-[output]
-A!
-
-[trace: interrupted assignment, input, nested call and return]
+[sequential]
+output = "A!"
+trace = '''
    9 EX @0x000c ADDI 1             PC=0x0010 ACC=33 AR=0x0000 SP=0xffec
   10 IRQ @0x0010 accept IRQ         PC=0x003c ACC=33 AR=0x0000 SP=0xffec arrival=0x41 irq read32[0x0000]
   16 EX @0x0040 LDB                PC=0x0044 ACC=65 AR=0x0000 SP=0xffec irq in[0xfff0]=0x41
@@ -73,3 +77,14 @@ A!
   55 EX @0x0010 STF [SP+0]         PC=0x0014 ACC=33 AR=0x0000 SP=0xffec write32[0xffec]=33
   61 EX @0x0018 ST 0xfff4          PC=0x001c ACC=33 AR=0x0000 SP=0xffec out=0x21
   67 EX @0x0020 HALT               PC=0x0024 ACC=33 AR=0x0000 SP=0xfff0
+'''
+
+[pipeline]
+output = "!A"
+trace = '''
+  10 IF=blocked(CU:irq) ID=@0x001c ADJSP 4 EX=@0x0018 ST 0xfff4 bus=EX out=0x21 flush=irq IF/ID=- ID/EX=- PC=0x001c ACC=33 AR=0x0000 SP=0xffec arrival=0x41
+  11 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x003c ACC=33 AR=0x0000 SP=0xffec accept IRQ return=0x001c
+  30 IF=wait ID=@0x0034 ADJSP 4 EX=@0x0030 ST 0xfff4 bus=EX out=0x41 PC=0x0038 ACC=65 AR=0x0000 SP=0xffe0 irq
+  37 IF=@0x0060 ID=@0x005c HALT EX=@0x0058 IRET bus=IF read32[0x0060] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=33 AR=0x0000 SP=0xffec irq
+  41 IF=@0x0028 ID=@0x0024 ADJSP -4 EX=@0x0020 HALT bus=IF read32[0x0028] flush=halt IF/ID=- ID/EX=- PC=0x0028 ACC=33 AR=0x0000 SP=0xfff0
+'''

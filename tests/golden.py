@@ -12,6 +12,7 @@ Golden = dict[str, str | dict[str, str]]
 # Keep every matching event so an extra write, interrupt or output changes the golden.
 EVENTS = {
     ("cat", "pipeline"): r"arrival=|accept IRQ| in\[| out=|EX=@\S+ (IRET|HALT) ",
+    ("glob_match", "pipeline"): r" in\[| out=|flush=halt",
     ("sort", "pipeline"): r" in\[| write8\[| out=|EX=@\S+ HALT ",
     ("add64", "pipeline"): r"STWAR bus=EX|STBAR bus=EX| out=|flush=halt",
     ("power_many", "pipeline"): r"EX=@\S+ MULF .* ACC=(1024|243) | out=|flush=halt",
@@ -19,6 +20,8 @@ EVENTS = {
     ("irq-handler", "sequential"): r"accept IRQ|in\[|out=|EX @\S+ (ADDI|CALL|RET|IRET|STF|HALT) ",
 }
 TICKS = {
+    # Compare b with a, extend the last star, and restore both cursors.
+    ("glob_match", "pipeline"): range(2186, 2212),
     ("hello", "sequential"): [*range(1, 13), *range(43, 49), *range(547, 556)],
     ("hello", "pipeline"): [1, 2, 3, 28, 29, 30, 325],
     ("hello_user_name", "pipeline"): [999, 1000, 1004, 1066, 2425],
@@ -28,14 +31,17 @@ TICKS = {
 
 def selected_trace(name: str, mode: Mode, execution: Execution) -> str | None:
     key = name, mode
-    if key in TICKS:
-        lines = execution.ticks
-        return "".join(lines[tick - 1] + "\n" for tick in TICKS[key])
-    if key in EVENTS:
-        pattern = re.compile(EVENTS[key])
-        return "".join(line + "\n" for line in execution.ticks if pattern.search(line)
-                       and not (name == "add64" and line.endswith(" irq")))
-    return None
+    if key not in TICKS and key not in EVENTS:
+        return None
+    ticks = TICKS.get(key, ())
+    events = re.compile(EVENTS[key]) if key in EVENTS else None
+    selected: list[str] = []
+    for tick, line in enumerate(execution.ticks, start=1):
+        if name == "add64" and line.endswith(" irq"):
+            continue
+        if tick in ticks or (events and events.search(line)):
+            selected.append(line + "\n")
+    return "".join(selected)
 
 
 def capture(name: str) -> Golden:
@@ -52,7 +58,7 @@ def capture(name: str) -> Golden:
     for mode in MODES:
         execution = run(program, mode, input=input_path if input_path.exists() else None,
                         limit=100000 if name == "power_many" else 10000)
-        if name in {"sort", "add64", "power_many"}:
+        if name in {"sort", "add64", "power_many", "glob_match"}:
             result = {"output_hex": execution.output.hex(" ")}
         else:
             result = {"output": execution.output.decode()}

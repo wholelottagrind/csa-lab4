@@ -110,3 +110,20 @@ class Greeting(unittest.TestCase):
     def test_waits_at_the_prompt_without_input(self, mode: Mode) -> None:
         result = run(example("hello_user_name"), mode, pause_at=2000)
         self.assertEqual(result.output, b"What is your name?\n")
+
+
+class GlobMatch(unittest.TestCase):
+    @both_modes
+    def test_matches_the_whole_text(self, mode: Mode) -> None:
+        for pattern, text, expected in [
+            ("", "", 1), ("", "a", 0), ("abc", "abc", 1), ("abc", "ab", 0),
+            ("?", "", 0), ("?", "a", 1), ("?", "ab", 0),
+            ("**", "", 1), ("a*b", "ab", 1), ("a*ab", "aaab", 1),
+            ("*a*b?", "xaaybc", 1), ("a*b", "abc", 0),
+            ("?" * 31, "a" * 31, 1),
+            ("a" * 32, "", 0xcccccccc), ("*", "a" * 32, 0xcccccccc),
+        ]:
+            with self.subTest(pattern=pattern, text=text):
+                data = f"{pattern}\n{text}\n".encode()
+                result = run(example("glob_match"), mode, input=arrivals(data, every=200), limit=100000)
+                self.assertEqual(result.output, words(expected))

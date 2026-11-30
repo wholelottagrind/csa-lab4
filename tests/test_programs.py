@@ -1,6 +1,6 @@
 import unittest
 
-from support import Mode, arrivals, both_modes, double_word, example, example_input, run
+from support import Mode, arrivals, both_modes, double_word, example, example_input, power_input, run, words
 
 
 class Cat(unittest.TestCase):
@@ -48,6 +48,48 @@ class Addition(unittest.TestCase):
         operands = double_word(2**64 - 1) + double_word(1)
         result = run(example("add64"), mode, input=arrivals(operands, every=200))
         self.assertEqual(result.output, double_word(0))
+
+
+class Powers(unittest.TestCase):
+    OVERFLOW = 0xcccccccc
+
+    def check_powers(self, mode: Mode, pairs: list[tuple[int, int]], expected: list[int]) -> None:
+        result = run(example("power_many"), mode, input=power_input(pairs), limit=100000)
+        self.assertEqual(result.output, words(*expected))
+
+    @both_modes
+    def test_count_must_be_between_one_and_255(self, mode: Mode) -> None:
+        for count in [0, -1, 256]:
+            with self.subTest(count=count):
+                result = run(example("power_many"), mode, input=power_input([], count=count), limit=100000)
+                self.assertEqual(result.output, words(-1))
+
+    @both_modes
+    def test_an_error_in_the_last_pair_replaces_all_results(self, mode: Mode) -> None:
+        self.check_powers(mode, [(7, 1), (3, -1)], expected=[-1])
+        self.check_powers(mode, [(7, 1), (2, 31)], expected=[self.OVERFLOW])
+
+    @both_modes
+    def test_largest_square_that_fits(self, mode: Mode) -> None:
+        self.check_powers(mode, [(46340, 2)], expected=[46340**2])
+        self.check_powers(mode, [(46341, 2)], expected=[self.OVERFLOW])
+
+    @both_modes
+    def test_overflow_in_multiplication(self, mode: Mode) -> None:
+        self.check_powers(mode, [(65536, 2)], expected=[self.OVERFLOW])
+        self.check_powers(mode, [(65535, 3)], expected=[self.OVERFLOW])
+
+    @both_modes
+    def test_signed_limits(self, mode: Mode) -> None:
+        minimum, maximum = -(2**31), 2**31 - 1
+        self.check_powers(mode, [(-2, 31)], expected=[minimum])
+        self.check_powers(mode, [(minimum, 1), (maximum, 1)], expected=[minimum, maximum])
+
+    @both_modes
+    def test_zero_and_minus_one(self, mode: Mode) -> None:
+        largest_exponent = 2**31 - 1
+        self.check_powers(mode, [(0, 0), (0, largest_exponent), (-1, largest_exponent), (-1, 2)],
+                          expected=[1, 0, -1, 1])
 
 
 class Greeting(unittest.TestCase):

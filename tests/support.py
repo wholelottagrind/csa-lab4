@@ -149,6 +149,13 @@ def words(*values: int) -> bytes:
     return b"".join((value & 0xffffffff).to_bytes(4, "little") for value in values)
 
 
+def power_input(pairs: Sequence[tuple[int, int]], *, count: int | None = None) -> Schedule:
+    data = words(len(pairs) if count is None else count)
+    for base, exponent in pairs:
+        data += words(base, exponent)
+    return arrivals(data, every=250)
+
+
 def double_word(value: int) -> bytes:
     return value.to_bytes(8, "little")
 

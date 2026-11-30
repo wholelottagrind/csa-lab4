@@ -14,6 +14,7 @@ EVENTS = {
     ("cat", "pipeline"): r"arrival=|accept IRQ| in\[| out=|EX=@\S+ (IRET|HALT) ",
     ("sort", "pipeline"): r" in\[| write8\[| out=|EX=@\S+ HALT ",
     ("add64", "pipeline"): r"STWAR bus=EX|STBAR bus=EX| out=|flush=halt",
+    ("power_many", "pipeline"): r"EX=@\S+ MULF .* ACC=(1024|243) | out=|flush=halt",
     ("hello_user_name", "sequential"): r"arrival=|accept IRQ| in\[|EX .* (STBAR|STWAR|IRET|HALT) ",
     ("irq-handler", "sequential"): r"accept IRQ|in\[|out=|EX @\S+ (ADDI|CALL|RET|IRET|STF|HALT) ",
 }
@@ -50,8 +51,8 @@ def capture(name: str) -> Golden:
     }
     for mode in MODES:
         execution = run(program, mode, input=input_path if input_path.exists() else None,
-                        limit=10000)
-        if name in {"sort", "add64"}:
+                        limit=100000 if name == "power_many" else 10000)
+        if name in {"sort", "add64", "power_many"}:
             result = {"output_hex": execution.output.hex(" ")}
         else:
             result = {"output": execution.output.decode()}

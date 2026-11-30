@@ -1,0 +1,125 @@
+// One count word followed by up to 255 pairs of signed words.
+buffer request[2044];
+buffer received[4];
+buffer target[4];
+buffer ready[4];
+buffer error[4];
+
+// Two padding bytes let a word read at offset 2 extract the upper half.
+buffer magnitude[6];
+buffer partial[6];
+buffer factor[6];
+buffer sign_bits[4];
+
+@input(byte) {
+    if (1 - load_word(ready)) {
+        let n = load_word(received);
+        store_byte(request + n, byte);
+        n = n + 1;
+        store_word(received, n);
+        if (n - 4) {} else {
+            let count = load_word(request);
+            if (count - load_byte(request)) {
+                store_word(error, 0xffffffff);
+            } else {
+                if (count) {} else { store_word(error, 0xffffffff); }
+            }
+            if (load_word(error)) {
+                store_word(target, 4);
+            } else {
+                store_word(target, 4 + 8 * count);
+            }
+        }
+        if (n - load_word(target)) {} else { store_word(ready, 1); }
+    }
+}
+
+// Multiply a 32-bit magnitude by a 16-bit factor, keeping the carry.
+fn multiply(k) {
+    let value = load_word(magnitude);
+    let hi = load_word(magnitude + 2);
+    let lo = value - hi * 65536;
+    store_word(partial, lo * k);
+    let upper = hi * k + load_word(partial + 2);
+    store_word(partial, upper);
+    if (load_word(partial + 2)) {
+        store_word(error, 0xcccccccc);
+    }
+    store_word(magnitude, value * k);
+}
+
+fn power(pair) {
+    let base = load_word(pair);
+    let exp = load_word(pair + 4);
+    store_word(sign_bits, load_byte(pair + 7) * 2);
+    if (load_byte(sign_bits + 1)) {
+        store_word(error, 0xffffffff);
+    } else {
+        let value = 1;
+        if (exp) {
+            value = base;
+            if (exp - 1) {
+                store_word(sign_bits, load_byte(pair + 3) * 2);
+                let negative = load_byte(sign_bits + 1);
+                let k = base;
+                if (negative) { k = 0 - base; }
+                store_word(factor, k);
+                if (load_word(factor + 2)) {
+                    store_word(error, 0xcccccccc);
+                } else {
+                    store_word(magnitude, k);
+                    let left = exp - 1;
+                    if (k) {} else { left = 0; }
+                    if (k - 1) {} else { left = 0; }
+                    while (left) {
+                        multiply(k);
+                        left = left - 1;
+                        if (load_word(error)) { left = 0; }
+                    }
+                    value = load_word(magnitude);
+                    // Multiplication by 2^31 keeps only the low bit of exp.
+                    let negative_result = negative * exp * 0x80000000;
+                    store_word(sign_bits, load_byte(magnitude + 3) * 2);
+                    if (load_byte(sign_bits + 1)) {
+                        if (value - 0x80000000) {
+                            store_word(error, 0xcccccccc);
+                        } else {
+                            if (negative_result) {} else { store_word(error, 0xcccccccc); }
+                        }
+                    }
+                    if (negative_result) { value = 0 - value; }
+                }
+            }
+        }
+        store_word(pair, value);
+    }
+}
+
+fn print_word(address) {
+    let i = 0;
+    while (4 - i) {
+        put_byte(load_byte(address + i));
+        i = i + 1;
+    }
+}
+
+while (1 - load_word(ready)) {}
+let count = load_word(request);
+let i = 0;
+while (count - i) {
+    if (load_word(error)) {
+        i = count;
+    } else {
+        power(request + 4 + 8 * i);
+        i = i + 1;
+    }
+}
+if (load_word(error)) {
+    print_word(error);
+} else {
+    i = 0;
+    while (count - i) {
+        print_word(request + 4 + 8 * i);
+        i = i + 1;
+    }
+}

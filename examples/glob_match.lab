@@ -1,0 +1,77 @@
+buffer pattern[36];
+buffer text[36];
+buffer lines[4];
+buffer result[4];
+
+@input(byte) {
+    let line = load_word(lines);
+    if (2 - line) {
+        let target = pattern;
+        if (line) { target = text; }
+        if (byte - 10) {
+            let size = load_word(target);
+            if (31 - size) {
+                store_byte(target + 4 + size, byte);
+                store_word(target, size + 1);
+            } else {
+                store_word(result, 0xcccccccc);
+                store_word(lines, 2);
+            }
+        } else {
+            store_word(lines, line + 1);
+        }
+    }
+}
+
+fn match(pattern_address) {
+    let p = pattern_address + 4;
+    let t = text + 4;
+    let pattern_end = p + load_word(pattern_address);
+    let text_end = t + load_word(text);
+    let after_star = 0;
+    let retry = t;
+    let failed = 0;
+
+    while (text_end - t) {
+        let token = 256;
+        if (pattern_end - p) { token = load_byte(p); }
+        if (token - 42) {
+            if ((token - 63) * (token - load_byte(t))) {
+                if (after_star) {
+                    retry = retry + 1;
+                    t = retry;
+                    p = after_star;
+                } else {
+                    failed = 1;
+                    t = text_end;
+                }
+            } else {
+                t = t + 1;
+                p = p + 1;
+            }
+        } else {
+            p = p + 1;
+            after_star = p;
+            retry = t;
+        }
+    }
+
+    // Only trailing stars can still match an empty suffix.
+    while (pattern_end - p) {
+        if (load_byte(p) - 42) {
+            failed = 1;
+            p = pattern_end;
+        } else {
+            p = p + 1;
+        }
+    }
+    store_word(result, 1 - failed);
+}
+
+while (2 - load_word(lines)) {}
+if (load_word(result)) {} else { match(pattern); }
+let i = 0;
+while (4 - i) {
+    put_byte(load_byte(result + i));
+    i = i + 1;
+}

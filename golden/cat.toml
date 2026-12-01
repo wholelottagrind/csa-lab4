@@ -37,41 +37,41 @@ program
 
 listing = '''
 0x0000 - 00000034 - input IRQ vector
-0x0004 - 0f000000 - ADJSP 0
-0x0008 - 01000090 - LDI 144
-0x000c - 02000000 - LDW
-0x0010 - 07000000 - ADDI 0
-0x0014 - 0c000020 - JZ 0x0020
-0x0018 - 01000000 - LDI 0
-0x001c - 0b000024 - JMP 0x0024
-0x0020 - 01000001 - LDI 1
-0x0024 - 0c00002c - JZ 0x002c
-0x0028 - 0b000008 - JMP 0x0008
-0x002c - 0f000000 - ADJSP 0
-0x0030 - 00000000 - HALT
-0x0034 - 0100fff0 - LDI 65520
-0x0038 - 03000000 - LDB
-0x003c - 0ffffffc - ADJSP -4
-0x0040 - 06000000 - STF [SP+0]
-0x0044 - 01000090 - LDI 144
-0x0048 - 02000000 - LDW
-0x004c - 07000000 - ADDI 0
-0x0050 - 0c00005c - JZ 0x005c
-0x0054 - 01000000 - LDI 0
-0x0058 - 0b000060 - JMP 0x0060
-0x005c - 01000001 - LDI 1
-0x0060 - 0c000088 - JZ 0x0088
-0x0064 - 05000000 - LDF [SP+0]
-0x0068 - 0c000078 - JZ 0x0078
-0x006c - 05000000 - LDF [SP+0]
-0x0070 - 0400fff4 - ST 0xfff4
-0x0074 - 0b000088 - JMP 0x0088
-0x0078 - 01000090 - LDI 144
-0x007c - 11000000 - SETAR
-0x0080 - 01000001 - LDI 1
-0x0084 - 13000000 - STWAR
-0x0088 - 0f000004 - ADJSP 4
-0x008c - 10000000 - IRET
+0x0004 - 0f000000 - ADJSP 0  src=<generated> | main prologue
+0x0008 - 01000090 - LDI 144  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x000c - 02000000 - LDW  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x0010 - 07000000 - ADDI 0  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x0014 - 0c000020 - JZ 0x0020  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x0018 - 01000000 - LDI 0  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x001c - 0b000024 - JMP 0x0024  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x0020 - 01000001 - LDI 1  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x0024 - 0c00002c - JZ 0x002c  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x0028 - 0b000008 - JMP 0x0008  src=cat.lab:13:1 | while (load_word(done) == 0)
+0x002c - 0f000000 - ADJSP 0  src=<generated> | main epilogue
+0x0030 - 00000000 - HALT  src=<generated> | main epilogue
+0x0034 - 0100fff0 - LDI 65520  src=cat.lab:3:1 | @input(byte)
+0x0038 - 03000000 - LDB  src=cat.lab:3:1 | @input(byte)
+0x003c - 0ffffffc - ADJSP -4  src=cat.lab:3:1 | @input(byte)
+0x0040 - 06000000 - STF [SP+0]  src=cat.lab:3:1 | @input(byte)
+0x0044 - 01000090 - LDI 144  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x0048 - 02000000 - LDW  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x004c - 07000000 - ADDI 0  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x0050 - 0c00005c - JZ 0x005c  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x0054 - 01000000 - LDI 0  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x0058 - 0b000060 - JMP 0x0060  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x005c - 01000001 - LDI 1  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x0060 - 0c000088 - JZ 0x0088  src=cat.lab:4:5 | if (load_word(done) == 0)
+0x0064 - 05000000 - LDF [SP+0]  src=cat.lab:5:9 | if (byte)
+0x0068 - 0c000078 - JZ 0x0078  src=cat.lab:5:9 | if (byte)
+0x006c - 05000000 - LDF [SP+0]  src=cat.lab:6:13 | put_byte(byte);
+0x0070 - 0400fff4 - ST 0xfff4  src=cat.lab:6:13 | put_byte(byte);
+0x0074 - 0b000088 - JMP 0x0088  src=cat.lab:5:9 | if (byte)
+0x0078 - 01000090 - LDI 144  src=cat.lab:8:13 | store_word(done, 1);
+0x007c - 11000000 - SETAR  src=cat.lab:8:13 | store_word(done, 1);
+0x0080 - 01000001 - LDI 1  src=cat.lab:8:13 | store_word(done, 1);
+0x0084 - 13000000 - STWAR  src=cat.lab:8:13 | store_word(done, 1);
+0x0088 - 0f000004 - ADJSP 4  src=cat.lab:3:1 | @input(byte)
+0x008c - 10000000 - IRET  src=cat.lab:3:1 | @input(byte)
 0x0090 - 00000000 - data (bytes in memory order)
 '''
 

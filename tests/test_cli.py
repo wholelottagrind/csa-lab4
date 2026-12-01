@@ -47,8 +47,21 @@ class CompilerAndMachine(unittest.TestCase):
             while (n!=4) { n = n + 1; }
             if (n==4) { put_byte(n); }
         """)
-        self.assertEqual(program.listing.count(" - ADDI -4\n"), 2)
+        self.assertEqual(program.listing.count(" - ADDI -4  src="), 2)
         self.assertEqual(run(program, mode).output, bytes([4]))
+
+    def test_listing_distinguishes_repeated_calls_and_multiline_conditions(self) -> None:
+        program = compile_source("""
+            while (
+                1) { put_byte(65); put_byte(65); }
+        """)
+        instructions = program.listing.splitlines()
+        stores = [line for line in instructions if " - ST 0xfff4 " in line]
+        self.assertEqual(len(stores), 2)
+        self.assertTrue(stores[0].endswith(":2:10 | put_byte(65);"))
+        self.assertTrue(stores[1].endswith(":2:24 | put_byte(65);"))
+        back_edge, = [line for line in instructions if " - JMP " in line]
+        self.assertTrue(back_edge.endswith(r":1:1 | while (\n    1)"))
 
     @both_modes
     def test_hello_writes_its_first_byte_on_the_store_tick(self, mode: Mode) -> None:

@@ -86,129 +86,129 @@ program
 
 listing = '''
 0x0000 - 00000180 - input IRQ vector
-0x0004 - 0fffffd0 - ADJSP -48
-0x0008 - 01000200 - LDI 512
-0x000c - 02000000 - LDW
-0x0010 - 07fffff0 - ADDI -16
-0x0014 - 0c000020 - JZ 0x0020
-0x0018 - 01000001 - LDI 1
-0x001c - 0b000024 - JMP 0x0024
-0x0020 - 01000000 - LDI 0
-0x0024 - 0c00002c - JZ 0x002c
-0x0028 - 0b000008 - JMP 0x0008
-0x002c - 01000000 - LDI 0
-0x0030 - 06000000 - STF [SP+0]
-0x0034 - 01000000 - LDI 0
-0x0038 - 06000004 - STF [SP+4]
-0x003c - 05000000 - LDF [SP+0]
-0x0040 - 07fffffc - ADDI -4
-0x0044 - 0c000050 - JZ 0x0050
-0x0048 - 01000001 - LDI 1
-0x004c - 0b000054 - JMP 0x0054
-0x0050 - 01000000 - LDI 0
-0x0054 - 0c0000e8 - JZ 0x00e8
-0x0058 - 010001f0 - LDI 496
-0x005c - 06000008 - STF [SP+8]
-0x0060 - 05000000 - LDF [SP+0]
-0x0064 - 08000008 - ADDF [SP+8]
-0x0068 - 03000000 - LDB
-0x006c - 0600000c - STF [SP+12]
-0x0070 - 010001f0 - LDI 496
-0x0074 - 07000008 - ADDI 8
-0x0078 - 06000010 - STF [SP+16]
-0x007c - 05000000 - LDF [SP+0]
-0x0080 - 08000010 - ADDF [SP+16]
-0x0084 - 03000000 - LDB
-0x0088 - 0800000c - ADDF [SP+12]
-0x008c - 06000014 - STF [SP+20]
-0x0090 - 05000004 - LDF [SP+4]
-0x0094 - 08000014 - ADDF [SP+20]
-0x0098 - 06000018 - STF [SP+24]
-0x009c - 0100020c - LDI 524
-0x00a0 - 11000000 - SETAR
-0x00a4 - 05000018 - LDF [SP+24]
-0x00a8 - 13000000 - STWAR
-0x00ac - 01000204 - LDI 516
-0x00b0 - 0600001c - STF [SP+28]
-0x00b4 - 05000000 - LDF [SP+0]
-0x00b8 - 0800001c - ADDF [SP+28]
-0x00bc - 11000000 - SETAR
-0x00c0 - 05000018 - LDF [SP+24]
-0x00c4 - 12000000 - STBAR
-0x00c8 - 0100020c - LDI 524
-0x00cc - 07000001 - ADDI 1
-0x00d0 - 03000000 - LDB
-0x00d4 - 06000004 - STF [SP+4]
-0x00d8 - 05000000 - LDF [SP+0]
-0x00dc - 07000001 - ADDI 1
-0x00e0 - 06000000 - STF [SP+0]
-0x00e4 - 0b00003c - JMP 0x003c
-0x00e8 - 010001f0 - LDI 496
-0x00ec - 07000004 - ADDI 4
-0x00f0 - 02000000 - LDW
-0x00f4 - 06000020 - STF [SP+32]
-0x00f8 - 010001f0 - LDI 496
-0x00fc - 0700000c - ADDI 12
-0x0100 - 02000000 - LDW
-0x0104 - 08000020 - ADDF [SP+32]
-0x0108 - 06000024 - STF [SP+36]
-0x010c - 05000004 - LDF [SP+4]
-0x0110 - 08000024 - ADDF [SP+36]
-0x0114 - 06000028 - STF [SP+40]
-0x0118 - 01000204 - LDI 516
-0x011c - 07000004 - ADDI 4
-0x0120 - 11000000 - SETAR
-0x0124 - 05000028 - LDF [SP+40]
-0x0128 - 13000000 - STWAR
-0x012c - 01000000 - LDI 0
-0x0130 - 06000000 - STF [SP+0]
-0x0134 - 05000000 - LDF [SP+0]
-0x0138 - 07fffff8 - ADDI -8
-0x013c - 0c000148 - JZ 0x0148
-0x0140 - 01000001 - LDI 1
-0x0144 - 0b00014c - JMP 0x014c
-0x0148 - 01000000 - LDI 0
-0x014c - 0c000178 - JZ 0x0178
-0x0150 - 01000204 - LDI 516
-0x0154 - 0600002c - STF [SP+44]
-0x0158 - 05000000 - LDF [SP+0]
-0x015c - 0800002c - ADDF [SP+44]
-0x0160 - 03000000 - LDB
-0x0164 - 0400fff4 - ST 0xfff4
-0x0168 - 05000000 - LDF [SP+0]
-0x016c - 07000001 - ADDI 1
-0x0170 - 06000000 - STF [SP+0]
-0x0174 - 0b000134 - JMP 0x0134
-0x0178 - 0f000030 - ADJSP 48
-0x017c - 00000000 - HALT
-0x0180 - 0100fff0 - LDI 65520
-0x0184 - 03000000 - LDB
-0x0188 - 0ffffff4 - ADJSP -12
-0x018c - 06000000 - STF [SP+0]
-0x0190 - 01000200 - LDI 512
-0x0194 - 02000000 - LDW
-0x0198 - 06000004 - STF [SP+4]
-0x019c - 05000004 - LDF [SP+4]
-0x01a0 - 07fffff0 - ADDI -16
-0x01a4 - 0c0001b0 - JZ 0x01b0
-0x01a8 - 01000001 - LDI 1
-0x01ac - 0b0001b4 - JMP 0x01b4
-0x01b0 - 01000000 - LDI 0
-0x01b4 - 0c0001e8 - JZ 0x01e8
-0x01b8 - 010001f0 - LDI 496
-0x01bc - 06000008 - STF [SP+8]
-0x01c0 - 05000004 - LDF [SP+4]
-0x01c4 - 08000008 - ADDF [SP+8]
-0x01c8 - 11000000 - SETAR
-0x01cc - 05000000 - LDF [SP+0]
-0x01d0 - 12000000 - STBAR
-0x01d4 - 01000200 - LDI 512
-0x01d8 - 11000000 - SETAR
-0x01dc - 05000004 - LDF [SP+4]
-0x01e0 - 07000001 - ADDI 1
-0x01e4 - 13000000 - STWAR
-0x01e8 - 0f00000c - ADJSP 12
-0x01ec - 10000000 - IRET
+0x0004 - 0fffffd0 - ADJSP -48  src=<generated> | main prologue
+0x0008 - 01000200 - LDI 512  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x000c - 02000000 - LDW  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x0010 - 07fffff0 - ADDI -16  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x0014 - 0c000020 - JZ 0x0020  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x0018 - 01000001 - LDI 1  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x001c - 0b000024 - JMP 0x0024  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x0020 - 01000000 - LDI 0  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x0024 - 0c00002c - JZ 0x002c  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x0028 - 0b000008 - JMP 0x0008  src=add64.lab:14:1 | while (load_word(received) != 16)
+0x002c - 01000000 - LDI 0  src=add64.lab:17:1 | let i = 0;
+0x0030 - 06000000 - STF [SP+0]  src=add64.lab:17:1 | let i = 0;
+0x0034 - 01000000 - LDI 0  src=add64.lab:18:1 | let carry = 0;
+0x0038 - 06000004 - STF [SP+4]  src=add64.lab:18:1 | let carry = 0;
+0x003c - 05000000 - LDF [SP+0]  src=add64.lab:19:1 | while (i != 4)
+0x0040 - 07fffffc - ADDI -4  src=add64.lab:19:1 | while (i != 4)
+0x0044 - 0c000050 - JZ 0x0050  src=add64.lab:19:1 | while (i != 4)
+0x0048 - 01000001 - LDI 1  src=add64.lab:19:1 | while (i != 4)
+0x004c - 0b000054 - JMP 0x0054  src=add64.lab:19:1 | while (i != 4)
+0x0050 - 01000000 - LDI 0  src=add64.lab:19:1 | while (i != 4)
+0x0054 - 0c0000e8 - JZ 0x00e8  src=add64.lab:19:1 | while (i != 4)
+0x0058 - 010001f0 - LDI 496  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x005c - 06000008 - STF [SP+8]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0060 - 05000000 - LDF [SP+0]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0064 - 08000008 - ADDF [SP+8]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0068 - 03000000 - LDB  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x006c - 0600000c - STF [SP+12]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0070 - 010001f0 - LDI 496  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0074 - 07000008 - ADDI 8  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0078 - 06000010 - STF [SP+16]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x007c - 05000000 - LDF [SP+0]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0080 - 08000010 - ADDF [SP+16]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0084 - 03000000 - LDB  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0088 - 0800000c - ADDF [SP+12]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x008c - 06000014 - STF [SP+20]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0090 - 05000004 - LDF [SP+4]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0094 - 08000014 - ADDF [SP+20]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x0098 - 06000018 - STF [SP+24]  src=add64.lab:20:5 | let sum = load_byte(operands + i) + load_byte(operands + 8 + i) + carry;
+0x009c - 0100020c - LDI 524  src=add64.lab:21:5 | store_word(partial, sum);
+0x00a0 - 11000000 - SETAR  src=add64.lab:21:5 | store_word(partial, sum);
+0x00a4 - 05000018 - LDF [SP+24]  src=add64.lab:21:5 | store_word(partial, sum);
+0x00a8 - 13000000 - STWAR  src=add64.lab:21:5 | store_word(partial, sum);
+0x00ac - 01000204 - LDI 516  src=add64.lab:22:5 | store_byte(result + i, sum);
+0x00b0 - 0600001c - STF [SP+28]  src=add64.lab:22:5 | store_byte(result + i, sum);
+0x00b4 - 05000000 - LDF [SP+0]  src=add64.lab:22:5 | store_byte(result + i, sum);
+0x00b8 - 0800001c - ADDF [SP+28]  src=add64.lab:22:5 | store_byte(result + i, sum);
+0x00bc - 11000000 - SETAR  src=add64.lab:22:5 | store_byte(result + i, sum);
+0x00c0 - 05000018 - LDF [SP+24]  src=add64.lab:22:5 | store_byte(result + i, sum);
+0x00c4 - 12000000 - STBAR  src=add64.lab:22:5 | store_byte(result + i, sum);
+0x00c8 - 0100020c - LDI 524  src=add64.lab:23:5 | carry = load_byte(partial + 1);
+0x00cc - 07000001 - ADDI 1  src=add64.lab:23:5 | carry = load_byte(partial + 1);
+0x00d0 - 03000000 - LDB  src=add64.lab:23:5 | carry = load_byte(partial + 1);
+0x00d4 - 06000004 - STF [SP+4]  src=add64.lab:23:5 | carry = load_byte(partial + 1);
+0x00d8 - 05000000 - LDF [SP+0]  src=add64.lab:24:5 | i = i + 1;
+0x00dc - 07000001 - ADDI 1  src=add64.lab:24:5 | i = i + 1;
+0x00e0 - 06000000 - STF [SP+0]  src=add64.lab:24:5 | i = i + 1;
+0x00e4 - 0b00003c - JMP 0x003c  src=add64.lab:19:1 | while (i != 4)
+0x00e8 - 010001f0 - LDI 496  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x00ec - 07000004 - ADDI 4  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x00f0 - 02000000 - LDW  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x00f4 - 06000020 - STF [SP+32]  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x00f8 - 010001f0 - LDI 496  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x00fc - 0700000c - ADDI 12  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x0100 - 02000000 - LDW  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x0104 - 08000020 - ADDF [SP+32]  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x0108 - 06000024 - STF [SP+36]  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x010c - 05000004 - LDF [SP+4]  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x0110 - 08000024 - ADDF [SP+36]  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x0114 - 06000028 - STF [SP+40]  src=add64.lab:27:1 | let high = load_word(operands + 4) + load_word(operands + 12) + carry;
+0x0118 - 01000204 - LDI 516  src=add64.lab:28:1 | store_word(result + 4, high);
+0x011c - 07000004 - ADDI 4  src=add64.lab:28:1 | store_word(result + 4, high);
+0x0120 - 11000000 - SETAR  src=add64.lab:28:1 | store_word(result + 4, high);
+0x0124 - 05000028 - LDF [SP+40]  src=add64.lab:28:1 | store_word(result + 4, high);
+0x0128 - 13000000 - STWAR  src=add64.lab:28:1 | store_word(result + 4, high);
+0x012c - 01000000 - LDI 0  src=add64.lab:30:1 | i = 0;
+0x0130 - 06000000 - STF [SP+0]  src=add64.lab:30:1 | i = 0;
+0x0134 - 05000000 - LDF [SP+0]  src=add64.lab:31:1 | while (i != 8)
+0x0138 - 07fffff8 - ADDI -8  src=add64.lab:31:1 | while (i != 8)
+0x013c - 0c000148 - JZ 0x0148  src=add64.lab:31:1 | while (i != 8)
+0x0140 - 01000001 - LDI 1  src=add64.lab:31:1 | while (i != 8)
+0x0144 - 0b00014c - JMP 0x014c  src=add64.lab:31:1 | while (i != 8)
+0x0148 - 01000000 - LDI 0  src=add64.lab:31:1 | while (i != 8)
+0x014c - 0c000178 - JZ 0x0178  src=add64.lab:31:1 | while (i != 8)
+0x0150 - 01000204 - LDI 516  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+0x0154 - 0600002c - STF [SP+44]  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+0x0158 - 05000000 - LDF [SP+0]  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+0x015c - 0800002c - ADDF [SP+44]  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+0x0160 - 03000000 - LDB  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+0x0164 - 0400fff4 - ST 0xfff4  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+0x0168 - 05000000 - LDF [SP+0]  src=add64.lab:33:5 | i = i + 1;
+0x016c - 07000001 - ADDI 1  src=add64.lab:33:5 | i = i + 1;
+0x0170 - 06000000 - STF [SP+0]  src=add64.lab:33:5 | i = i + 1;
+0x0174 - 0b000134 - JMP 0x0134  src=add64.lab:31:1 | while (i != 8)
+0x0178 - 0f000030 - ADJSP 48  src=<generated> | main epilogue
+0x017c - 00000000 - HALT  src=<generated> | main epilogue
+0x0180 - 0100fff0 - LDI 65520  src=add64.lab:6:1 | @input(byte)
+0x0184 - 03000000 - LDB  src=add64.lab:6:1 | @input(byte)
+0x0188 - 0ffffff4 - ADJSP -12  src=add64.lab:6:1 | @input(byte)
+0x018c - 06000000 - STF [SP+0]  src=add64.lab:6:1 | @input(byte)
+0x0190 - 01000200 - LDI 512  src=add64.lab:7:5 | let n = load_word(received);
+0x0194 - 02000000 - LDW  src=add64.lab:7:5 | let n = load_word(received);
+0x0198 - 06000004 - STF [SP+4]  src=add64.lab:7:5 | let n = load_word(received);
+0x019c - 05000004 - LDF [SP+4]  src=add64.lab:8:5 | if (n != 16)
+0x01a0 - 07fffff0 - ADDI -16  src=add64.lab:8:5 | if (n != 16)
+0x01a4 - 0c0001b0 - JZ 0x01b0  src=add64.lab:8:5 | if (n != 16)
+0x01a8 - 01000001 - LDI 1  src=add64.lab:8:5 | if (n != 16)
+0x01ac - 0b0001b4 - JMP 0x01b4  src=add64.lab:8:5 | if (n != 16)
+0x01b0 - 01000000 - LDI 0  src=add64.lab:8:5 | if (n != 16)
+0x01b4 - 0c0001e8 - JZ 0x01e8  src=add64.lab:8:5 | if (n != 16)
+0x01b8 - 010001f0 - LDI 496  src=add64.lab:9:9 | store_byte(operands + n, byte);
+0x01bc - 06000008 - STF [SP+8]  src=add64.lab:9:9 | store_byte(operands + n, byte);
+0x01c0 - 05000004 - LDF [SP+4]  src=add64.lab:9:9 | store_byte(operands + n, byte);
+0x01c4 - 08000008 - ADDF [SP+8]  src=add64.lab:9:9 | store_byte(operands + n, byte);
+0x01c8 - 11000000 - SETAR  src=add64.lab:9:9 | store_byte(operands + n, byte);
+0x01cc - 05000000 - LDF [SP+0]  src=add64.lab:9:9 | store_byte(operands + n, byte);
+0x01d0 - 12000000 - STBAR  src=add64.lab:9:9 | store_byte(operands + n, byte);
+0x01d4 - 01000200 - LDI 512  src=add64.lab:10:9 | store_word(received, n + 1);
+0x01d8 - 11000000 - SETAR  src=add64.lab:10:9 | store_word(received, n + 1);
+0x01dc - 05000004 - LDF [SP+4]  src=add64.lab:10:9 | store_word(received, n + 1);
+0x01e0 - 07000001 - ADDI 1  src=add64.lab:10:9 | store_word(received, n + 1);
+0x01e4 - 13000000 - STWAR  src=add64.lab:10:9 | store_word(received, n + 1);
+0x01e8 - 0f00000c - ADJSP 12  src=add64.lab:6:1 | @input(byte)
+0x01ec - 10000000 - IRET  src=add64.lab:6:1 | @input(byte)
 0x01f0 - 00000000000000000000000000000000 - data (bytes in memory order)
 0x0200 - 00000000 - data (bytes in memory order)
 0x0204 - 0000000000000000 - data (bytes in memory order)

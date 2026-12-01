@@ -1,6 +1,6 @@
 data class Program(
     val functions: List<Function>,
-    val body: List<Statement>,
+    val body: List<LocatedStatement>,
     val inputHandler: InputHandler? = null,
     val buffers: List<BufferDeclaration> = emptyList(),
 ) {
@@ -20,13 +20,21 @@ data class Program(
     }
 }
 
-data class InputHandler(val parameter: String, val body: List<Statement>)
+data class SourceFragment(val line: Int, val column: Int, val text: String)
+data class LocatedStatement(val statement: Statement, val source: SourceFragment)
+
+data class InputHandler(
+    val parameter: String,
+    val header: SourceFragment,
+    val body: List<LocatedStatement>,
+)
 data class BufferDeclaration(val name: String, val size: Int)
 
 data class Function(
     val name: String,
     val parameter: String,
-    val body: List<Statement>,
+    val header: SourceFragment,
+    val body: List<LocatedStatement>,
 )
 
 sealed interface Statement {
@@ -34,14 +42,14 @@ sealed interface Statement {
     data class Assign(val name: String, val value: Expression) : Statement
     data class While(
         val condition: Expression,
-        val body: List<Statement>,
+        val body: List<LocatedStatement>,
     ) : Statement
     data class Invoke(val call: Expression.Call) : Statement
     data class Store(val byte: Boolean, val address: Expression, val value: Expression) : Statement
     data class If(
         val condition: Expression,
-        val thenBody: List<Statement>,
-        val elseBody: List<Statement>,
+        val thenBody: List<LocatedStatement>,
+        val elseBody: List<LocatedStatement>,
     ) : Statement
 }
 
@@ -85,8 +93,8 @@ private fun StringBuilder.appendTreeLine(depth: Int, text: String) {
     appendLine(text)
 }
 
-private fun StringBuilder.appendTree(statements: List<Statement>, depth: Int) {
-    for (statement in statements) {
+private fun StringBuilder.appendTree(statements: List<LocatedStatement>, depth: Int) {
+    for ((statement) in statements) {
         when (statement) {
             is Statement.Let -> appendTreeLine(
                 depth,
@@ -127,22 +135,44 @@ private fun Expression.tree(): String = when (this) {
 
 private val RESERVED_KEYWORDS = setOf("fn", "let", "while", "if", "else", "buffer")
 
-class Parser(private val source: String) {
+class Parser(source: String) {
+    private val source = source.replace("\r\n", "\n").replace('\r', '\n')
+    private val lineStarts = buildList {
+        add(0)
+        this@Parser.source.forEachIndexed { index, char -> if (char == '\n') add(index + 1) }
+    }
+
     private val token = Regex(
         """\s+|//[^\r\n]*|0[xX][0-9a-fA-F]+|[0-9]+|[A-Za-z_][A-Za-z_0-9]*|""" +
             """"(?:[^"\\\r\n]|\\[nrt0"\\])*"|==|!=|[@{}();,=+*\[\]\-]""",
     )
     private val identifier = Regex("[A-Za-z_][A-Za-z_0-9]*")
     private var offset = 0
+    private var tokenStart = 0
+    private var previousEnd = 0
     private var current = readToken()
+
+    private fun fragment(start: Int): SourceFragment {
+        val index = lineStarts.binarySearch(start)
+        val line = if (index >= 0) {
+            index
+        } else {
+            val insertionPoint = -(index + 1)
+            insertionPoint - 1
+        }
+        return SourceFragment(line + 1, start - lineStarts[line] + 1, source.substring(start, previousEnd))
+    }
 
     fun parse(): Program {
         val functions = mutableListOf<Function>()
         val buffers = mutableListOf<BufferDeclaration>()
         var inputHandler: InputHandler? = null
         while (current in setOf("fn", "@", "buffer")) {
+            val start = tokenStart
             if (accept("fn")) {
-                functions += Function(name(), parameter(), block())
+                val name = name()
+                val parameter = parameter()
+                functions += Function(name, parameter, fragment(start), block())
             } else if (accept("buffer")) {
                 val name = name()
                 expect("[")
@@ -156,7 +186,8 @@ class Parser(private val source: String) {
                 expect("@")
                 expect("input")
                 require(inputHandler == null) { "Duplicate input interrupt handler" }
-                inputHandler = InputHandler(parameter(), block())
+                val parameter = parameter()
+                inputHandler = InputHandler(parameter, fragment(start), block())
             }
         }
         val body = buildList {
@@ -172,27 +203,30 @@ class Parser(private val source: String) {
         return parameter
     }
 
-    private fun block(): List<Statement> {
+    private fun block(): List<LocatedStatement> {
         expect("{")
         return buildList {
             while (!accept("}")) add(statement())
         }
     }
 
-    private fun statement(): Statement {
+    private fun statement(): LocatedStatement {
+        val start = tokenStart
         if (accept("if")) {
             expect("(")
             val condition = expression()
             expect(")")
+            val header = fragment(start)
             val thenBody = block()
             val elseBody = if (accept("else")) block() else emptyList()
-            return Statement.If(condition, thenBody, elseBody)
+            return LocatedStatement(Statement.If(condition, thenBody, elseBody), header)
         }
         if (accept("while")) {
             expect("(")
             val condition = expression()
             expect(")")
-            return Statement.While(condition, block())
+            val header = fragment(start)
+            return LocatedStatement(Statement.While(condition, block()), header)
         }
         val declaration = accept("let")
         val name = name()
@@ -213,7 +247,7 @@ class Parser(private val source: String) {
             else -> Statement.Invoke(call(name))
         }
         expect(";")
-        return statement
+        return LocatedStatement(statement, fragment(start))
     }
 
     private fun expression(): Expression = binary(::sum, setOf("==", "!="))
@@ -287,6 +321,7 @@ class Parser(private val source: String) {
     }
 
     private fun advance() {
+        previousEnd = offset
         current = readToken()
     }
 
@@ -298,6 +333,7 @@ class Parser(private val source: String) {
             offset += match.value.length
             val value = match.value
             if (!value.first().isWhitespace() && !value.startsWith("//")) {
+                tokenStart = match.range.first
                 return value
             }
         }

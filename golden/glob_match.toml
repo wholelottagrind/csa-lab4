@@ -495,19 +495,19 @@ output_hex = "01 00 00 00"
 [pipeline]
 output_hex = "01 00 00 00"
 trace = '''
-   5 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xfff0 irq
- 206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x2a PC=0x02e8 ACC=42 AR=0x0000 SP=0xffe8 irq
- 406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
- 606 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq
- 806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq
-1005 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
-1206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
-1406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
-1605 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq
-1806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq
-2512 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x01 PC=0x0094 ACC=1 AR=0x0438 SP=0xffe8
-2539 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8
-2566 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8
-2593 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8
-2613 IF=@0x00ac ID=@0x00a8 ADJSP -64 EX=@0x00a4 HALT bus=IF read32[0x00ac] flush=halt IF/ID=- ID/EX=- PC=0x00ac ACC=0 AR=0x0438 SP=0xfff0
+   5 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xfff0 irq  src=glob_match.lab:6:1 | @input(byte)
+ 206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x2a PC=0x02e8 ACC=42 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+ 406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+ 606 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+ 806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1005 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1605 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+2512 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x01 PC=0x0094 ACC=1 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2539 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2566 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2593 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2613 IF=@0x00ac ID=@0x00a8 ADJSP -64 EX=@0x00a4 HALT bus=IF read32[0x00ac] flush=halt IF/ID=- ID/EX=- PC=0x00ac ACC=0 AR=0x0438 SP=0xfff0  src=<generated> | main epilogue
 '''

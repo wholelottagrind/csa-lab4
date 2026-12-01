@@ -257,22 +257,22 @@ output_hex = "00 00 00 00 01 00 00 00"
 [pipeline]
 output_hex = "00 00 00 00 01 00 00 00"
 trace = '''
-3108 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0
-3120 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0204]=0 PC=0x00c8 ACC=256 AR=0x0204 SP=0xffc0
-3179 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0
-3191 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0205]=0 PC=0x00c8 ACC=256 AR=0x0205 SP=0xffc0
-3250 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0
-3262 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0206]=0 PC=0x00c8 ACC=256 AR=0x0206 SP=0xffc0
-3321 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0
-3333 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0207]=0 PC=0x00c8 ACC=256 AR=0x0207 SP=0xffc0
-3383 IF=wait ID=- EX=@0x0128 STWAR bus=EX write32[0x0208]=1 PC=0x012c ACC=1 AR=0x0208 SP=0xffc0
-3407 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0
-3434 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0
-3461 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0
-3488 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0
-3515 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x01 PC=0x016c ACC=1 AR=0x0208 SP=0xffc0
-3542 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0
-3569 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0
-3596 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0
-3616 IF=@0x0184 ID=@0x0180 LDI 65520 EX=@0x017c HALT bus=IF read32[0x0184] flush=halt IF/ID=- ID/EX=- PC=0x0184 ACC=0 AR=0x0208 SP=0xfff0
+3108 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0  src=add64.lab:21:5 | store_word(partial, sum);
+3120 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0204]=0 PC=0x00c8 ACC=256 AR=0x0204 SP=0xffc0  src=add64.lab:22:5 | store_byte(result + i, sum);
+3179 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0  src=add64.lab:21:5 | store_word(partial, sum);
+3191 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0205]=0 PC=0x00c8 ACC=256 AR=0x0205 SP=0xffc0  src=add64.lab:22:5 | store_byte(result + i, sum);
+3250 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0  src=add64.lab:21:5 | store_word(partial, sum);
+3262 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0206]=0 PC=0x00c8 ACC=256 AR=0x0206 SP=0xffc0  src=add64.lab:22:5 | store_byte(result + i, sum);
+3321 IF=wait ID=- EX=@0x00a8 STWAR bus=EX write32[0x020c]=256 PC=0x00ac ACC=256 AR=0x020c SP=0xffc0  src=add64.lab:21:5 | store_word(partial, sum);
+3333 IF=wait ID=- EX=@0x00c4 STBAR bus=EX write8[0x0207]=0 PC=0x00c8 ACC=256 AR=0x0207 SP=0xffc0  src=add64.lab:22:5 | store_byte(result + i, sum);
+3383 IF=wait ID=- EX=@0x0128 STWAR bus=EX write32[0x0208]=1 PC=0x012c ACC=1 AR=0x0208 SP=0xffc0  src=add64.lab:28:1 | store_word(result + 4, high);
+3407 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3434 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3461 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3488 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3515 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x01 PC=0x016c ACC=1 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3542 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3569 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3596 IF=wait ID=@0x0168 LDF [SP+0] EX=@0x0164 ST 0xfff4 bus=EX out=0x00 PC=0x016c ACC=0 AR=0x0208 SP=0xffc0  src=add64.lab:32:5 | put_byte(load_byte(result + i));
+3616 IF=@0x0184 ID=@0x0180 LDI 65520 EX=@0x017c HALT bus=IF read32[0x0184] flush=halt IF/ID=- ID/EX=- PC=0x0184 ACC=0 AR=0x0208 SP=0xfff0  src=<generated> | main epilogue
 '''

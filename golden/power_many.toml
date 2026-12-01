@@ -972,17 +972,17 @@ output_hex = "00 04 00 00 f3 00 00 00"
 [pipeline]
 output_hex = "00 04 00 00 f3 00 00 00"
 trace = '''
-6009 IF=wait ID=- EX=@0x0190 MULF [SP+28] bus=EX read32[0xff6c] PC=0x0194 ACC=1024 AR=0x0f06 SP=0xff50
-6051 IF=wait ID=- EX=@0x0208 MULF [SP+44] bus=EX read32[0xff7c] PC=0x020c ACC=1024 AR=0x0f00 SP=0xff50
-6713 IF=wait ID=- EX=@0x0190 MULF [SP+28] bus=EX read32[0xff6c] PC=0x0194 ACC=243 AR=0x0f06 SP=0xff50
-6755 IF=wait ID=- EX=@0x0208 MULF [SP+44] bus=EX read32[0xff7c] PC=0x020c ACC=243 AR=0x0f00 SP=0xff50
-6927 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0
-6955 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x04 PC=0x0550 ACC=4 AR=0x0700 SP=0xffc0
-6983 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0
-7011 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0
-7096 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0xf3 PC=0x0550 ACC=243 AR=0x0700 SP=0xffc0
-7124 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0
-7152 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0
-7180 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0
-7227 IF=@0x0134 ID=@0x0130 ADJSP -48 EX=@0x012c HALT bus=IF read32[0x0134] flush=halt IF/ID=- ID/EX=- PC=0x0134 ACC=0 AR=0x0700 SP=0xfff0
+6009 IF=wait ID=- EX=@0x0190 MULF [SP+28] bus=EX read32[0xff6c] PC=0x0194 ACC=1024 AR=0x0f06 SP=0xff50  src=power_many.lab:42:5 | store_word(partial, lo * k);
+6051 IF=wait ID=- EX=@0x0208 MULF [SP+44] bus=EX read32[0xff7c] PC=0x020c ACC=1024 AR=0x0f00 SP=0xff50  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+6713 IF=wait ID=- EX=@0x0190 MULF [SP+28] bus=EX read32[0xff6c] PC=0x0194 ACC=243 AR=0x0f06 SP=0xff50  src=power_many.lab:42:5 | store_word(partial, lo * k);
+6755 IF=wait ID=- EX=@0x0208 MULF [SP+44] bus=EX read32[0xff7c] PC=0x020c ACC=243 AR=0x0f00 SP=0xff50  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+6927 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+6955 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x04 PC=0x0550 ACC=4 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+6983 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7011 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7096 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0xf3 PC=0x0550 ACC=243 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7124 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7152 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7180 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7227 IF=@0x0134 ID=@0x0130 ADJSP -48 EX=@0x012c HALT bus=IF read32[0x0134] flush=halt IF/ID=- ID/EX=- PC=0x0134 ACC=0 AR=0x0700 SP=0xfff0  src=<generated> | main epilogue
 '''

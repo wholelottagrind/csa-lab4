@@ -124,11 +124,27 @@ private data class ExecutionResult(val nextPc: Int, val redirect: Boolean)
 
 private data class InterruptContext(val pc: Int, val acc: Int, val ar: Int)
 
+data class ListedInstruction(val word: Int, val source: String)
+
+private fun readListing(path: Path): Map<Int, ListedInstruction> {
+    if (!Files.isRegularFile(path)) return emptyMap()
+    val instructionLine = Regex("""0x([0-9a-f]+) - ([0-9a-f]{8}) - [A-Z][A-Z0-9]*[^\r\n]*?  src=(.+)""")
+    return buildMap {
+        Files.newBufferedReader(path).useLines { lines ->
+            for (line in lines) {
+                val (address, word, source) = instructionLine.matchEntire(line)?.destructured ?: continue
+                put(address.toInt(16), ListedInstruction(word.toUInt(16).toInt(), source))
+            }
+        }
+    }
+}
+
 class Machine(
     image: ByteArray,
     private val layout: MemoryLayout = MemoryLayout.DEFAULT,
     inputEvents: List<InputEvent> = emptyList(),
     private val mode: ExecutionMode = ExecutionMode.PIPELINE,
+    private val listing: Map<Int, ListedInstruction> = emptyMap(),
 ) {
     private val input = InputDevice(inputEvents)
     private val memory = Memory(image, layout, input)
@@ -207,6 +223,7 @@ class Machine(
             append(arrivals)
             if (currentStage == Stage.IRQ || inHandler) append(" irq")
             if (memory.access.isNotEmpty()) append(" ${memory.access}")
+            if (currentStage == Stage.EX) appendSource(stagePc, instructionWord)
         }
     }
 
@@ -266,7 +283,13 @@ class Machine(
             append(arrivals)
             if (memory.owner == Stage.IRQ) append(" accept IRQ return=${layout.hexAddress(returnPc)}")
             if (inHandler) append(" irq")
+            if (current != null) appendSource(current.pc, current.value.getOrThrow().encode())
         }
+    }
+
+    private fun StringBuilder.appendSource(pc: Int, word: Int) {
+        val entry = listing[pc] ?: return
+        if (entry.word == word) append("  src=${entry.source}")
     }
 
     private fun describe(slot: PipelineSlot<Instruction>?): String {
@@ -362,6 +385,7 @@ fun main(args: Array<String>) {
         image = Files.readAllBytes(Path.of(positional[0])),
         layout = layout,
         mode = mode,
+        listing = readListing(Path.of("${positional[0]}.lst")),
         inputEvents = inputOptions.singleOrNull()?.let {
             readInputSchedule(Path.of(it.substringAfter('=')))
         }.orEmpty(),

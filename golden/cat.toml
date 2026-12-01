@@ -95,22 +95,22 @@ output = "OK\n"
 output = "OK\n"
 trace = '''
   10 IF=blocked(CU:irq) ID=@0x0020 LDI 1 EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0034 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x4f accept IRQ return=0x0020
-  14 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x4f PC=0x0040 ACC=79 AR=0x0000 SP=0xfff0 irq
-  32 IF=wait ID=- EX=@0x0070 ST 0xfff4 bus=EX out=0x4f PC=0x0074 ACC=79 AR=0x0000 SP=0xffec irq
-  39 IF=@0x0094 ID=@0x0090 HALT EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0020 ACC=0 AR=0x0000 SP=0xfff0 irq
-  90 IF=blocked(CU:irq) ID=@0x0024 JZ 0x002c EX=@0x0020 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x4b
+  14 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x4f PC=0x0040 ACC=79 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+  32 IF=wait ID=- EX=@0x0070 ST 0xfff4 bus=EX out=0x4f PC=0x0074 ACC=79 AR=0x0000 SP=0xffec irq  src=cat.lab:6:13 | put_byte(byte);
+  39 IF=@0x0094 ID=@0x0090 HALT EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0020 ACC=0 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+  90 IF=blocked(CU:irq) ID=@0x0024 JZ 0x002c EX=@0x0020 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x4b  src=cat.lab:13:1 | while (load_word(done) == 0)
   91 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0034 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0024
-  95 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x4b PC=0x0040 ACC=75 AR=0x0000 SP=0xfff0 irq
- 113 IF=wait ID=- EX=@0x0070 ST 0xfff4 bus=EX out=0x4b PC=0x0074 ACC=75 AR=0x0000 SP=0xffec irq
- 120 IF=@0x0094 ID=@0x0090 HALT EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 irq
- 170 IF=blocked(CU:irq) ID=@0x0024 JZ 0x002c EX=@0x0020 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x0a
+  95 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x4b PC=0x0040 ACC=75 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+ 113 IF=wait ID=- EX=@0x0070 ST 0xfff4 bus=EX out=0x4b PC=0x0074 ACC=75 AR=0x0000 SP=0xffec irq  src=cat.lab:6:13 | put_byte(byte);
+ 120 IF=@0x0094 ID=@0x0090 HALT EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+ 170 IF=blocked(CU:irq) ID=@0x0024 JZ 0x002c EX=@0x0020 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x0a  src=cat.lab:13:1 | while (load_word(done) == 0)
  171 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0034 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0024
- 175 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x0a PC=0x0040 ACC=10 AR=0x0000 SP=0xfff0 irq
- 193 IF=wait ID=- EX=@0x0070 ST 0xfff4 bus=EX out=0x0a PC=0x0074 ACC=10 AR=0x0000 SP=0xffec irq
- 200 IF=@0x0094 ID=@0x0090 HALT EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 irq
- 250 IF=blocked(CU:irq) ID=@0x0024 JZ 0x002c EX=@0x0020 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x00
+ 175 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x0a PC=0x0040 ACC=10 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+ 193 IF=wait ID=- EX=@0x0070 ST 0xfff4 bus=EX out=0x0a PC=0x0074 ACC=10 AR=0x0000 SP=0xffec irq  src=cat.lab:6:13 | put_byte(byte);
+ 200 IF=@0x0094 ID=@0x0090 HALT EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+ 250 IF=blocked(CU:irq) ID=@0x0024 JZ 0x002c EX=@0x0020 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x00  src=cat.lab:13:1 | while (load_word(done) == 0)
  251 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0034 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0024
- 255 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x00 PC=0x0040 ACC=0 AR=0x0000 SP=0xfff0 irq
- 279 IF=@0x0094 ID=@0x0090 fault EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 irq
- 299 IF=@0x0038 ID=@0x0034 LDI 65520 EX=@0x0030 HALT bus=IF read32[0x0038] flush=halt IF/ID=- ID/EX=- PC=0x0038 ACC=0 AR=0x0000 SP=0xfff0
+ 255 IF=wait ID=@0x003c ADJSP -4 EX=@0x0038 LDB bus=EX in[0xfff0]=0x00 PC=0x0040 ACC=0 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+ 279 IF=@0x0094 ID=@0x0090 fault EX=@0x008c IRET bus=IF read32[0x0094] flush=redirect IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xfff0 irq  src=cat.lab:3:1 | @input(byte)
+ 299 IF=@0x0038 ID=@0x0034 LDI 65520 EX=@0x0030 HALT bus=IF read32[0x0038] flush=halt IF/ID=- ID/EX=- PC=0x0038 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''

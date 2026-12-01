@@ -161,256 +161,256 @@ program
 
 listing = '''
 0x0000 - 000002dc - input IRQ vector
-0x0004 - 0ffffff8 - ADJSP -8
-0x0008 - 01000434 - LDI 1076
-0x000c - 02000000 - LDW
-0x0010 - 07fffffe - ADDI -2
-0x0014 - 0c000020 - JZ 0x0020
-0x0018 - 01000001 - LDI 1
-0x001c - 0b000024 - JMP 0x0024
-0x0020 - 01000000 - LDI 0
-0x0024 - 0c00002c - JZ 0x002c
-0x0028 - 0b000008 - JMP 0x0008
-0x002c - 01000438 - LDI 1080
-0x0030 - 02000000 - LDW
-0x0034 - 07000000 - ADDI 0
-0x0038 - 0c000044 - JZ 0x0044
-0x003c - 01000000 - LDI 0
-0x0040 - 0b000048 - JMP 0x0048
-0x0044 - 01000001 - LDI 1
-0x0048 - 0c000054 - JZ 0x0054
-0x004c - 010003ec - LDI 1004
-0x0050 - 0d0000a8 - CALL 0x00a8
-0x0054 - 01000000 - LDI 0
-0x0058 - 06000000 - STF [SP+0]
-0x005c - 05000000 - LDF [SP+0]
-0x0060 - 07fffffc - ADDI -4
-0x0064 - 0c000070 - JZ 0x0070
-0x0068 - 01000001 - LDI 1
-0x006c - 0b000074 - JMP 0x0074
-0x0070 - 01000000 - LDI 0
-0x0074 - 0c0000a0 - JZ 0x00a0
-0x0078 - 01000438 - LDI 1080
-0x007c - 06000004 - STF [SP+4]
-0x0080 - 05000000 - LDF [SP+0]
-0x0084 - 08000004 - ADDF [SP+4]
-0x0088 - 03000000 - LDB
-0x008c - 0400fff4 - ST 0xfff4
-0x0090 - 05000000 - LDF [SP+0]
-0x0094 - 07000001 - ADDI 1
-0x0098 - 06000000 - STF [SP+0]
-0x009c - 0b00005c - JMP 0x005c
-0x00a0 - 0f000008 - ADJSP 8
-0x00a4 - 00000000 - HALT
-0x00a8 - 0fffffc0 - ADJSP -64
-0x00ac - 06000000 - STF [SP+0]
-0x00b0 - 05000000 - LDF [SP+0]
-0x00b4 - 07000004 - ADDI 4
-0x00b8 - 06000004 - STF [SP+4]
-0x00bc - 01000410 - LDI 1040
-0x00c0 - 07000004 - ADDI 4
-0x00c4 - 06000008 - STF [SP+8]
-0x00c8 - 05000004 - LDF [SP+4]
-0x00cc - 0600000c - STF [SP+12]
-0x00d0 - 05000000 - LDF [SP+0]
-0x00d4 - 02000000 - LDW
-0x00d8 - 0800000c - ADDF [SP+12]
-0x00dc - 06000010 - STF [SP+16]
-0x00e0 - 05000008 - LDF [SP+8]
-0x00e4 - 06000014 - STF [SP+20]
-0x00e8 - 01000410 - LDI 1040
-0x00ec - 02000000 - LDW
-0x00f0 - 08000014 - ADDF [SP+20]
-0x00f4 - 06000018 - STF [SP+24]
-0x00f8 - 01000000 - LDI 0
-0x00fc - 0600001c - STF [SP+28]
-0x0100 - 05000008 - LDF [SP+8]
-0x0104 - 06000020 - STF [SP+32]
-0x0108 - 01000000 - LDI 0
-0x010c - 06000024 - STF [SP+36]
-0x0110 - 05000008 - LDF [SP+8]
-0x0114 - 06000028 - STF [SP+40]
-0x0118 - 05000018 - LDF [SP+24]
-0x011c - 09000028 - SUBF [SP+40]
-0x0120 - 0c00012c - JZ 0x012c
-0x0124 - 01000001 - LDI 1
-0x0128 - 0b000130 - JMP 0x0130
-0x012c - 01000000 - LDI 0
-0x0130 - 0c000248 - JZ 0x0248
-0x0134 - 01000100 - LDI 256
-0x0138 - 0600002c - STF [SP+44]
-0x013c - 05000004 - LDF [SP+4]
-0x0140 - 06000030 - STF [SP+48]
-0x0144 - 05000010 - LDF [SP+16]
-0x0148 - 09000030 - SUBF [SP+48]
-0x014c - 0c000158 - JZ 0x0158
-0x0150 - 01000001 - LDI 1
-0x0154 - 0b00015c - JMP 0x015c
-0x0158 - 01000000 - LDI 0
-0x015c - 0c00016c - JZ 0x016c
-0x0160 - 05000004 - LDF [SP+4]
-0x0164 - 03000000 - LDB
-0x0168 - 0600002c - STF [SP+44]
-0x016c - 0500002c - LDF [SP+44]
-0x0170 - 07ffffd6 - ADDI -42
-0x0174 - 0c000180 - JZ 0x0180
-0x0178 - 01000001 - LDI 1
-0x017c - 0b000184 - JMP 0x0184
-0x0180 - 01000000 - LDI 0
-0x0184 - 0c000228 - JZ 0x0228
-0x0188 - 0500002c - LDF [SP+44]
-0x018c - 07ffffc1 - ADDI -63
-0x0190 - 0c00019c - JZ 0x019c
-0x0194 - 01000001 - LDI 1
-0x0198 - 0b0001a0 - JMP 0x01a0
-0x019c - 01000000 - LDI 0
-0x01a0 - 06000034 - STF [SP+52]
-0x01a4 - 0500002c - LDF [SP+44]
-0x01a8 - 06000038 - STF [SP+56]
-0x01ac - 05000008 - LDF [SP+8]
-0x01b0 - 03000000 - LDB
-0x01b4 - 09000038 - SUBF [SP+56]
-0x01b8 - 0c0001c4 - JZ 0x01c4
-0x01bc - 01000001 - LDI 1
-0x01c0 - 0b0001c8 - JMP 0x01c8
-0x01c4 - 01000000 - LDI 0
-0x01c8 - 0a000034 - MULF [SP+52]
-0x01cc - 0c00020c - JZ 0x020c
-0x01d0 - 0500001c - LDF [SP+28]
-0x01d4 - 0c0001f8 - JZ 0x01f8
-0x01d8 - 05000020 - LDF [SP+32]
-0x01dc - 07000001 - ADDI 1
-0x01e0 - 06000020 - STF [SP+32]
-0x01e4 - 05000020 - LDF [SP+32]
-0x01e8 - 06000008 - STF [SP+8]
-0x01ec - 0500001c - LDF [SP+28]
-0x01f0 - 06000004 - STF [SP+4]
-0x01f4 - 0b000208 - JMP 0x0208
-0x01f8 - 01000001 - LDI 1
-0x01fc - 06000024 - STF [SP+36]
-0x0200 - 05000018 - LDF [SP+24]
-0x0204 - 06000008 - STF [SP+8]
-0x0208 - 0b000224 - JMP 0x0224
-0x020c - 05000008 - LDF [SP+8]
-0x0210 - 07000001 - ADDI 1
-0x0214 - 06000008 - STF [SP+8]
-0x0218 - 05000004 - LDF [SP+4]
-0x021c - 07000001 - ADDI 1
-0x0220 - 06000004 - STF [SP+4]
-0x0224 - 0b000244 - JMP 0x0244
-0x0228 - 05000004 - LDF [SP+4]
-0x022c - 07000001 - ADDI 1
-0x0230 - 06000004 - STF [SP+4]
-0x0234 - 05000004 - LDF [SP+4]
-0x0238 - 0600001c - STF [SP+28]
-0x023c - 05000008 - LDF [SP+8]
-0x0240 - 06000020 - STF [SP+32]
-0x0244 - 0b000110 - JMP 0x0110
-0x0248 - 05000004 - LDF [SP+4]
-0x024c - 0600003c - STF [SP+60]
-0x0250 - 05000010 - LDF [SP+16]
-0x0254 - 0900003c - SUBF [SP+60]
-0x0258 - 0c000264 - JZ 0x0264
-0x025c - 01000001 - LDI 1
-0x0260 - 0b000268 - JMP 0x0268
-0x0264 - 01000000 - LDI 0
-0x0268 - 0c0002b0 - JZ 0x02b0
-0x026c - 05000004 - LDF [SP+4]
-0x0270 - 03000000 - LDB
-0x0274 - 07ffffd6 - ADDI -42
-0x0278 - 0c000284 - JZ 0x0284
-0x027c - 01000001 - LDI 1
-0x0280 - 0b000288 - JMP 0x0288
-0x0284 - 01000000 - LDI 0
-0x0288 - 0c0002a0 - JZ 0x02a0
-0x028c - 01000001 - LDI 1
-0x0290 - 06000024 - STF [SP+36]
-0x0294 - 05000010 - LDF [SP+16]
-0x0298 - 06000004 - STF [SP+4]
-0x029c - 0b0002ac - JMP 0x02ac
-0x02a0 - 05000004 - LDF [SP+4]
-0x02a4 - 07000001 - ADDI 1
-0x02a8 - 06000004 - STF [SP+4]
-0x02ac - 0b000248 - JMP 0x0248
-0x02b0 - 01000438 - LDI 1080
-0x02b4 - 11000000 - SETAR
-0x02b8 - 05000024 - LDF [SP+36]
-0x02bc - 07000000 - ADDI 0
-0x02c0 - 0c0002cc - JZ 0x02cc
-0x02c4 - 01000000 - LDI 0
-0x02c8 - 0b0002d0 - JMP 0x02d0
-0x02cc - 01000001 - LDI 1
-0x02d0 - 13000000 - STWAR
-0x02d4 - 0f000040 - ADJSP 64
-0x02d8 - 0e000000 - RET
-0x02dc - 0100fff0 - LDI 65520
-0x02e0 - 03000000 - LDB
-0x02e4 - 0fffffec - ADJSP -20
-0x02e8 - 06000000 - STF [SP+0]
-0x02ec - 01000434 - LDI 1076
-0x02f0 - 02000000 - LDW
-0x02f4 - 06000004 - STF [SP+4]
-0x02f8 - 05000004 - LDF [SP+4]
-0x02fc - 07fffffe - ADDI -2
-0x0300 - 0c00030c - JZ 0x030c
-0x0304 - 01000001 - LDI 1
-0x0308 - 0b000310 - JMP 0x0310
-0x030c - 01000000 - LDI 0
-0x0310 - 0c0003e4 - JZ 0x03e4
-0x0314 - 010003ec - LDI 1004
-0x0318 - 06000008 - STF [SP+8]
-0x031c - 05000004 - LDF [SP+4]
-0x0320 - 0c00032c - JZ 0x032c
-0x0324 - 01000410 - LDI 1040
-0x0328 - 06000008 - STF [SP+8]
-0x032c - 05000000 - LDF [SP+0]
-0x0330 - 07fffff6 - ADDI -10
-0x0334 - 0c000340 - JZ 0x0340
-0x0338 - 01000001 - LDI 1
-0x033c - 0b000344 - JMP 0x0344
-0x0340 - 01000000 - LDI 0
-0x0344 - 0c0003d0 - JZ 0x03d0
-0x0348 - 05000008 - LDF [SP+8]
-0x034c - 02000000 - LDW
-0x0350 - 0600000c - STF [SP+12]
-0x0354 - 0500000c - LDF [SP+12]
-0x0358 - 07ffffe1 - ADDI -31
-0x035c - 0c000368 - JZ 0x0368
-0x0360 - 01000001 - LDI 1
-0x0364 - 0b00036c - JMP 0x036c
-0x0368 - 01000000 - LDI 0
-0x036c - 0c0003a8 - JZ 0x03a8
-0x0370 - 05000008 - LDF [SP+8]
-0x0374 - 07000004 - ADDI 4
-0x0378 - 06000010 - STF [SP+16]
-0x037c - 0500000c - LDF [SP+12]
-0x0380 - 08000010 - ADDF [SP+16]
-0x0384 - 11000000 - SETAR
-0x0388 - 05000000 - LDF [SP+0]
-0x038c - 12000000 - STBAR
-0x0390 - 05000008 - LDF [SP+8]
-0x0394 - 11000000 - SETAR
-0x0398 - 0500000c - LDF [SP+12]
-0x039c - 07000001 - ADDI 1
-0x03a0 - 13000000 - STWAR
-0x03a4 - 0b0003cc - JMP 0x03cc
-0x03a8 - 01000438 - LDI 1080
-0x03ac - 11000000 - SETAR
-0x03b0 - 0100043c - LDI 1084
-0x03b4 - 02000000 - LDW
-0x03b8 - 13000000 - STWAR
-0x03bc - 01000434 - LDI 1076
-0x03c0 - 11000000 - SETAR
-0x03c4 - 01000002 - LDI 2
-0x03c8 - 13000000 - STWAR
-0x03cc - 0b0003e4 - JMP 0x03e4
-0x03d0 - 01000434 - LDI 1076
-0x03d4 - 11000000 - SETAR
-0x03d8 - 05000004 - LDF [SP+4]
-0x03dc - 07000001 - ADDI 1
-0x03e0 - 13000000 - STWAR
-0x03e4 - 0f000014 - ADJSP 20
-0x03e8 - 10000000 - IRET
+0x0004 - 0ffffff8 - ADJSP -8  src=<generated> | main prologue
+0x0008 - 01000434 - LDI 1076  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x000c - 02000000 - LDW  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x0010 - 07fffffe - ADDI -2  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x0014 - 0c000020 - JZ 0x0020  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x0018 - 01000001 - LDI 1  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x001c - 0b000024 - JMP 0x0024  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x0020 - 01000000 - LDI 0  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x0024 - 0c00002c - JZ 0x002c  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x0028 - 0b000008 - JMP 0x0008  src=glob_match.lab:71:1 | while (load_word(lines) != 2)
+0x002c - 01000438 - LDI 1080  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x0030 - 02000000 - LDW  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x0034 - 07000000 - ADDI 0  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x0038 - 0c000044 - JZ 0x0044  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x003c - 01000000 - LDI 0  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x0040 - 0b000048 - JMP 0x0048  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x0044 - 01000001 - LDI 1  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x0048 - 0c000054 - JZ 0x0054  src=glob_match.lab:72:1 | if (load_word(result) == 0)
+0x004c - 010003ec - LDI 1004  src=glob_match.lab:72:31 | match(pattern);
+0x0050 - 0d0000a8 - CALL 0x00a8  src=glob_match.lab:72:31 | match(pattern);
+0x0054 - 01000000 - LDI 0  src=glob_match.lab:73:1 | let i = 0;
+0x0058 - 06000000 - STF [SP+0]  src=glob_match.lab:73:1 | let i = 0;
+0x005c - 05000000 - LDF [SP+0]  src=glob_match.lab:74:1 | while (i != 4)
+0x0060 - 07fffffc - ADDI -4  src=glob_match.lab:74:1 | while (i != 4)
+0x0064 - 0c000070 - JZ 0x0070  src=glob_match.lab:74:1 | while (i != 4)
+0x0068 - 01000001 - LDI 1  src=glob_match.lab:74:1 | while (i != 4)
+0x006c - 0b000074 - JMP 0x0074  src=glob_match.lab:74:1 | while (i != 4)
+0x0070 - 01000000 - LDI 0  src=glob_match.lab:74:1 | while (i != 4)
+0x0074 - 0c0000a0 - JZ 0x00a0  src=glob_match.lab:74:1 | while (i != 4)
+0x0078 - 01000438 - LDI 1080  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+0x007c - 06000004 - STF [SP+4]  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+0x0080 - 05000000 - LDF [SP+0]  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+0x0084 - 08000004 - ADDF [SP+4]  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+0x0088 - 03000000 - LDB  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+0x008c - 0400fff4 - ST 0xfff4  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+0x0090 - 05000000 - LDF [SP+0]  src=glob_match.lab:76:5 | i = i + 1;
+0x0094 - 07000001 - ADDI 1  src=glob_match.lab:76:5 | i = i + 1;
+0x0098 - 06000000 - STF [SP+0]  src=glob_match.lab:76:5 | i = i + 1;
+0x009c - 0b00005c - JMP 0x005c  src=glob_match.lab:74:1 | while (i != 4)
+0x00a0 - 0f000008 - ADJSP 8  src=<generated> | main epilogue
+0x00a4 - 00000000 - HALT  src=<generated> | main epilogue
+0x00a8 - 0fffffc0 - ADJSP -64  src=glob_match.lab:26:1 | fn match(pattern_address)
+0x00ac - 06000000 - STF [SP+0]  src=glob_match.lab:26:1 | fn match(pattern_address)
+0x00b0 - 05000000 - LDF [SP+0]  src=glob_match.lab:27:5 | let p = pattern_address + 4;
+0x00b4 - 07000004 - ADDI 4  src=glob_match.lab:27:5 | let p = pattern_address + 4;
+0x00b8 - 06000004 - STF [SP+4]  src=glob_match.lab:27:5 | let p = pattern_address + 4;
+0x00bc - 01000410 - LDI 1040  src=glob_match.lab:28:5 | let t = text + 4;
+0x00c0 - 07000004 - ADDI 4  src=glob_match.lab:28:5 | let t = text + 4;
+0x00c4 - 06000008 - STF [SP+8]  src=glob_match.lab:28:5 | let t = text + 4;
+0x00c8 - 05000004 - LDF [SP+4]  src=glob_match.lab:29:5 | let pattern_end = p + load_word(pattern_address);
+0x00cc - 0600000c - STF [SP+12]  src=glob_match.lab:29:5 | let pattern_end = p + load_word(pattern_address);
+0x00d0 - 05000000 - LDF [SP+0]  src=glob_match.lab:29:5 | let pattern_end = p + load_word(pattern_address);
+0x00d4 - 02000000 - LDW  src=glob_match.lab:29:5 | let pattern_end = p + load_word(pattern_address);
+0x00d8 - 0800000c - ADDF [SP+12]  src=glob_match.lab:29:5 | let pattern_end = p + load_word(pattern_address);
+0x00dc - 06000010 - STF [SP+16]  src=glob_match.lab:29:5 | let pattern_end = p + load_word(pattern_address);
+0x00e0 - 05000008 - LDF [SP+8]  src=glob_match.lab:30:5 | let text_end = t + load_word(text);
+0x00e4 - 06000014 - STF [SP+20]  src=glob_match.lab:30:5 | let text_end = t + load_word(text);
+0x00e8 - 01000410 - LDI 1040  src=glob_match.lab:30:5 | let text_end = t + load_word(text);
+0x00ec - 02000000 - LDW  src=glob_match.lab:30:5 | let text_end = t + load_word(text);
+0x00f0 - 08000014 - ADDF [SP+20]  src=glob_match.lab:30:5 | let text_end = t + load_word(text);
+0x00f4 - 06000018 - STF [SP+24]  src=glob_match.lab:30:5 | let text_end = t + load_word(text);
+0x00f8 - 01000000 - LDI 0  src=glob_match.lab:31:5 | let after_star = 0;
+0x00fc - 0600001c - STF [SP+28]  src=glob_match.lab:31:5 | let after_star = 0;
+0x0100 - 05000008 - LDF [SP+8]  src=glob_match.lab:32:5 | let retry = t;
+0x0104 - 06000020 - STF [SP+32]  src=glob_match.lab:32:5 | let retry = t;
+0x0108 - 01000000 - LDI 0  src=glob_match.lab:33:5 | let failed = 0;
+0x010c - 06000024 - STF [SP+36]  src=glob_match.lab:33:5 | let failed = 0;
+0x0110 - 05000008 - LDF [SP+8]  src=glob_match.lab:35:5 | while (t != text_end)
+0x0114 - 06000028 - STF [SP+40]  src=glob_match.lab:35:5 | while (t != text_end)
+0x0118 - 05000018 - LDF [SP+24]  src=glob_match.lab:35:5 | while (t != text_end)
+0x011c - 09000028 - SUBF [SP+40]  src=glob_match.lab:35:5 | while (t != text_end)
+0x0120 - 0c00012c - JZ 0x012c  src=glob_match.lab:35:5 | while (t != text_end)
+0x0124 - 01000001 - LDI 1  src=glob_match.lab:35:5 | while (t != text_end)
+0x0128 - 0b000130 - JMP 0x0130  src=glob_match.lab:35:5 | while (t != text_end)
+0x012c - 01000000 - LDI 0  src=glob_match.lab:35:5 | while (t != text_end)
+0x0130 - 0c000248 - JZ 0x0248  src=glob_match.lab:35:5 | while (t != text_end)
+0x0134 - 01000100 - LDI 256  src=glob_match.lab:36:9 | let token = 256;
+0x0138 - 0600002c - STF [SP+44]  src=glob_match.lab:36:9 | let token = 256;
+0x013c - 05000004 - LDF [SP+4]  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x0140 - 06000030 - STF [SP+48]  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x0144 - 05000010 - LDF [SP+16]  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x0148 - 09000030 - SUBF [SP+48]  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x014c - 0c000158 - JZ 0x0158  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x0150 - 01000001 - LDI 1  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x0154 - 0b00015c - JMP 0x015c  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x0158 - 01000000 - LDI 0  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x015c - 0c00016c - JZ 0x016c  src=glob_match.lab:37:9 | if (p != pattern_end)
+0x0160 - 05000004 - LDF [SP+4]  src=glob_match.lab:37:33 | token = load_byte(p);
+0x0164 - 03000000 - LDB  src=glob_match.lab:37:33 | token = load_byte(p);
+0x0168 - 0600002c - STF [SP+44]  src=glob_match.lab:37:33 | token = load_byte(p);
+0x016c - 0500002c - LDF [SP+44]  src=glob_match.lab:38:9 | if (token != 42)
+0x0170 - 07ffffd6 - ADDI -42  src=glob_match.lab:38:9 | if (token != 42)
+0x0174 - 0c000180 - JZ 0x0180  src=glob_match.lab:38:9 | if (token != 42)
+0x0178 - 01000001 - LDI 1  src=glob_match.lab:38:9 | if (token != 42)
+0x017c - 0b000184 - JMP 0x0184  src=glob_match.lab:38:9 | if (token != 42)
+0x0180 - 01000000 - LDI 0  src=glob_match.lab:38:9 | if (token != 42)
+0x0184 - 0c000228 - JZ 0x0228  src=glob_match.lab:38:9 | if (token != 42)
+0x0188 - 0500002c - LDF [SP+44]  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x018c - 07ffffc1 - ADDI -63  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x0190 - 0c00019c - JZ 0x019c  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x0194 - 01000001 - LDI 1  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x0198 - 0b0001a0 - JMP 0x01a0  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x019c - 01000000 - LDI 0  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01a0 - 06000034 - STF [SP+52]  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01a4 - 0500002c - LDF [SP+44]  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01a8 - 06000038 - STF [SP+56]  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01ac - 05000008 - LDF [SP+8]  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01b0 - 03000000 - LDB  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01b4 - 09000038 - SUBF [SP+56]  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01b8 - 0c0001c4 - JZ 0x01c4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01bc - 01000001 - LDI 1  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01c0 - 0b0001c8 - JMP 0x01c8  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01c4 - 01000000 - LDI 0  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01c8 - 0a000034 - MULF [SP+52]  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01cc - 0c00020c - JZ 0x020c  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x01d0 - 0500001c - LDF [SP+28]  src=glob_match.lab:40:17 | if (after_star)
+0x01d4 - 0c0001f8 - JZ 0x01f8  src=glob_match.lab:40:17 | if (after_star)
+0x01d8 - 05000020 - LDF [SP+32]  src=glob_match.lab:41:21 | retry = retry + 1;
+0x01dc - 07000001 - ADDI 1  src=glob_match.lab:41:21 | retry = retry + 1;
+0x01e0 - 06000020 - STF [SP+32]  src=glob_match.lab:41:21 | retry = retry + 1;
+0x01e4 - 05000020 - LDF [SP+32]  src=glob_match.lab:42:21 | t = retry;
+0x01e8 - 06000008 - STF [SP+8]  src=glob_match.lab:42:21 | t = retry;
+0x01ec - 0500001c - LDF [SP+28]  src=glob_match.lab:43:21 | p = after_star;
+0x01f0 - 06000004 - STF [SP+4]  src=glob_match.lab:43:21 | p = after_star;
+0x01f4 - 0b000208 - JMP 0x0208  src=glob_match.lab:40:17 | if (after_star)
+0x01f8 - 01000001 - LDI 1  src=glob_match.lab:45:21 | failed = 1;
+0x01fc - 06000024 - STF [SP+36]  src=glob_match.lab:45:21 | failed = 1;
+0x0200 - 05000018 - LDF [SP+24]  src=glob_match.lab:46:21 | t = text_end;
+0x0204 - 06000008 - STF [SP+8]  src=glob_match.lab:46:21 | t = text_end;
+0x0208 - 0b000224 - JMP 0x0224  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+0x020c - 05000008 - LDF [SP+8]  src=glob_match.lab:49:17 | t = t + 1;
+0x0210 - 07000001 - ADDI 1  src=glob_match.lab:49:17 | t = t + 1;
+0x0214 - 06000008 - STF [SP+8]  src=glob_match.lab:49:17 | t = t + 1;
+0x0218 - 05000004 - LDF [SP+4]  src=glob_match.lab:50:17 | p = p + 1;
+0x021c - 07000001 - ADDI 1  src=glob_match.lab:50:17 | p = p + 1;
+0x0220 - 06000004 - STF [SP+4]  src=glob_match.lab:50:17 | p = p + 1;
+0x0224 - 0b000244 - JMP 0x0244  src=glob_match.lab:38:9 | if (token != 42)
+0x0228 - 05000004 - LDF [SP+4]  src=glob_match.lab:53:13 | p = p + 1;
+0x022c - 07000001 - ADDI 1  src=glob_match.lab:53:13 | p = p + 1;
+0x0230 - 06000004 - STF [SP+4]  src=glob_match.lab:53:13 | p = p + 1;
+0x0234 - 05000004 - LDF [SP+4]  src=glob_match.lab:54:13 | after_star = p;
+0x0238 - 0600001c - STF [SP+28]  src=glob_match.lab:54:13 | after_star = p;
+0x023c - 05000008 - LDF [SP+8]  src=glob_match.lab:55:13 | retry = t;
+0x0240 - 06000020 - STF [SP+32]  src=glob_match.lab:55:13 | retry = t;
+0x0244 - 0b000110 - JMP 0x0110  src=glob_match.lab:35:5 | while (t != text_end)
+0x0248 - 05000004 - LDF [SP+4]  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x024c - 0600003c - STF [SP+60]  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x0250 - 05000010 - LDF [SP+16]  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x0254 - 0900003c - SUBF [SP+60]  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x0258 - 0c000264 - JZ 0x0264  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x025c - 01000001 - LDI 1  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x0260 - 0b000268 - JMP 0x0268  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x0264 - 01000000 - LDI 0  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x0268 - 0c0002b0 - JZ 0x02b0  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x026c - 05000004 - LDF [SP+4]  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x0270 - 03000000 - LDB  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x0274 - 07ffffd6 - ADDI -42  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x0278 - 0c000284 - JZ 0x0284  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x027c - 01000001 - LDI 1  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x0280 - 0b000288 - JMP 0x0288  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x0284 - 01000000 - LDI 0  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x0288 - 0c0002a0 - JZ 0x02a0  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x028c - 01000001 - LDI 1  src=glob_match.lab:62:13 | failed = 1;
+0x0290 - 06000024 - STF [SP+36]  src=glob_match.lab:62:13 | failed = 1;
+0x0294 - 05000010 - LDF [SP+16]  src=glob_match.lab:63:13 | p = pattern_end;
+0x0298 - 06000004 - STF [SP+4]  src=glob_match.lab:63:13 | p = pattern_end;
+0x029c - 0b0002ac - JMP 0x02ac  src=glob_match.lab:61:9 | if (load_byte(p) != 42)
+0x02a0 - 05000004 - LDF [SP+4]  src=glob_match.lab:65:13 | p = p + 1;
+0x02a4 - 07000001 - ADDI 1  src=glob_match.lab:65:13 | p = p + 1;
+0x02a8 - 06000004 - STF [SP+4]  src=glob_match.lab:65:13 | p = p + 1;
+0x02ac - 0b000248 - JMP 0x0248  src=glob_match.lab:60:5 | while (p != pattern_end)
+0x02b0 - 01000438 - LDI 1080  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02b4 - 11000000 - SETAR  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02b8 - 05000024 - LDF [SP+36]  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02bc - 07000000 - ADDI 0  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02c0 - 0c0002cc - JZ 0x02cc  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02c4 - 01000000 - LDI 0  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02c8 - 0b0002d0 - JMP 0x02d0  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02cc - 01000001 - LDI 1  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02d0 - 13000000 - STWAR  src=glob_match.lab:68:5 | store_word(result, failed == 0);
+0x02d4 - 0f000040 - ADJSP 64  src=glob_match.lab:26:1 | fn match(pattern_address)
+0x02d8 - 0e000000 - RET  src=glob_match.lab:26:1 | fn match(pattern_address)
+0x02dc - 0100fff0 - LDI 65520  src=glob_match.lab:6:1 | @input(byte)
+0x02e0 - 03000000 - LDB  src=glob_match.lab:6:1 | @input(byte)
+0x02e4 - 0fffffec - ADJSP -20  src=glob_match.lab:6:1 | @input(byte)
+0x02e8 - 06000000 - STF [SP+0]  src=glob_match.lab:6:1 | @input(byte)
+0x02ec - 01000434 - LDI 1076  src=glob_match.lab:7:5 | let line = load_word(lines);
+0x02f0 - 02000000 - LDW  src=glob_match.lab:7:5 | let line = load_word(lines);
+0x02f4 - 06000004 - STF [SP+4]  src=glob_match.lab:7:5 | let line = load_word(lines);
+0x02f8 - 05000004 - LDF [SP+4]  src=glob_match.lab:8:5 | if (line != 2)
+0x02fc - 07fffffe - ADDI -2  src=glob_match.lab:8:5 | if (line != 2)
+0x0300 - 0c00030c - JZ 0x030c  src=glob_match.lab:8:5 | if (line != 2)
+0x0304 - 01000001 - LDI 1  src=glob_match.lab:8:5 | if (line != 2)
+0x0308 - 0b000310 - JMP 0x0310  src=glob_match.lab:8:5 | if (line != 2)
+0x030c - 01000000 - LDI 0  src=glob_match.lab:8:5 | if (line != 2)
+0x0310 - 0c0003e4 - JZ 0x03e4  src=glob_match.lab:8:5 | if (line != 2)
+0x0314 - 010003ec - LDI 1004  src=glob_match.lab:9:9 | let target = pattern;
+0x0318 - 06000008 - STF [SP+8]  src=glob_match.lab:9:9 | let target = pattern;
+0x031c - 05000004 - LDF [SP+4]  src=glob_match.lab:10:9 | if (line)
+0x0320 - 0c00032c - JZ 0x032c  src=glob_match.lab:10:9 | if (line)
+0x0324 - 01000410 - LDI 1040  src=glob_match.lab:10:21 | target = text;
+0x0328 - 06000008 - STF [SP+8]  src=glob_match.lab:10:21 | target = text;
+0x032c - 05000000 - LDF [SP+0]  src=glob_match.lab:11:9 | if (byte != 10)
+0x0330 - 07fffff6 - ADDI -10  src=glob_match.lab:11:9 | if (byte != 10)
+0x0334 - 0c000340 - JZ 0x0340  src=glob_match.lab:11:9 | if (byte != 10)
+0x0338 - 01000001 - LDI 1  src=glob_match.lab:11:9 | if (byte != 10)
+0x033c - 0b000344 - JMP 0x0344  src=glob_match.lab:11:9 | if (byte != 10)
+0x0340 - 01000000 - LDI 0  src=glob_match.lab:11:9 | if (byte != 10)
+0x0344 - 0c0003d0 - JZ 0x03d0  src=glob_match.lab:11:9 | if (byte != 10)
+0x0348 - 05000008 - LDF [SP+8]  src=glob_match.lab:12:13 | let size = load_word(target);
+0x034c - 02000000 - LDW  src=glob_match.lab:12:13 | let size = load_word(target);
+0x0350 - 0600000c - STF [SP+12]  src=glob_match.lab:12:13 | let size = load_word(target);
+0x0354 - 0500000c - LDF [SP+12]  src=glob_match.lab:13:13 | if (size != 31)
+0x0358 - 07ffffe1 - ADDI -31  src=glob_match.lab:13:13 | if (size != 31)
+0x035c - 0c000368 - JZ 0x0368  src=glob_match.lab:13:13 | if (size != 31)
+0x0360 - 01000001 - LDI 1  src=glob_match.lab:13:13 | if (size != 31)
+0x0364 - 0b00036c - JMP 0x036c  src=glob_match.lab:13:13 | if (size != 31)
+0x0368 - 01000000 - LDI 0  src=glob_match.lab:13:13 | if (size != 31)
+0x036c - 0c0003a8 - JZ 0x03a8  src=glob_match.lab:13:13 | if (size != 31)
+0x0370 - 05000008 - LDF [SP+8]  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x0374 - 07000004 - ADDI 4  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x0378 - 06000010 - STF [SP+16]  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x037c - 0500000c - LDF [SP+12]  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x0380 - 08000010 - ADDF [SP+16]  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x0384 - 11000000 - SETAR  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x0388 - 05000000 - LDF [SP+0]  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x038c - 12000000 - STBAR  src=glob_match.lab:14:17 | store_byte(target + 4 + size, byte);
+0x0390 - 05000008 - LDF [SP+8]  src=glob_match.lab:15:17 | store_word(target, size + 1);
+0x0394 - 11000000 - SETAR  src=glob_match.lab:15:17 | store_word(target, size + 1);
+0x0398 - 0500000c - LDF [SP+12]  src=glob_match.lab:15:17 | store_word(target, size + 1);
+0x039c - 07000001 - ADDI 1  src=glob_match.lab:15:17 | store_word(target, size + 1);
+0x03a0 - 13000000 - STWAR  src=glob_match.lab:15:17 | store_word(target, size + 1);
+0x03a4 - 0b0003cc - JMP 0x03cc  src=glob_match.lab:13:13 | if (size != 31)
+0x03a8 - 01000438 - LDI 1080  src=glob_match.lab:17:17 | store_word(result, 0xcccccccc);
+0x03ac - 11000000 - SETAR  src=glob_match.lab:17:17 | store_word(result, 0xcccccccc);
+0x03b0 - 0100043c - LDI 1084  src=glob_match.lab:17:17 | store_word(result, 0xcccccccc);
+0x03b4 - 02000000 - LDW  src=glob_match.lab:17:17 | store_word(result, 0xcccccccc);
+0x03b8 - 13000000 - STWAR  src=glob_match.lab:17:17 | store_word(result, 0xcccccccc);
+0x03bc - 01000434 - LDI 1076  src=glob_match.lab:18:17 | store_word(lines, 2);
+0x03c0 - 11000000 - SETAR  src=glob_match.lab:18:17 | store_word(lines, 2);
+0x03c4 - 01000002 - LDI 2  src=glob_match.lab:18:17 | store_word(lines, 2);
+0x03c8 - 13000000 - STWAR  src=glob_match.lab:18:17 | store_word(lines, 2);
+0x03cc - 0b0003e4 - JMP 0x03e4  src=glob_match.lab:11:9 | if (byte != 10)
+0x03d0 - 01000434 - LDI 1076  src=glob_match.lab:21:13 | store_word(lines, line + 1);
+0x03d4 - 11000000 - SETAR  src=glob_match.lab:21:13 | store_word(lines, line + 1);
+0x03d8 - 05000004 - LDF [SP+4]  src=glob_match.lab:21:13 | store_word(lines, line + 1);
+0x03dc - 07000001 - ADDI 1  src=glob_match.lab:21:13 | store_word(lines, line + 1);
+0x03e0 - 13000000 - STWAR  src=glob_match.lab:21:13 | store_word(lines, line + 1);
+0x03e4 - 0f000014 - ADJSP 20  src=glob_match.lab:6:1 | @input(byte)
+0x03e8 - 10000000 - IRET  src=glob_match.lab:6:1 | @input(byte)
 0x03ec - 000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
 0x0410 - 000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
 0x0434 - 00000000 - data (bytes in memory order)

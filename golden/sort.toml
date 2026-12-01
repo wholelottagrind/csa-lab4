@@ -78,116 +78,116 @@ program
 
 listing = '''
 0x0000 - 00000100 - input IRQ vector
-0x0004 - 0fffffec - ADJSP -20
-0x0008 - 010001c4 - LDI 452
-0x000c - 02000000 - LDW
-0x0010 - 07000000 - ADDI 0
-0x0014 - 0c000020 - JZ 0x0020
-0x0018 - 01000000 - LDI 0
-0x001c - 0b000024 - JMP 0x0024
-0x0020 - 01000001 - LDI 1
-0x0024 - 0c00002c - JZ 0x002c
-0x0028 - 0b000008 - JMP 0x0008
-0x002c - 010001bc - LDI 444
-0x0030 - 02000000 - LDW
-0x0034 - 06000000 - STF [SP+0]
-0x0038 - 010001c0 - LDI 448
-0x003c - 02000000 - LDW
-0x0040 - 06000004 - STF [SP+4]
-0x0044 - 05000000 - LDF [SP+0]
-0x0048 - 09000004 - SUBF [SP+4]
-0x004c - 0c000058 - JZ 0x0058
-0x0050 - 01000001 - LDI 1
-0x0054 - 0b00005c - JMP 0x005c
-0x0058 - 01000000 - LDI 0
-0x005c - 0c000064 - JZ 0x0064
-0x0060 - 0b000038 - JMP 0x0038
-0x0064 - 05000000 - LDF [SP+0]
-0x0068 - 0400fff4 - ST 0xfff4
-0x006c - 01000000 - LDI 0
-0x0070 - 06000008 - STF [SP+8]
-0x0074 - 05000000 - LDF [SP+0]
-0x0078 - 07000000 - ADDI 0
-0x007c - 0c000088 - JZ 0x0088
-0x0080 - 01000001 - LDI 1
-0x0084 - 0b00008c - JMP 0x008c
-0x0088 - 01000000 - LDI 0
-0x008c - 0c0000f8 - JZ 0x00f8
-0x0090 - 010001c8 - LDI 456
-0x0094 - 0600000c - STF [SP+12]
-0x0098 - 05000008 - LDF [SP+8]
-0x009c - 0800000c - ADDF [SP+12]
-0x00a0 - 03000000 - LDB
-0x00a4 - 06000010 - STF [SP+16]
-0x00a8 - 05000010 - LDF [SP+16]
-0x00ac - 07000000 - ADDI 0
-0x00b0 - 0c0000bc - JZ 0x00bc
-0x00b4 - 01000001 - LDI 1
-0x00b8 - 0b0000c0 - JMP 0x00c0
-0x00bc - 01000000 - LDI 0
-0x00c0 - 0c0000e8 - JZ 0x00e8
-0x00c4 - 05000008 - LDF [SP+8]
-0x00c8 - 0400fff4 - ST 0xfff4
-0x00cc - 05000010 - LDF [SP+16]
-0x00d0 - 07ffffff - ADDI -1
-0x00d4 - 06000010 - STF [SP+16]
-0x00d8 - 05000000 - LDF [SP+0]
-0x00dc - 07ffffff - ADDI -1
-0x00e0 - 06000000 - STF [SP+0]
-0x00e4 - 0b0000a8 - JMP 0x00a8
-0x00e8 - 05000008 - LDF [SP+8]
-0x00ec - 07000001 - ADDI 1
-0x00f0 - 06000008 - STF [SP+8]
-0x00f4 - 0b000074 - JMP 0x0074
-0x00f8 - 0f000014 - ADJSP 20
-0x00fc - 00000000 - HALT
-0x0100 - 0100fff0 - LDI 65520
-0x0104 - 03000000 - LDB
-0x0108 - 0fffffec - ADJSP -20
-0x010c - 06000000 - STF [SP+0]
-0x0110 - 010001c4 - LDI 452
-0x0114 - 02000000 - LDW
-0x0118 - 0c000194 - JZ 0x0194
-0x011c - 010001c0 - LDI 448
-0x0120 - 02000000 - LDW
-0x0124 - 06000004 - STF [SP+4]
-0x0128 - 05000004 - LDF [SP+4]
-0x012c - 06000008 - STF [SP+8]
-0x0130 - 010001bc - LDI 444
-0x0134 - 02000000 - LDW
-0x0138 - 09000008 - SUBF [SP+8]
-0x013c - 0c000148 - JZ 0x0148
-0x0140 - 01000001 - LDI 1
-0x0144 - 0b00014c - JMP 0x014c
-0x0148 - 01000000 - LDI 0
-0x014c - 0c000190 - JZ 0x0190
-0x0150 - 010001c8 - LDI 456
-0x0154 - 0600000c - STF [SP+12]
-0x0158 - 05000000 - LDF [SP+0]
-0x015c - 0800000c - ADDF [SP+12]
-0x0160 - 06000010 - STF [SP+16]
-0x0164 - 05000010 - LDF [SP+16]
-0x0168 - 11000000 - SETAR
-0x016c - 05000010 - LDF [SP+16]
-0x0170 - 03000000 - LDB
-0x0174 - 07000001 - ADDI 1
-0x0178 - 12000000 - STBAR
-0x017c - 010001c0 - LDI 448
-0x0180 - 11000000 - SETAR
-0x0184 - 05000004 - LDF [SP+4]
-0x0188 - 07000001 - ADDI 1
-0x018c - 13000000 - STWAR
-0x0190 - 0b0001b4 - JMP 0x01b4
-0x0194 - 010001bc - LDI 444
-0x0198 - 11000000 - SETAR
-0x019c - 05000000 - LDF [SP+0]
-0x01a0 - 13000000 - STWAR
-0x01a4 - 010001c4 - LDI 452
-0x01a8 - 11000000 - SETAR
-0x01ac - 01000001 - LDI 1
-0x01b0 - 13000000 - STWAR
-0x01b4 - 0f000014 - ADJSP 20
-0x01b8 - 10000000 - IRET
+0x0004 - 0fffffec - ADJSP -20  src=<generated> | main prologue
+0x0008 - 010001c4 - LDI 452  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x000c - 02000000 - LDW  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x0010 - 07000000 - ADDI 0  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x0014 - 0c000020 - JZ 0x0020  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x0018 - 01000000 - LDI 0  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x001c - 0b000024 - JMP 0x0024  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x0020 - 01000001 - LDI 1  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x0024 - 0c00002c - JZ 0x002c  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x0028 - 0b000008 - JMP 0x0008  src=sort.lab:20:1 | while (load_word(have_length) == 0)
+0x002c - 010001bc - LDI 444  src=sort.lab:21:1 | let remaining = load_word(length);
+0x0030 - 02000000 - LDW  src=sort.lab:21:1 | let remaining = load_word(length);
+0x0034 - 06000000 - STF [SP+0]  src=sort.lab:21:1 | let remaining = load_word(length);
+0x0038 - 010001c0 - LDI 448  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x003c - 02000000 - LDW  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0040 - 06000004 - STF [SP+4]  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0044 - 05000000 - LDF [SP+0]  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0048 - 09000004 - SUBF [SP+4]  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x004c - 0c000058 - JZ 0x0058  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0050 - 01000001 - LDI 1  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0054 - 0b00005c - JMP 0x005c  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0058 - 01000000 - LDI 0  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x005c - 0c000064 - JZ 0x0064  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0060 - 0b000038 - JMP 0x0038  src=sort.lab:22:1 | while (load_word(received) != remaining)
+0x0064 - 05000000 - LDF [SP+0]  src=sort.lab:24:1 | put_byte(remaining);
+0x0068 - 0400fff4 - ST 0xfff4  src=sort.lab:24:1 | put_byte(remaining);
+0x006c - 01000000 - LDI 0  src=sort.lab:25:1 | let value = 0;
+0x0070 - 06000008 - STF [SP+8]  src=sort.lab:25:1 | let value = 0;
+0x0074 - 05000000 - LDF [SP+0]  src=sort.lab:26:1 | while (remaining != 0)
+0x0078 - 07000000 - ADDI 0  src=sort.lab:26:1 | while (remaining != 0)
+0x007c - 0c000088 - JZ 0x0088  src=sort.lab:26:1 | while (remaining != 0)
+0x0080 - 01000001 - LDI 1  src=sort.lab:26:1 | while (remaining != 0)
+0x0084 - 0b00008c - JMP 0x008c  src=sort.lab:26:1 | while (remaining != 0)
+0x0088 - 01000000 - LDI 0  src=sort.lab:26:1 | while (remaining != 0)
+0x008c - 0c0000f8 - JZ 0x00f8  src=sort.lab:26:1 | while (remaining != 0)
+0x0090 - 010001c8 - LDI 456  src=sort.lab:27:5 | let copies = load_byte(counts + value);
+0x0094 - 0600000c - STF [SP+12]  src=sort.lab:27:5 | let copies = load_byte(counts + value);
+0x0098 - 05000008 - LDF [SP+8]  src=sort.lab:27:5 | let copies = load_byte(counts + value);
+0x009c - 0800000c - ADDF [SP+12]  src=sort.lab:27:5 | let copies = load_byte(counts + value);
+0x00a0 - 03000000 - LDB  src=sort.lab:27:5 | let copies = load_byte(counts + value);
+0x00a4 - 06000010 - STF [SP+16]  src=sort.lab:27:5 | let copies = load_byte(counts + value);
+0x00a8 - 05000010 - LDF [SP+16]  src=sort.lab:28:5 | while (copies != 0)
+0x00ac - 07000000 - ADDI 0  src=sort.lab:28:5 | while (copies != 0)
+0x00b0 - 0c0000bc - JZ 0x00bc  src=sort.lab:28:5 | while (copies != 0)
+0x00b4 - 01000001 - LDI 1  src=sort.lab:28:5 | while (copies != 0)
+0x00b8 - 0b0000c0 - JMP 0x00c0  src=sort.lab:28:5 | while (copies != 0)
+0x00bc - 01000000 - LDI 0  src=sort.lab:28:5 | while (copies != 0)
+0x00c0 - 0c0000e8 - JZ 0x00e8  src=sort.lab:28:5 | while (copies != 0)
+0x00c4 - 05000008 - LDF [SP+8]  src=sort.lab:29:9 | put_byte(value);
+0x00c8 - 0400fff4 - ST 0xfff4  src=sort.lab:29:9 | put_byte(value);
+0x00cc - 05000010 - LDF [SP+16]  src=sort.lab:30:9 | copies = copies - 1;
+0x00d0 - 07ffffff - ADDI -1  src=sort.lab:30:9 | copies = copies - 1;
+0x00d4 - 06000010 - STF [SP+16]  src=sort.lab:30:9 | copies = copies - 1;
+0x00d8 - 05000000 - LDF [SP+0]  src=sort.lab:31:9 | remaining = remaining - 1;
+0x00dc - 07ffffff - ADDI -1  src=sort.lab:31:9 | remaining = remaining - 1;
+0x00e0 - 06000000 - STF [SP+0]  src=sort.lab:31:9 | remaining = remaining - 1;
+0x00e4 - 0b0000a8 - JMP 0x00a8  src=sort.lab:28:5 | while (copies != 0)
+0x00e8 - 05000008 - LDF [SP+8]  src=sort.lab:33:5 | value = value + 1;
+0x00ec - 07000001 - ADDI 1  src=sort.lab:33:5 | value = value + 1;
+0x00f0 - 06000008 - STF [SP+8]  src=sort.lab:33:5 | value = value + 1;
+0x00f4 - 0b000074 - JMP 0x0074  src=sort.lab:26:1 | while (remaining != 0)
+0x00f8 - 0f000014 - ADJSP 20  src=<generated> | main epilogue
+0x00fc - 00000000 - HALT  src=<generated> | main epilogue
+0x0100 - 0100fff0 - LDI 65520  src=sort.lab:6:1 | @input(byte)
+0x0104 - 03000000 - LDB  src=sort.lab:6:1 | @input(byte)
+0x0108 - 0fffffec - ADJSP -20  src=sort.lab:6:1 | @input(byte)
+0x010c - 06000000 - STF [SP+0]  src=sort.lab:6:1 | @input(byte)
+0x0110 - 010001c4 - LDI 452  src=sort.lab:7:5 | if (load_word(have_length))
+0x0114 - 02000000 - LDW  src=sort.lab:7:5 | if (load_word(have_length))
+0x0118 - 0c000194 - JZ 0x0194  src=sort.lab:7:5 | if (load_word(have_length))
+0x011c - 010001c0 - LDI 448  src=sort.lab:8:9 | let n = load_word(received);
+0x0120 - 02000000 - LDW  src=sort.lab:8:9 | let n = load_word(received);
+0x0124 - 06000004 - STF [SP+4]  src=sort.lab:8:9 | let n = load_word(received);
+0x0128 - 05000004 - LDF [SP+4]  src=sort.lab:9:9 | if (n != load_word(length))
+0x012c - 06000008 - STF [SP+8]  src=sort.lab:9:9 | if (n != load_word(length))
+0x0130 - 010001bc - LDI 444  src=sort.lab:9:9 | if (n != load_word(length))
+0x0134 - 02000000 - LDW  src=sort.lab:9:9 | if (n != load_word(length))
+0x0138 - 09000008 - SUBF [SP+8]  src=sort.lab:9:9 | if (n != load_word(length))
+0x013c - 0c000148 - JZ 0x0148  src=sort.lab:9:9 | if (n != load_word(length))
+0x0140 - 01000001 - LDI 1  src=sort.lab:9:9 | if (n != load_word(length))
+0x0144 - 0b00014c - JMP 0x014c  src=sort.lab:9:9 | if (n != load_word(length))
+0x0148 - 01000000 - LDI 0  src=sort.lab:9:9 | if (n != load_word(length))
+0x014c - 0c000190 - JZ 0x0190  src=sort.lab:9:9 | if (n != load_word(length))
+0x0150 - 010001c8 - LDI 456  src=sort.lab:10:13 | let slot = counts + byte;
+0x0154 - 0600000c - STF [SP+12]  src=sort.lab:10:13 | let slot = counts + byte;
+0x0158 - 05000000 - LDF [SP+0]  src=sort.lab:10:13 | let slot = counts + byte;
+0x015c - 0800000c - ADDF [SP+12]  src=sort.lab:10:13 | let slot = counts + byte;
+0x0160 - 06000010 - STF [SP+16]  src=sort.lab:10:13 | let slot = counts + byte;
+0x0164 - 05000010 - LDF [SP+16]  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+0x0168 - 11000000 - SETAR  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+0x016c - 05000010 - LDF [SP+16]  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+0x0170 - 03000000 - LDB  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+0x0174 - 07000001 - ADDI 1  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+0x0178 - 12000000 - STBAR  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+0x017c - 010001c0 - LDI 448  src=sort.lab:12:13 | store_word(received, n + 1);
+0x0180 - 11000000 - SETAR  src=sort.lab:12:13 | store_word(received, n + 1);
+0x0184 - 05000004 - LDF [SP+4]  src=sort.lab:12:13 | store_word(received, n + 1);
+0x0188 - 07000001 - ADDI 1  src=sort.lab:12:13 | store_word(received, n + 1);
+0x018c - 13000000 - STWAR  src=sort.lab:12:13 | store_word(received, n + 1);
+0x0190 - 0b0001b4 - JMP 0x01b4  src=sort.lab:7:5 | if (load_word(have_length))
+0x0194 - 010001bc - LDI 444  src=sort.lab:15:9 | store_word(length, byte);
+0x0198 - 11000000 - SETAR  src=sort.lab:15:9 | store_word(length, byte);
+0x019c - 05000000 - LDF [SP+0]  src=sort.lab:15:9 | store_word(length, byte);
+0x01a0 - 13000000 - STWAR  src=sort.lab:15:9 | store_word(length, byte);
+0x01a4 - 010001c4 - LDI 452  src=sort.lab:16:9 | store_word(have_length, 1);
+0x01a8 - 11000000 - SETAR  src=sort.lab:16:9 | store_word(have_length, 1);
+0x01ac - 01000001 - LDI 1  src=sort.lab:16:9 | store_word(have_length, 1);
+0x01b0 - 13000000 - STWAR  src=sort.lab:16:9 | store_word(have_length, 1);
+0x01b4 - 0f000014 - ADJSP 20  src=sort.lab:6:1 | @input(byte)
+0x01b8 - 10000000 - IRET  src=sort.lab:6:1 | @input(byte)
 0x01bc - 00000000 - data (bytes in memory order)
 0x01c0 - 00000000 - data (bytes in memory order)
 0x01c4 - 00000000 - data (bytes in memory order)

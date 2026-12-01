@@ -13,6 +13,7 @@ private data class Operation(
     val opcode: Opcode,
     val argument: Int,
     val target: Label?,
+    val source: String,
 ) {
     fun resolve() = Instruction(opcode, target?.resolve() ?: argument)
 }
@@ -46,7 +47,14 @@ private class Frame {
     }
 }
 
-private class Compiler(private val layout: MemoryLayout) {
+private class Compiler(private val layout: MemoryLayout, private val sourceName: String) {
+    private var currentSource = "<generated> | main prologue"
+
+    private fun sourceLabel(fragment: SourceFragment): String {
+        val text = fragment.text.replace("\n", "\\n")
+        return "$sourceName:${fragment.line}:${fragment.column} | $text"
+    }
+
     private val operations = mutableListOf<Operation>()
     private val data = mutableListOf<Data>()
     private val functions = mutableMapOf<String, Label>()
@@ -69,10 +77,12 @@ private class Compiler(private val layout: MemoryLayout) {
         var maxCallSize = 0
         for (function in program.functions) {
             bind(functions.getValue(function.name))
+            currentSource = sourceLabel(function.header)
             val frameSize = compileBody(function.body, function.parameter, Opcode.RET)
             maxCallSize = maxOf(maxCallSize, WORD_BYTES + frameSize)
         }
         val handlerAddress = program.inputHandler?.let { handler ->
+            currentSource = sourceLabel(handler.header)
             val entry = address()
             loadNumber(layout.inputPort)
             emit(Opcode.LDB)
@@ -106,10 +116,11 @@ private class Compiler(private val layout: MemoryLayout) {
                 val word = instruction.encode()
                 image.putInt(location, word)
                 appendLine(
-                    "%s - %08x - %s".format(
+                    "%s - %08x - %s  src=%s".format(
                         layout.hexAddress(location),
                         word,
                         instruction.disassemble(layout),
+                        operation.source,
                     ),
                 )
             }
@@ -125,7 +136,7 @@ private class Compiler(private val layout: MemoryLayout) {
         return Compilation(image.array(), listing, program.tree())
     }
 
-    private fun compileBody(statements: List<Statement>, parameter: String?, exit: Opcode): Int {
+    private fun compileBody(statements: List<LocatedStatement>, parameter: String?, exit: Opcode): Int {
         val frame = Frame()
         val prologue = operations.size
         emit(Opcode.ADJSP)
@@ -134,14 +145,17 @@ private class Compiler(private val layout: MemoryLayout) {
 
         compileStatements(statements, frame)
 
-        operations[prologue] = Operation(Opcode.ADJSP, -frame.size, null)
+        operations[prologue] = operations[prologue].copy(argument = -frame.size)
+        if (exit == Opcode.HALT) currentSource = "<generated> | main epilogue"
         emit(Opcode.ADJSP, frame.size)
         emit(exit)
         return frame.size
     }
 
-    private fun compileStatements(statements: List<Statement>, frame: Frame) {
-        for (statement in statements) {
+    private fun compileStatements(statements: List<LocatedStatement>, frame: Frame) {
+        val enclosingSource = currentSource
+        for ((statement, source) in statements) {
+            currentSource = sourceLabel(source)
             when (statement) {
                 is Statement.Let -> {
                     expression(statement.value, frame)
@@ -196,6 +210,7 @@ private class Compiler(private val layout: MemoryLayout) {
                 }
             }
         }
+        currentSource = enclosingSource
     }
 
     private fun expression(value: Expression, frame: Frame) {
@@ -294,14 +309,15 @@ private class Compiler(private val layout: MemoryLayout) {
     }
 
     private fun emit(opcode: Opcode, argument: Int = 0, target: Label? = null) {
-        operations += Operation(opcode, argument, target)
+        operations += Operation(opcode, argument, target, currentSource)
     }
 }
 
 fun compile(
     source: String,
     layout: MemoryLayout = MemoryLayout.DEFAULT,
-): Compilation = Compiler(layout).compile(Parser(source).parse())
+    sourceName: String = "<source>",
+): Compilation = Compiler(layout, sourceName).compile(Parser(source).parse())
 
 fun main(args: Array<String>) {
     val (layout, positional) = parseMemoryOption(args)
@@ -313,6 +329,7 @@ fun main(args: Array<String>) {
     val (source, image) = positional
     val result = compile(
         source = Files.readString(Path.of(source)),
+        sourceName = Path.of(source).fileName.toString(),
         layout = layout,
     )
 

@@ -10,8 +10,13 @@ from support import Execution, Mode, EXAMPLES, MODES, ROOT, example, run
 Golden = dict[str, str | dict[str, str]]
 
 # Keep every matching event so an extra write, interrupt or output changes the golden.
+PIPELINE_IRQ_IO = r"arrival=|accept IRQ| in\[| out=|EX=@\S+ (IRET|HALT) "
 EVENTS = {
-    ("cat", "pipeline"): r"arrival=|accept IRQ| in\[| out=|EX=@\S+ (IRET|HALT) ",
+    ("hello", "sequential"): r" out=|EX @\S+ HALT ",
+    ("hello", "pipeline"): r" out=|flush=halt",
+    ("hello_user_name", "pipeline"): r"arrival=|accept IRQ| in\[|EX=@\S+ (IRET|HALT) ",
+    ("irq-handler", "pipeline"): PIPELINE_IRQ_IO,
+    ("cat", "pipeline"): PIPELINE_IRQ_IO,
     ("glob_match", "pipeline"): r" in\[| out=|flush=halt",
     ("sort", "pipeline"): r" in\[| write8\[| out=|EX=@\S+ HALT ",
     ("add64", "pipeline"): r"STWAR bus=EX|STBAR bus=EX| out=|flush=halt",
@@ -19,27 +24,22 @@ EVENTS = {
     ("hello_user_name", "sequential"): r"arrival=|accept IRQ| in\[|EX .* (STBAR|STWAR|IRET|HALT) ",
     ("irq-handler", "sequential"): r"accept IRQ|in\[|out=|EX @\S+ (ADDI|CALL|RET|IRET|STF|HALT) ",
 }
-TICKS = {
-    # Compare b with a, extend the last star, and restore both cursors.
-    ("glob_match", "pipeline"): range(2229, 2256),
-    ("hello", "sequential"): [*range(1, 13), *range(55, 61), *range(724, 733)],
-    ("hello", "pipeline"): [1, 2, 3, 34, 35, 36, 415],
-    ("hello_user_name", "pipeline"): [999, 1000, 1001, 1005, 1065, 2532],
-    ("irq-handler", "pipeline"): [10, 11, 30, 37, 41],
-}
+# Compare b with a, extend the last star, and restore both cursors.
+GLOB_BACKTRACK = range(2229, 2256)
 
 
 def selected_trace(name: str, mode: Mode, execution: Execution) -> str | None:
     key = name, mode
-    if key not in TICKS and key not in EVENTS:
+    if key not in EVENTS:
         return None
-    ticks = TICKS.get(key, ())
-    events = re.compile(EVENTS[key]) if key in EVENTS else None
+    events = re.compile(EVENTS[key])
     selected: list[str] = []
     for tick, line in enumerate(execution.ticks, start=1):
         if name == "add64" and line.endswith(" irq"):
             continue
-        if tick in ticks or (events and events.search(line)):
+        pipeline_fill = key == ("hello", "pipeline") and tick <= 3
+        backtrack = key == ("glob_match", "pipeline") and tick in GLOB_BACKTRACK
+        if pipeline_fill or backtrack or events.search(line):
             selected.append(line + "\n")
     return "".join(selected)
 

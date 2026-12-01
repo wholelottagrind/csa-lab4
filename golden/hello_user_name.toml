@@ -251,10 +251,28 @@ trace = '''
 [pipeline]
 output = "What is your name?\nHello, Alice!\n"
 trace = '''
- 999 IF=@0x002c ID=@0x0028 LDI 1 EX=- bus=IF read32[0x002c] PC=0x0030 ACC=0 AR=0x0000 SP=0xfff0
 1000 IF=blocked(CU:irq) ID=@0x002c JZ 0x0034 EX=@0x0028 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 arrival=0x41
 1001 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x002c
 1005 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x41 PC=0x00cc ACC=65 AR=0x0000 SP=0xfff0 irq
 1065 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 irq
+1200 IF=blocked(CU:irq) ID=@0x0030 JMP 0x0010 EX=@0x002c JZ 0x0034 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x6c
+1201 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0030
+1205 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x6c PC=0x00cc ACC=108 AR=0x0000 SP=0xfff0 irq
+1265 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 irq
+1400 IF=blocked(CU:irq) ID=@0x0034 LDI 451 EX=@0x0030 JMP 0x0010 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x69
+1401 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0010
+1405 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x69 PC=0x00cc ACC=105 AR=0x0000 SP=0xfff0 irq
+1465 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 irq
+1600 IF=blocked(CU:irq) ID=@0x0014 LDW EX=@0x0010 LDI 424 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 arrival=0x63
+1601 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=424 AR=0x0000 SP=0xfff0 accept IRQ return=0x0014
+1605 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x63 PC=0x00cc ACC=99 AR=0x0000 SP=0xfff0 irq
+1665 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 irq
+1800 IF=blocked(CU:irq) ID=@0x0018 ADDI 0 EX=@0x0014 LDW bus=EX read32[0x01a8] flush=irq IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x65
+1801 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 accept IRQ return=0x0018
+1805 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x65 PC=0x00cc ACC=101 AR=0x0000 SP=0xfff0 irq
+1865 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 irq
+2000 IF=blocked(CU:irq) ID=@0x001c JZ 0x0028 EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x0a accept IRQ return=0x001c
+2004 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x0a PC=0x00cc ACC=10 AR=0x0000 SP=0xfff0 irq
+2034 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=0 AR=0x0000 SP=0xfff0 irq
 2532 IF=@0x0058 ID=@0x0054 ADJSP -12 EX=@0x0050 HALT bus=IF read32[0x0058] flush=halt IF/ID=- ID/EX=- PC=0x0058 ACC=0 AR=0x0000 SP=0xfff0
 '''

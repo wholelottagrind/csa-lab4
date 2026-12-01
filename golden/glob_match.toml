@@ -495,46 +495,46 @@ output_hex = "01 00 00 00"
 [pipeline]
 output_hex = "01 00 00 00"
 trace = '''
-   5 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xfff0 irq
- 206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x2a PC=0x02e8 ACC=42 AR=0x0000 SP=0xffe8 irq
- 406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
- 606 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq
- 806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq
-1005 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
-1206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
-1406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq
-1605 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq
-1806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq
-2229 IF=wait ID=@0x01b4 SUBF [SP+56] EX=@0x01b0 LDB bus=EX read8[0x0416] PC=0x01b8 ACC=97 AR=0x0000 SP=0xffa4
-2230 IF=wait ID=- EX=@0x01b4 SUBF [SP+56] bus=EX read32[0xffdc] PC=0x01b8 ACC=-1 AR=0x0000 SP=0xffa4
+   5 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xfff0 irq  src=glob_match.lab:6:1 | @input(byte)
+ 206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x2a PC=0x02e8 ACC=42 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+ 406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+ 606 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+ 806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1005 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1206 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1406 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x61 PC=0x02e8 ACC=97 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1605 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x62 PC=0x02e8 ACC=98 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+1806 IF=wait ID=@0x02e4 ADJSP -20 EX=@0x02e0 LDB bus=EX in[0xfff0]=0x0a PC=0x02e8 ACC=10 AR=0x0000 SP=0xffe8 irq  src=glob_match.lab:6:1 | @input(byte)
+2229 IF=wait ID=@0x01b4 SUBF [SP+56] EX=@0x01b0 LDB bus=EX read8[0x0416] PC=0x01b8 ACC=97 AR=0x0000 SP=0xffa4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+2230 IF=wait ID=- EX=@0x01b4 SUBF [SP+56] bus=EX read32[0xffdc] PC=0x01b8 ACC=-1 AR=0x0000 SP=0xffa4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
 2231 IF=@0x01b8 ID=- EX=- bus=IF read32[0x01b8] PC=0x01bc ACC=-1 AR=0x0000 SP=0xffa4
 2232 IF=@0x01bc ID=@0x01b8 JZ 0x01c4 EX=- bus=IF read32[0x01bc] PC=0x01c0 ACC=-1 AR=0x0000 SP=0xffa4
-2233 IF=@0x01c0 ID=@0x01bc LDI 1 EX=@0x01b8 JZ 0x01c4 bus=IF read32[0x01c0] PC=0x01c4 ACC=-1 AR=0x0000 SP=0xffa4
-2234 IF=@0x01c4 ID=@0x01c0 JMP 0x01c8 EX=@0x01bc LDI 1 bus=IF read32[0x01c4] PC=0x01c8 ACC=1 AR=0x0000 SP=0xffa4
-2235 IF=@0x01c8 ID=@0x01c4 LDI 0 EX=@0x01c0 JMP 0x01c8 bus=IF read32[0x01c8] flush=redirect IF/ID=- ID/EX=- PC=0x01c8 ACC=1 AR=0x0000 SP=0xffa4
+2233 IF=@0x01c0 ID=@0x01bc LDI 1 EX=@0x01b8 JZ 0x01c4 bus=IF read32[0x01c0] PC=0x01c4 ACC=-1 AR=0x0000 SP=0xffa4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+2234 IF=@0x01c4 ID=@0x01c0 JMP 0x01c8 EX=@0x01bc LDI 1 bus=IF read32[0x01c4] PC=0x01c8 ACC=1 AR=0x0000 SP=0xffa4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+2235 IF=@0x01c8 ID=@0x01c4 LDI 0 EX=@0x01c0 JMP 0x01c8 bus=IF read32[0x01c8] flush=redirect IF/ID=- ID/EX=- PC=0x01c8 ACC=1 AR=0x0000 SP=0xffa4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
 2236 IF=@0x01c8 ID=- EX=- bus=IF read32[0x01c8] PC=0x01cc ACC=1 AR=0x0000 SP=0xffa4
 2237 IF=@0x01cc ID=@0x01c8 MULF [SP+52] EX=- bus=IF read32[0x01cc] PC=0x01d0 ACC=1 AR=0x0000 SP=0xffa4
-2238 IF=wait ID=@0x01cc JZ 0x020c EX=@0x01c8 MULF [SP+52] bus=EX read32[0xffd8] PC=0x01d0 ACC=1 AR=0x0000 SP=0xffa4
-2239 IF=@0x01d0 ID=- EX=@0x01cc JZ 0x020c bus=IF read32[0x01d0] PC=0x01d4 ACC=1 AR=0x0000 SP=0xffa4
+2238 IF=wait ID=@0x01cc JZ 0x020c EX=@0x01c8 MULF [SP+52] bus=EX read32[0xffd8] PC=0x01d0 ACC=1 AR=0x0000 SP=0xffa4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
+2239 IF=@0x01d0 ID=- EX=@0x01cc JZ 0x020c bus=IF read32[0x01d0] PC=0x01d4 ACC=1 AR=0x0000 SP=0xffa4  src=glob_match.lab:39:13 | if ((token != 63) * (token != load_byte(t)))
 2240 IF=@0x01d4 ID=@0x01d0 LDF [SP+28] EX=- bus=IF read32[0x01d4] PC=0x01d8 ACC=1 AR=0x0000 SP=0xffa4
-2241 IF=wait ID=@0x01d4 JZ 0x01f8 EX=@0x01d0 LDF [SP+28] bus=EX read32[0xffc0] PC=0x01d8 ACC=1010 AR=0x0000 SP=0xffa4
-2242 IF=@0x01d8 ID=- EX=@0x01d4 JZ 0x01f8 bus=IF read32[0x01d8] PC=0x01dc ACC=1010 AR=0x0000 SP=0xffa4
+2241 IF=wait ID=@0x01d4 JZ 0x01f8 EX=@0x01d0 LDF [SP+28] bus=EX read32[0xffc0] PC=0x01d8 ACC=1010 AR=0x0000 SP=0xffa4  src=glob_match.lab:40:17 | if (after_star)
+2242 IF=@0x01d8 ID=- EX=@0x01d4 JZ 0x01f8 bus=IF read32[0x01d8] PC=0x01dc ACC=1010 AR=0x0000 SP=0xffa4  src=glob_match.lab:40:17 | if (after_star)
 2243 IF=@0x01dc ID=@0x01d8 LDF [SP+32] EX=- bus=IF read32[0x01dc] PC=0x01e0 ACC=1010 AR=0x0000 SP=0xffa4
-2244 IF=wait ID=@0x01dc ADDI 1 EX=@0x01d8 LDF [SP+32] bus=EX read32[0xffc4] PC=0x01e0 ACC=1045 AR=0x0000 SP=0xffa4
-2245 IF=@0x01e0 ID=- EX=@0x01dc ADDI 1 bus=IF read32[0x01e0] PC=0x01e4 ACC=1046 AR=0x0000 SP=0xffa4
+2244 IF=wait ID=@0x01dc ADDI 1 EX=@0x01d8 LDF [SP+32] bus=EX read32[0xffc4] PC=0x01e0 ACC=1045 AR=0x0000 SP=0xffa4  src=glob_match.lab:41:21 | retry = retry + 1;
+2245 IF=@0x01e0 ID=- EX=@0x01dc ADDI 1 bus=IF read32[0x01e0] PC=0x01e4 ACC=1046 AR=0x0000 SP=0xffa4  src=glob_match.lab:41:21 | retry = retry + 1;
 2246 IF=@0x01e4 ID=@0x01e0 STF [SP+32] EX=- bus=IF read32[0x01e4] PC=0x01e8 ACC=1046 AR=0x0000 SP=0xffa4
-2247 IF=wait ID=@0x01e4 LDF [SP+32] EX=@0x01e0 STF [SP+32] bus=EX write32[0xffc4]=1046 PC=0x01e8 ACC=1046 AR=0x0000 SP=0xffa4
-2248 IF=wait ID=- EX=@0x01e4 LDF [SP+32] bus=EX read32[0xffc4] PC=0x01e8 ACC=1046 AR=0x0000 SP=0xffa4
+2247 IF=wait ID=@0x01e4 LDF [SP+32] EX=@0x01e0 STF [SP+32] bus=EX write32[0xffc4]=1046 PC=0x01e8 ACC=1046 AR=0x0000 SP=0xffa4  src=glob_match.lab:41:21 | retry = retry + 1;
+2248 IF=wait ID=- EX=@0x01e4 LDF [SP+32] bus=EX read32[0xffc4] PC=0x01e8 ACC=1046 AR=0x0000 SP=0xffa4  src=glob_match.lab:42:21 | t = retry;
 2249 IF=@0x01e8 ID=- EX=- bus=IF read32[0x01e8] PC=0x01ec ACC=1046 AR=0x0000 SP=0xffa4
 2250 IF=@0x01ec ID=@0x01e8 STF [SP+8] EX=- bus=IF read32[0x01ec] PC=0x01f0 ACC=1046 AR=0x0000 SP=0xffa4
-2251 IF=wait ID=@0x01ec LDF [SP+28] EX=@0x01e8 STF [SP+8] bus=EX write32[0xffac]=1046 PC=0x01f0 ACC=1046 AR=0x0000 SP=0xffa4
-2252 IF=wait ID=- EX=@0x01ec LDF [SP+28] bus=EX read32[0xffc0] PC=0x01f0 ACC=1010 AR=0x0000 SP=0xffa4
+2251 IF=wait ID=@0x01ec LDF [SP+28] EX=@0x01e8 STF [SP+8] bus=EX write32[0xffac]=1046 PC=0x01f0 ACC=1046 AR=0x0000 SP=0xffa4  src=glob_match.lab:42:21 | t = retry;
+2252 IF=wait ID=- EX=@0x01ec LDF [SP+28] bus=EX read32[0xffc0] PC=0x01f0 ACC=1010 AR=0x0000 SP=0xffa4  src=glob_match.lab:43:21 | p = after_star;
 2253 IF=@0x01f0 ID=- EX=- bus=IF read32[0x01f0] PC=0x01f4 ACC=1010 AR=0x0000 SP=0xffa4
 2254 IF=@0x01f4 ID=@0x01f0 STF [SP+4] EX=- bus=IF read32[0x01f4] PC=0x01f8 ACC=1010 AR=0x0000 SP=0xffa4
-2255 IF=wait ID=@0x01f4 JMP 0x0208 EX=@0x01f0 STF [SP+4] bus=EX write32[0xffa8]=1010 PC=0x01f8 ACC=1010 AR=0x0000 SP=0xffa4
-2512 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x01 PC=0x0094 ACC=1 AR=0x0438 SP=0xffe8
-2539 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8
-2566 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8
-2593 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8
-2613 IF=@0x00ac ID=@0x00a8 ADJSP -64 EX=@0x00a4 HALT bus=IF read32[0x00ac] flush=halt IF/ID=- ID/EX=- PC=0x00ac ACC=0 AR=0x0438 SP=0xfff0
+2255 IF=wait ID=@0x01f4 JMP 0x0208 EX=@0x01f0 STF [SP+4] bus=EX write32[0xffa8]=1010 PC=0x01f8 ACC=1010 AR=0x0000 SP=0xffa4  src=glob_match.lab:43:21 | p = after_star;
+2512 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x01 PC=0x0094 ACC=1 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2539 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2566 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2593 IF=wait ID=@0x0090 LDF [SP+0] EX=@0x008c ST 0xfff4 bus=EX out=0x00 PC=0x0094 ACC=0 AR=0x0438 SP=0xffe8  src=glob_match.lab:75:5 | put_byte(load_byte(result + i));
+2613 IF=@0x00ac ID=@0x00a8 ADJSP -64 EX=@0x00a4 HALT bus=IF read32[0x00ac] flush=halt IF/ID=- ID/EX=- PC=0x00ac ACC=0 AR=0x0438 SP=0xfff0  src=<generated> | main epilogue
 '''

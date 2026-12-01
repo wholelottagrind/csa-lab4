@@ -35,11 +35,12 @@ def selected_trace(name: str, mode: Mode, execution: Execution) -> str | None:
     events = re.compile(EVENTS[key])
     selected: list[str] = []
     for tick, line in enumerate(execution.ticks, start=1):
-        if name == "add64" and line.endswith(" irq"):
+        state = line.partition("  src=")[0]
+        if name == "add64" and state.endswith(" irq"):
             continue
         pipeline_fill = key == ("hello", "pipeline") and tick <= 3
         backtrack = key == ("glob_match", "pipeline") and tick in GLOB_BACKTRACK
-        if pipeline_fill or backtrack or events.search(line):
+        if pipeline_fill or backtrack or events.search(state):
             selected.append(line + "\n")
     return "".join(selected)
 

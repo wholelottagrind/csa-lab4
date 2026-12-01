@@ -64,11 +64,31 @@ class CompilerAndMachine(unittest.TestCase):
         self.assertTrue(back_edge.endswith(r":1:1 | while (\n    1)"))
 
     @both_modes
+    def test_trace_distinguishes_calls_on_the_same_line(self, mode: Mode) -> None:
+        program = compile_source("put_byte(65); if (0) { put_byte(65); } put_byte(65);")
+        result = run(program, mode)
+        self.assertEqual(result.output, b"AA")
+        stores = [line for line in result.ticks if " out=0x41" in line]
+        self.assertEqual(len(stores), 2)
+        self.assertTrue(stores[0].endswith(":1:1 | put_byte(65);"))
+        self.assertTrue(stores[1].endswith(":1:40 | put_byte(65);"))
+
+    @both_modes
     def test_hello_writes_its_first_byte_on_the_store_tick(self, mode: Mode) -> None:
         first_write = 60 if mode == "sequential" else 35
         program = example("hello")
         self.assertEqual(run(program, mode, pause_at=first_write - 1).output, b"")
         self.assertEqual(run(program, mode, pause_at=first_write).output, b"H")
+
+    @both_modes
+    def test_source_for_an_overwritten_instruction(self, mode: Mode) -> None:
+        program = compile_source("store_byte(24, 66); put_byte(65);")
+        result = run(program, mode)
+        self.assertEqual(result.output, b"B")
+        modified, = [line for line in result.ticks if "EX @0x0018 LDI 66" in line.replace("EX=@", "EX @")]
+        self.assertNotIn("  src=", modified)
+        output, = [line for line in result.ticks if " out=0x42" in line]
+        self.assertTrue(output.endswith(":1:21 | put_byte(65);"))
 
     def test_default_execution_matches_the_pipeline_tick_for_tick(self) -> None:
         program = example("hello")

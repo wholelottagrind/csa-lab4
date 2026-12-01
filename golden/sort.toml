@@ -248,22 +248,22 @@ output_hex = "05 00 02 03 09 09"
 [pipeline]
 output_hex = "05 00 02 03 09 09"
 trace = '''
-  14 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x05 PC=0x010c ACC=5 AR=0x0000 SP=0xffdc irq
- 265 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x09 PC=0x010c ACC=9 AR=0x0000 SP=0xffdc irq
- 311 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01d1]=1 PC=0x0180 ACC=1 AR=0x01d1 SP=0xffc8 irq
- 514 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x02 PC=0x010c ACC=2 AR=0x0000 SP=0xffdc irq
- 560 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01ca]=1 PC=0x0180 ACC=1 AR=0x01ca SP=0xffc8 irq
- 765 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x00 PC=0x010c ACC=0 AR=0x0000 SP=0xffdc irq
- 811 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01c8]=1 PC=0x0180 ACC=1 AR=0x01c8 SP=0xffc8 irq
-1015 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x09 PC=0x010c ACC=9 AR=0x0000 SP=0xffdc irq
-1061 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01d1]=2 PC=0x0180 ACC=2 AR=0x01d1 SP=0xffc8 irq
-1264 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x03 PC=0x010c ACC=3 AR=0x0000 SP=0xffdc irq
-1310 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01cb]=1 PC=0x0180 ACC=1 AR=0x01cb SP=0xffc8 irq
-1351 IF=wait ID=- EX=@0x0068 ST 0xfff4 bus=EX out=0x05 PC=0x006c ACC=5 AR=0x0000 SP=0xffdc
-1387 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x00 PC=0x00cc ACC=0 AR=0x0000 SP=0xffdc
-1486 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x02 PC=0x00cc ACC=2 AR=0x0000 SP=0xffdc
-1548 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x03 PC=0x00cc ACC=3 AR=0x0000 SP=0xffdc
-1795 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x09 PC=0x00cc ACC=9 AR=0x0000 SP=0xffdc
-1820 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x09 PC=0x00cc ACC=9 AR=0x0000 SP=0xffdc
-1863 IF=@0x0104 ID=@0x0100 LDI 65520 EX=@0x00fc HALT bus=IF read32[0x0104] flush=halt IF/ID=- ID/EX=- PC=0x0104 ACC=0 AR=0x0000 SP=0xfff0
+  14 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x05 PC=0x010c ACC=5 AR=0x0000 SP=0xffdc irq  src=sort.lab:6:1 | @input(byte)
+ 265 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x09 PC=0x010c ACC=9 AR=0x0000 SP=0xffdc irq  src=sort.lab:6:1 | @input(byte)
+ 311 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01d1]=1 PC=0x0180 ACC=1 AR=0x01d1 SP=0xffc8 irq  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+ 514 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x02 PC=0x010c ACC=2 AR=0x0000 SP=0xffdc irq  src=sort.lab:6:1 | @input(byte)
+ 560 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01ca]=1 PC=0x0180 ACC=1 AR=0x01ca SP=0xffc8 irq  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+ 765 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x00 PC=0x010c ACC=0 AR=0x0000 SP=0xffdc irq  src=sort.lab:6:1 | @input(byte)
+ 811 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01c8]=1 PC=0x0180 ACC=1 AR=0x01c8 SP=0xffc8 irq  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+1015 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x09 PC=0x010c ACC=9 AR=0x0000 SP=0xffdc irq  src=sort.lab:6:1 | @input(byte)
+1061 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01d1]=2 PC=0x0180 ACC=2 AR=0x01d1 SP=0xffc8 irq  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+1264 IF=wait ID=@0x0108 ADJSP -20 EX=@0x0104 LDB bus=EX in[0xfff0]=0x03 PC=0x010c ACC=3 AR=0x0000 SP=0xffdc irq  src=sort.lab:6:1 | @input(byte)
+1310 IF=wait ID=@0x017c LDI 448 EX=@0x0178 STBAR bus=EX write8[0x01cb]=1 PC=0x0180 ACC=1 AR=0x01cb SP=0xffc8 irq  src=sort.lab:11:13 | store_byte(slot, load_byte(slot) + 1);
+1351 IF=wait ID=- EX=@0x0068 ST 0xfff4 bus=EX out=0x05 PC=0x006c ACC=5 AR=0x0000 SP=0xffdc  src=sort.lab:24:1 | put_byte(remaining);
+1387 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x00 PC=0x00cc ACC=0 AR=0x0000 SP=0xffdc  src=sort.lab:29:9 | put_byte(value);
+1486 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x02 PC=0x00cc ACC=2 AR=0x0000 SP=0xffdc  src=sort.lab:29:9 | put_byte(value);
+1548 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x03 PC=0x00cc ACC=3 AR=0x0000 SP=0xffdc  src=sort.lab:29:9 | put_byte(value);
+1795 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x09 PC=0x00cc ACC=9 AR=0x0000 SP=0xffdc  src=sort.lab:29:9 | put_byte(value);
+1820 IF=wait ID=- EX=@0x00c8 ST 0xfff4 bus=EX out=0x09 PC=0x00cc ACC=9 AR=0x0000 SP=0xffdc  src=sort.lab:29:9 | put_byte(value);
+1863 IF=@0x0104 ID=@0x0100 LDI 65520 EX=@0x00fc HALT bus=IF read32[0x0104] flush=halt IF/ID=- ID/EX=- PC=0x0104 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''

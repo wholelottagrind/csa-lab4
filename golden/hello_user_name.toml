@@ -213,66 +213,66 @@ a8 01 00 01 00 00 00 02 00 00 00 07 e8 00 00 0c
 output = "What is your name?\nHello, Alice!\n"
 trace = '''
 1000 IRQ @0x0028 accept IRQ         PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x41 irq read32[0x0000]
-1006 EX @0x00c4 LDB                PC=0x00c8 ACC=65 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x41
-1099 EX @0x0150 STBAR              PC=0x0154 ACC=65 AR=0x0188 SP=0xffe4 irq write8[0x0188]=65
-1114 EX @0x0164 STWAR              PC=0x0168 ACC=1 AR=0x0184 SP=0xffe4 irq write32[0x0184]=1
-1123 EX @0x0180 IRET               PC=0x0028 ACC=0 AR=0x0000 SP=0xfff0 irq
+1006 EX @0x00c4 LDB                PC=0x00c8 ACC=65 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x41  src=hello_user_name.lab:4:1 | @input(byte)
+1099 EX @0x0150 STBAR              PC=0x0154 ACC=65 AR=0x0188 SP=0xffe4 irq write8[0x0188]=65  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1114 EX @0x0164 STWAR              PC=0x0168 ACC=1 AR=0x0184 SP=0xffe4 irq write32[0x0184]=1  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1123 EX @0x0180 IRET               PC=0x0028 ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
 1200 ID @0x0014 LDW                PC=0x0018 ACC=424 AR=0x0000 SP=0xfff0 arrival=0x6c
 1202 IRQ @0x0018 accept IRQ         PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-1208 EX @0x00c4 LDB                PC=0x00c8 ACC=108 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x6c
-1301 EX @0x0150 STBAR              PC=0x0154 ACC=108 AR=0x0189 SP=0xffe4 irq write8[0x0189]=108
-1316 EX @0x0164 STWAR              PC=0x0168 ACC=2 AR=0x0184 SP=0xffe4 irq write32[0x0184]=2
-1325 EX @0x0180 IRET               PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 irq
-1400 EX @0x002c JZ 0x0034          PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x69
+1208 EX @0x00c4 LDB                PC=0x00c8 ACC=108 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x6c  src=hello_user_name.lab:4:1 | @input(byte)
+1301 EX @0x0150 STBAR              PC=0x0154 ACC=108 AR=0x0189 SP=0xffe4 irq write8[0x0189]=108  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1316 EX @0x0164 STWAR              PC=0x0168 ACC=2 AR=0x0184 SP=0xffe4 irq write32[0x0184]=2  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1325 EX @0x0180 IRET               PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1400 EX @0x002c JZ 0x0034          PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x69  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
 1401 IRQ @0x0030 accept IRQ         PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-1407 EX @0x00c4 LDB                PC=0x00c8 ACC=105 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x69
-1500 EX @0x0150 STBAR              PC=0x0154 ACC=105 AR=0x018a SP=0xffe4 irq write8[0x018a]=105
-1515 EX @0x0164 STWAR              PC=0x0168 ACC=3 AR=0x0184 SP=0xffe4 irq write32[0x0184]=3
-1524 EX @0x0180 IRET               PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 irq
+1407 EX @0x00c4 LDB                PC=0x00c8 ACC=105 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x69  src=hello_user_name.lab:4:1 | @input(byte)
+1500 EX @0x0150 STBAR              PC=0x0154 ACC=105 AR=0x018a SP=0xffe4 irq write8[0x018a]=105  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1515 EX @0x0164 STWAR              PC=0x0168 ACC=3 AR=0x0184 SP=0xffe4 irq write32[0x0184]=3  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1524 EX @0x0180 IRET               PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
 1600 IRQ @0x001c accept IRQ         PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x63 irq read32[0x0000]
-1606 EX @0x00c4 LDB                PC=0x00c8 ACC=99 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x63
-1699 EX @0x0150 STBAR              PC=0x0154 ACC=99 AR=0x018b SP=0xffe4 irq write8[0x018b]=99
-1714 EX @0x0164 STWAR              PC=0x0168 ACC=4 AR=0x0184 SP=0xffe4 irq write32[0x0184]=4
-1723 EX @0x0180 IRET               PC=0x001c ACC=0 AR=0x0000 SP=0xfff0 irq
+1606 EX @0x00c4 LDB                PC=0x00c8 ACC=99 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x63  src=hello_user_name.lab:4:1 | @input(byte)
+1699 EX @0x0150 STBAR              PC=0x0154 ACC=99 AR=0x018b SP=0xffe4 irq write8[0x018b]=99  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1714 EX @0x0164 STWAR              PC=0x0168 ACC=4 AR=0x0184 SP=0xffe4 irq write32[0x0184]=4  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1723 EX @0x0180 IRET               PC=0x001c ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
 1800 ID @0x0010 LDI 424            PC=0x0014 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x65
 1802 IRQ @0x0014 accept IRQ         PC=0x00c0 ACC=424 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-1808 EX @0x00c4 LDB                PC=0x00c8 ACC=101 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x65
-1901 EX @0x0150 STBAR              PC=0x0154 ACC=101 AR=0x018c SP=0xffe4 irq write8[0x018c]=101
-1916 EX @0x0164 STWAR              PC=0x0168 ACC=5 AR=0x0184 SP=0xffe4 irq write32[0x0184]=5
-1925 EX @0x0180 IRET               PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 irq
-2000 EX @0x0028 LDI 1              PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 arrival=0x0a
+1808 EX @0x00c4 LDB                PC=0x00c8 ACC=101 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x65  src=hello_user_name.lab:4:1 | @input(byte)
+1901 EX @0x0150 STBAR              PC=0x0154 ACC=101 AR=0x018c SP=0xffe4 irq write8[0x018c]=101  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1916 EX @0x0164 STWAR              PC=0x0168 ACC=5 AR=0x0184 SP=0xffe4 irq write32[0x0184]=5  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1925 EX @0x0180 IRET               PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2000 EX @0x0028 LDI 1              PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 arrival=0x0a  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
 2001 IRQ @0x002c accept IRQ         PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-2007 EX @0x00c4 LDB                PC=0x00c8 ACC=10 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x0a
-2058 EX @0x0178 STWAR              PC=0x017c ACC=1 AR=0x01a8 SP=0xffe4 irq write32[0x01a8]=1
-2064 EX @0x0180 IRET               PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 irq
-2922 EX @0x0050 HALT               PC=0x0054 ACC=0 AR=0x0000 SP=0xfff0
+2007 EX @0x00c4 LDB                PC=0x00c8 ACC=10 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x0a  src=hello_user_name.lab:4:1 | @input(byte)
+2058 EX @0x0178 STWAR              PC=0x017c ACC=1 AR=0x01a8 SP=0xffe4 irq write32[0x01a8]=1  src=hello_user_name.lab:13:13 | store_word(ready, 1);
+2064 EX @0x0180 IRET               PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2922 EX @0x0050 HALT               PC=0x0054 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''
 
 [pipeline]
 output = "What is your name?\nHello, Alice!\n"
 trace = '''
-1000 IF=blocked(CU:irq) ID=@0x002c JZ 0x0034 EX=@0x0028 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 arrival=0x41
+1000 IF=blocked(CU:irq) ID=@0x002c JZ 0x0034 EX=@0x0028 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 arrival=0x41  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
 1001 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x002c
-1005 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x41 PC=0x00cc ACC=65 AR=0x0000 SP=0xfff0 irq
-1065 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 irq
-1200 IF=blocked(CU:irq) ID=@0x0030 JMP 0x0010 EX=@0x002c JZ 0x0034 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x6c
+1005 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x41 PC=0x00cc ACC=65 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1065 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1200 IF=blocked(CU:irq) ID=@0x0030 JMP 0x0010 EX=@0x002c JZ 0x0034 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x6c  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
 1201 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0030
-1205 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x6c PC=0x00cc ACC=108 AR=0x0000 SP=0xfff0 irq
-1265 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 irq
-1400 IF=blocked(CU:irq) ID=@0x0034 LDI 451 EX=@0x0030 JMP 0x0010 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x69
+1205 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x6c PC=0x00cc ACC=108 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1265 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1400 IF=blocked(CU:irq) ID=@0x0034 LDI 451 EX=@0x0030 JMP 0x0010 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x69  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
 1401 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0010
-1405 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x69 PC=0x00cc ACC=105 AR=0x0000 SP=0xfff0 irq
-1465 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 irq
-1600 IF=blocked(CU:irq) ID=@0x0014 LDW EX=@0x0010 LDI 424 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 arrival=0x63
+1405 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x69 PC=0x00cc ACC=105 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1465 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1600 IF=blocked(CU:irq) ID=@0x0014 LDW EX=@0x0010 LDI 424 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 arrival=0x63  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
 1601 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=424 AR=0x0000 SP=0xfff0 accept IRQ return=0x0014
-1605 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x63 PC=0x00cc ACC=99 AR=0x0000 SP=0xfff0 irq
-1665 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 irq
-1800 IF=blocked(CU:irq) ID=@0x0018 ADDI 0 EX=@0x0014 LDW bus=EX read32[0x01a8] flush=irq IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x65
+1605 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x63 PC=0x00cc ACC=99 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1665 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1800 IF=blocked(CU:irq) ID=@0x0018 ADDI 0 EX=@0x0014 LDW bus=EX read32[0x01a8] flush=irq IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x65  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
 1801 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 accept IRQ return=0x0018
-1805 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x65 PC=0x00cc ACC=101 AR=0x0000 SP=0xfff0 irq
-1865 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 irq
+1805 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x65 PC=0x00cc ACC=101 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1865 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
 2000 IF=blocked(CU:irq) ID=@0x001c JZ 0x0028 EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x0a accept IRQ return=0x001c
-2004 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x0a PC=0x00cc ACC=10 AR=0x0000 SP=0xfff0 irq
-2034 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=0 AR=0x0000 SP=0xfff0 irq
-2532 IF=@0x0058 ID=@0x0054 ADJSP -12 EX=@0x0050 HALT bus=IF read32[0x0058] flush=halt IF/ID=- ID/EX=- PC=0x0058 ACC=0 AR=0x0000 SP=0xfff0
+2004 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x0a PC=0x00cc ACC=10 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2034 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2532 IF=@0x0058 ID=@0x0054 ADJSP -12 EX=@0x0050 HALT bus=IF read32[0x0058] flush=halt IF/ID=- ID/EX=- PC=0x0058 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''

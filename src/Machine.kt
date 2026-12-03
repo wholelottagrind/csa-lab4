@@ -241,8 +241,8 @@ class Machine(
             }
             execute(slot.pc, instruction).also { retired++ }
         }
-        // EX may consume the last byte, re-enable IRQs on IRET, or halt.
-        val irq = !halted && interrupted == null && input.pending
+        // EX may consume the last byte or re-enable IRQs on IRET. HALT needs no check here: it is in EX, so no vector is read.
+        val irq = interrupted == null && input.pending
         val fetchFault = fetched?.value?.isFailure == true
         val fetching = if (!irq && !fetchFault && memory.owner == null) {
             pipelineSlot(fetchAddress) { memory.fetchWord(fetchAddress) }

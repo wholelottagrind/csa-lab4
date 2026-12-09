@@ -28,6 +28,7 @@ private class Memory(image: ByteArray, private val layout: MemoryLayout, private
     fun fetchWord(address: Int): Int {
         claim(Stage.IF)
         require(address % WORD_BYTES == 0) { "Unaligned instruction address: ${layout.hexAddress(address)}" }
+        require(address !in INPUT_VECTOR until ENTRY) { "Input IRQ vector is not executable" }
         return readRamWord(address)
     }
 
@@ -298,11 +299,9 @@ class Machine(
         return "@${layout.hexAddress(slot.pc)} $action"
     }
 
+    // A bad vector is not checked here: the fetch from it faults, as in the processor.
     private fun enterInterrupt(returnPc: Int): Int {
         val handler = memory.readVector()
-        require(handler in ENTRY..(layout.ramSize - WORD_BYTES) && handler % WORD_BYTES == 0) {
-            "Invalid input IRQ vector: ${layout.hexAddress(handler)}"
-        }
         interrupted = InterruptContext(returnPc, acc, ar)
         return handler
     }

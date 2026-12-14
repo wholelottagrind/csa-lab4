@@ -73,20 +73,21 @@ private class Compiler(private val layout: MemoryLayout, private val sourceName:
             }
             functions[function.name] = Label()
         }
-        val mainFrameSize = compileBody(program.body, null, Opcode.HALT)
+        val mainFrameSize = compileBody(program.body, emptyList(), Opcode.HALT)
         var maxCallSize = 0
         for (function in program.functions) {
             bind(functions.getValue(function.name))
             currentSource = sourceLabel(function.header)
-            val frameSize = compileBody(function.body, function.parameter, Opcode.RET)
-            maxCallSize = maxOf(maxCallSize, WORD_BYTES + frameSize)
+            val frameSize = compileBody(function.body, function.parameters, Opcode.RET)
+            maxCallSize = maxOf(maxCallSize, (function.parameters.size + 1) * WORD_BYTES + frameSize)
         }
         val handlerAddress = program.inputHandler?.let { handler ->
             currentSource = sourceLabel(handler.header)
             val entry = address()
+
             loadNumber(layout.inputPort)
             emit(Opcode.LDB)
-            compileBody(handler.body, handler.parameter, Opcode.IRET)
+            compileBody(handler.body, listOf(handler.parameter), Opcode.IRET)
             entry
         }
 
@@ -136,23 +137,44 @@ private class Compiler(private val layout: MemoryLayout, private val sourceName:
         return Compilation(image.array(), listing, program.tree())
     }
 
-    private fun compileBody(statements: List<LocatedStatement>, parameter: String?, exit: Opcode): Int {
+    private fun compileBody(statements: List<LocatedStatement>, parameters: List<String>, exit: Opcode): Int {
         val frame = Frame()
+
+        val epilogue = Label()
+
         val prologue = operations.size
         emit(Opcode.ADJSP)
 
-        if (parameter != null) emit(Opcode.STF, frame.declare(parameter))
+        if (exit == Opcode.IRET) emit(Opcode.STF, frame.declare(parameters.single()))
+        val stackParameters = if (exit == Opcode.RET) parameters else emptyList()
 
-        compileStatements(statements, frame)
+        var paramLoadOffset = operations.size
+
+        stackParameters.forEachIndexed { index, paramName ->
+            emit(Opcode.LDF, index * WORD_BYTES)
+            emit(Opcode.STF, frame.declare(paramName))
+        }
+
+        compileStatements(statements, frame, epilogue)
 
         operations[prologue] = operations[prologue].copy(argument = -frame.size)
         if (exit == Opcode.HALT) currentSource = "<generated> | main epilogue"
+
+        bind(epilogue)
         emit(Opcode.ADJSP, frame.size)
         emit(exit)
+
+        repeat(stackParameters.size) {
+            operations[paramLoadOffset] = operations[paramLoadOffset].copy(
+                argument = operations[paramLoadOffset].argument + frame.size + WORD_BYTES,
+            )
+            paramLoadOffset += 2
+        }
+
         return frame.size
     }
 
-    private fun compileStatements(statements: List<LocatedStatement>, frame: Frame) {
+    private fun compileStatements(statements: List<LocatedStatement>, frame: Frame, returnLabel: Label) {
         val enclosingSource = currentSource
         for ((statement, source) in statements) {
             currentSource = sourceLabel(source)
@@ -175,38 +197,31 @@ private class Compiler(private val layout: MemoryLayout, private val sourceName:
                     val otherwise = Label()
                     expression(statement.condition, frame)
                     emit(Opcode.JZ, target = otherwise)
-                    frame.block { compileStatements(statement.thenBody, frame) }
+                    frame.block { compileStatements(statement.thenBody, frame, returnLabel) }
                     if (statement.elseBody.isEmpty()) {
                         bind(otherwise)
                     } else {
                         val end = Label()
                         emit(Opcode.JMP, target = end)
                         bind(otherwise)
-                        frame.block { compileStatements(statement.elseBody, frame) }
+                        frame.block { compileStatements(statement.elseBody, frame, returnLabel) }
                         bind(end)
                     }
                 }
-                is Statement.Invoke -> {
-                    val call = statement.call
-                    expression(call.argument, frame)
-                    if (call.name == "put_byte") {
-                        emit(Opcode.ST, layout.outputPort)
-                    } else {
-                        val target = requireNotNull(functions[call.name]) {
-                            "Unknown procedure: ${call.name}"
-                        }
-                        emit(Opcode.CALL, target = target)
-                    }
-                }
+                is Statement.Invoke -> emitCall(statement.call, frame)
                 is Statement.While -> {
                     val head = Label()
                     val end = Label()
                     bind(head)
                     expression(statement.condition, frame)
                     emit(Opcode.JZ, target = end)
-                    frame.block { compileStatements(statement.body, frame) }
+                    frame.block { compileStatements(statement.body, frame, returnLabel) }
                     emit(Opcode.JMP, target = head)
                     bind(end)
+                }
+                is Statement.Return -> {
+                    expression(statement.returnValue, frame)
+                    emit(Opcode.JMP, target = returnLabel)
                 }
             }
         }
@@ -229,17 +244,47 @@ private class Compiler(private val layout: MemoryLayout, private val sourceName:
                 }
             }
             is Expression.Binary -> binary(value, frame)
-            is Expression.Call -> {
-                expression(value.argument, frame)
-                emit(
-                    when (value.name) {
-                        "load_byte" -> Opcode.LDB
-                        "load_word" -> Opcode.LDW
-                        else -> error("Unknown expression function: ${value.name}")
-                    },
-                )
+            is Expression.Call -> emitCall(value, frame)
+        }
+    }
+
+    private fun emitCall(call: Expression.Call, frame: Frame) {
+        val builtin = when (call.name) {
+            "put_byte" -> Opcode.ST
+            "load_byte" -> Opcode.LDB
+            "load_word" -> Opcode.LDW
+            else -> null
+        }
+        if (builtin != null) {
+            expression(call.arguments.single(), frame)
+            emit(builtin, if (builtin == Opcode.ST) layout.outputPort else 0)
+            return
+        }
+
+        val frameOffset = call.arguments.size * WORD_BYTES
+
+        if (!call.arguments.isEmpty()) {
+            val indexToOffset = mutableMapOf<Int, Int>()
+            call.arguments.forEachIndexed { index, expression ->
+                expression(expression, frame)
+                val offset = frame.allocate()
+                emit(Opcode.STF, offset)
+                indexToOffset[index] = offset
+            }
+
+            emit(Opcode.ADJSP, -frameOffset)
+
+            call.arguments.forEachIndexed { index, _ ->
+                emit(Opcode.LDF, frameOffset + indexToOffset[index]!!)
+                emit(Opcode.STF, index * WORD_BYTES)
             }
         }
+
+        val target = requireNotNull(functions[call.name]) {
+            "Unknown procedure: ${call.name}"
+        }
+        emit(Opcode.CALL, target = target)
+        emit(Opcode.ADJSP, frameOffset)
     }
 
     private fun loadNumber(value: Int) {

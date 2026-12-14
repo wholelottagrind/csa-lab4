@@ -8,7 +8,7 @@ data class Program(
         appendLine("program")
         for (buffer in buffers) appendTreeLine(1, "buffer ${buffer.name}[${buffer.size}]")
         for (function in functions) {
-            appendTreeLine(1, "fn ${function.name}(${function.parameter})")
+            appendTreeLine(1, "fn ${function.name}(${function.parameters.joinToString(", ")})")
             appendTree(function.body, 2)
         }
         inputHandler?.let { handler ->
@@ -32,7 +32,7 @@ data class BufferDeclaration(val name: String, val size: Int)
 
 data class Function(
     val name: String,
-    val parameter: String,
+    val parameters: List<String>,
     val header: SourceFragment,
     val body: List<LocatedStatement>,
 )
@@ -51,6 +51,7 @@ sealed interface Statement {
         val thenBody: List<LocatedStatement>,
         val elseBody: List<LocatedStatement>,
     ) : Statement
+    data class Return(val returnValue: Expression) : Statement
 }
 
 sealed interface Expression {
@@ -83,7 +84,7 @@ sealed interface Expression {
         val operator: String,
         val right: Expression,
     ) : Expression
-    data class Call(val name: String, val argument: Expression) : Expression
+    data class Call(val name: String, val arguments: List<Expression>) : Expression
 }
 
 private const val TREE_INDENT = "  "
@@ -121,6 +122,9 @@ private fun StringBuilder.appendTree(statements: List<LocatedStatement>, depth: 
                 appendTreeLine(depth, "while ${statement.condition.tree()}")
                 appendTree(statement.body, depth + 1)
             }
+            is Statement.Return -> {
+                appendTreeLine(depth, "return ${statement.returnValue.tree()}")
+            }
         }
     }
 }
@@ -130,7 +134,7 @@ private fun Expression.tree(): String = when (this) {
     is Expression.StringLiteral -> spelling
     is Expression.Variable -> name
     is Expression.Binary -> "($operator ${left.tree()} ${right.tree()})"
-    is Expression.Call -> "$name(${argument.tree()})"
+    is Expression.Call -> "$name(${arguments.joinToString(", ") { it.tree() }})"
 }
 
 private val RESERVED_KEYWORDS = setOf("fn", "let", "while", "if", "else", "buffer")
@@ -171,8 +175,16 @@ class Parser(source: String) {
             val start = tokenStart
             if (accept("fn")) {
                 val name = name()
-                val parameter = parameter()
-                functions += Function(name, parameter, fragment(start), block())
+
+                expect("(")
+                val params = mutableListOf<String>()
+                while (current != ")") {
+                    params.add(name())
+                    accept(",")
+                }
+                expect(")")
+
+                functions += Function(name, params, fragment(start), block())
             } else if (accept("buffer")) {
                 val name = name()
                 expect("[")
@@ -227,6 +239,12 @@ class Parser(source: String) {
             expect(")")
             val header = fragment(start)
             return LocatedStatement(Statement.While(condition, block()), header)
+        }
+        if (accept("return")) {
+            val returnValue = expression()
+            expect(";")
+            val header = fragment(start)
+            return LocatedStatement(Statement.Return(returnValue), header)
         }
         val declaration = accept("let")
         val name = name()
@@ -290,10 +308,15 @@ class Parser(source: String) {
     }
 
     private fun call(name: String): Expression.Call {
+        val arguments = mutableListOf<Expression>()
+
         expect("(")
-        val argument = expression()
-        expect(")")
-        return Expression.Call(name, argument)
+        while (!accept(")")) {
+            arguments.add(expression())
+            accept(",")
+        }
+
+        return Expression.Call(name, arguments)
     }
 
     private fun name(): String {

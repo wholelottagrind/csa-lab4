@@ -72,207 +72,232 @@ program
 '''
 
 listing = '''
-0x0000 - 000000c0 - input IRQ vector
-0x0004 - 0f000000 - ADJSP 0  src=<generated> | main prologue
-0x0008 - 010001ac - LDI 428  src=hello_user_name.lab:28:1 | print("What is your name?\n");
-0x000c - 0d000054 - CALL 0x0054  src=hello_user_name.lab:28:1 | print("What is your name?\n");
-0x0010 - 010001a8 - LDI 424  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x0014 - 02000000 - LDW  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x0018 - 07000000 - ADDI 0  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x001c - 0c000028 - JZ 0x0028  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x0020 - 01000000 - LDI 0  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x0024 - 0b00002c - JMP 0x002c  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x0028 - 01000001 - LDI 1  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x002c - 0c000034 - JZ 0x0034  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x0030 - 0b000010 - JMP 0x0010  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-0x0034 - 010001c3 - LDI 451  src=hello_user_name.lab:30:1 | print("Hello, ");
-0x0038 - 0d000054 - CALL 0x0054  src=hello_user_name.lab:30:1 | print("Hello, ");
-0x003c - 01000184 - LDI 388  src=hello_user_name.lab:31:1 | print(name);
-0x0040 - 0d000054 - CALL 0x0054  src=hello_user_name.lab:31:1 | print(name);
-0x0044 - 010001ce - LDI 462  src=hello_user_name.lab:32:1 | print("!\n");
-0x0048 - 0d000054 - CALL 0x0054  src=hello_user_name.lab:32:1 | print("!\n");
-0x004c - 0f000000 - ADJSP 0  src=<generated> | main epilogue
-0x0050 - 00000000 - HALT  src=<generated> | main epilogue
-0x0054 - 0ffffff4 - ADJSP -12  src=hello_user_name.lab:18:1 | fn print(s)
-0x0058 - 06000000 - STF [SP+0]  src=hello_user_name.lab:18:1 | fn print(s)
-0x005c - 05000000 - LDF [SP+0]  src=hello_user_name.lab:19:5 | let length = load_word(s);
-0x0060 - 02000000 - LDW  src=hello_user_name.lab:19:5 | let length = load_word(s);
-0x0064 - 06000004 - STF [SP+4]  src=hello_user_name.lab:19:5 | let length = load_word(s);
-0x0068 - 05000000 - LDF [SP+0]  src=hello_user_name.lab:20:5 | let address = s + 4;
-0x006c - 07000004 - ADDI 4  src=hello_user_name.lab:20:5 | let address = s + 4;
-0x0070 - 06000008 - STF [SP+8]  src=hello_user_name.lab:20:5 | let address = s + 4;
-0x0074 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:21:5 | while (length != 0)
-0x0078 - 07000000 - ADDI 0  src=hello_user_name.lab:21:5 | while (length != 0)
-0x007c - 0c000088 - JZ 0x0088  src=hello_user_name.lab:21:5 | while (length != 0)
-0x0080 - 01000001 - LDI 1  src=hello_user_name.lab:21:5 | while (length != 0)
-0x0084 - 0b00008c - JMP 0x008c  src=hello_user_name.lab:21:5 | while (length != 0)
-0x0088 - 01000000 - LDI 0  src=hello_user_name.lab:21:5 | while (length != 0)
-0x008c - 0c0000b8 - JZ 0x00b8  src=hello_user_name.lab:21:5 | while (length != 0)
-0x0090 - 05000008 - LDF [SP+8]  src=hello_user_name.lab:22:9 | put_byte(load_byte(address));
-0x0094 - 03000000 - LDB  src=hello_user_name.lab:22:9 | put_byte(load_byte(address));
-0x0098 - 0400fff4 - ST 0xfff4  src=hello_user_name.lab:22:9 | put_byte(load_byte(address));
-0x009c - 05000008 - LDF [SP+8]  src=hello_user_name.lab:23:9 | address = address + 1;
-0x00a0 - 07000001 - ADDI 1  src=hello_user_name.lab:23:9 | address = address + 1;
-0x00a4 - 06000008 - STF [SP+8]  src=hello_user_name.lab:23:9 | address = address + 1;
-0x00a8 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:24:9 | length = length - 1;
-0x00ac - 07ffffff - ADDI -1  src=hello_user_name.lab:24:9 | length = length - 1;
-0x00b0 - 06000004 - STF [SP+4]  src=hello_user_name.lab:24:9 | length = length - 1;
-0x00b4 - 0b000074 - JMP 0x0074  src=hello_user_name.lab:21:5 | while (length != 0)
-0x00b8 - 0f00000c - ADJSP 12  src=hello_user_name.lab:18:1 | fn print(s)
-0x00bc - 0e000000 - RET  src=hello_user_name.lab:18:1 | fn print(s)
-0x00c0 - 0100fff0 - LDI 65520  src=hello_user_name.lab:4:1 | @input(byte)
-0x00c4 - 03000000 - LDB  src=hello_user_name.lab:4:1 | @input(byte)
-0x00c8 - 0ffffff4 - ADJSP -12  src=hello_user_name.lab:4:1 | @input(byte)
-0x00cc - 06000000 - STF [SP+0]  src=hello_user_name.lab:4:1 | @input(byte)
-0x00d0 - 010001a8 - LDI 424  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00d4 - 02000000 - LDW  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00d8 - 07000000 - ADDI 0  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00dc - 0c0000e8 - JZ 0x00e8  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00e0 - 01000000 - LDI 0  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00e4 - 0b0000ec - JMP 0x00ec  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00e8 - 01000001 - LDI 1  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00ec - 0c00017c - JZ 0x017c  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
-0x00f0 - 05000000 - LDF [SP+0]  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x00f4 - 07fffff6 - ADDI -10  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x00f8 - 0c000104 - JZ 0x0104  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x00fc - 01000001 - LDI 1  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x0100 - 0b000108 - JMP 0x0108  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x0104 - 01000000 - LDI 0  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x0108 - 0c00016c - JZ 0x016c  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x010c - 01000184 - LDI 388  src=hello_user_name.lab:7:13 | let length = load_word(name);
-0x0110 - 02000000 - LDW  src=hello_user_name.lab:7:13 | let length = load_word(name);
-0x0114 - 06000004 - STF [SP+4]  src=hello_user_name.lab:7:13 | let length = load_word(name);
-0x0118 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:8:13 | if (length != 32)
-0x011c - 07ffffe0 - ADDI -32  src=hello_user_name.lab:8:13 | if (length != 32)
-0x0120 - 0c00012c - JZ 0x012c  src=hello_user_name.lab:8:13 | if (length != 32)
-0x0124 - 01000001 - LDI 1  src=hello_user_name.lab:8:13 | if (length != 32)
-0x0128 - 0b000130 - JMP 0x0130  src=hello_user_name.lab:8:13 | if (length != 32)
-0x012c - 01000000 - LDI 0  src=hello_user_name.lab:8:13 | if (length != 32)
-0x0130 - 0c000168 - JZ 0x0168  src=hello_user_name.lab:8:13 | if (length != 32)
-0x0134 - 01000184 - LDI 388  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x0138 - 07000004 - ADDI 4  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x013c - 06000008 - STF [SP+8]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x0140 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x0144 - 08000008 - ADDF [SP+8]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x0148 - 11000000 - SETAR  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x014c - 05000000 - LDF [SP+0]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x0150 - 12000000 - STBAR  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-0x0154 - 01000184 - LDI 388  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-0x0158 - 11000000 - SETAR  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-0x015c - 05000004 - LDF [SP+4]  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-0x0160 - 07000001 - ADDI 1  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-0x0164 - 13000000 - STWAR  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-0x0168 - 0b00017c - JMP 0x017c  src=hello_user_name.lab:6:9 | if (byte != 10)
-0x016c - 010001a8 - LDI 424  src=hello_user_name.lab:13:13 | store_word(ready, 1);
-0x0170 - 11000000 - SETAR  src=hello_user_name.lab:13:13 | store_word(ready, 1);
-0x0174 - 01000001 - LDI 1  src=hello_user_name.lab:13:13 | store_word(ready, 1);
-0x0178 - 13000000 - STWAR  src=hello_user_name.lab:13:13 | store_word(ready, 1);
-0x017c - 0f00000c - ADJSP 12  src=hello_user_name.lab:4:1 | @input(byte)
-0x0180 - 10000000 - IRET  src=hello_user_name.lab:4:1 | @input(byte)
-0x0184 - 000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
-0x01a8 - 00000000 - data (bytes in memory order)
-0x01ac - 130000005768617420697320796f7572206e616d653f0a - data (bytes in memory order)
-0x01c3 - 0700000048656c6c6f2c20 - data (bytes in memory order)
-0x01ce - 02000000210a - data (bytes in memory order)
+0x0000 - 00000114 - input IRQ vector
+0x0004 - 0ffffff0 - ADJSP -16  src=<generated> | main prologue
+0x0008 - 01000200 - LDI 512  src=hello_user_name.lab:28:1 | print("What is your name?\n");
+0x000c - 06000000 - STF [SP+0]  src=hello_user_name.lab:28:1 | print("What is your name?\n");
+0x0010 - 0ffffffc - ADJSP -4  src=hello_user_name.lab:28:1 | print("What is your name?\n");
+0x0014 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:28:1 | print("What is your name?\n");
+0x0018 - 06000000 - STF [SP+0]  src=hello_user_name.lab:28:1 | print("What is your name?\n");
+0x001c - 0d0000a4 - CALL 0x00a4  src=hello_user_name.lab:28:1 | print("What is your name?\n");
+0x0020 - 0f000004 - ADJSP 4  src=hello_user_name.lab:28:1 | print("What is your name?\n");
+0x0024 - 010001fc - LDI 508  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x0028 - 02000000 - LDW  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x002c - 07000000 - ADDI 0  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x0030 - 0c00003c - JZ 0x003c  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x0034 - 01000000 - LDI 0  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x0038 - 0b000040 - JMP 0x0040  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x003c - 01000001 - LDI 1  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x0040 - 0c000048 - JZ 0x0048  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x0044 - 0b000024 - JMP 0x0024  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+0x0048 - 01000217 - LDI 535  src=hello_user_name.lab:30:1 | print("Hello, ");
+0x004c - 06000004 - STF [SP+4]  src=hello_user_name.lab:30:1 | print("Hello, ");
+0x0050 - 0ffffffc - ADJSP -4  src=hello_user_name.lab:30:1 | print("Hello, ");
+0x0054 - 05000008 - LDF [SP+8]  src=hello_user_name.lab:30:1 | print("Hello, ");
+0x0058 - 06000000 - STF [SP+0]  src=hello_user_name.lab:30:1 | print("Hello, ");
+0x005c - 0d0000a4 - CALL 0x00a4  src=hello_user_name.lab:30:1 | print("Hello, ");
+0x0060 - 0f000004 - ADJSP 4  src=hello_user_name.lab:30:1 | print("Hello, ");
+0x0064 - 010001d8 - LDI 472  src=hello_user_name.lab:31:1 | print(name);
+0x0068 - 06000008 - STF [SP+8]  src=hello_user_name.lab:31:1 | print(name);
+0x006c - 0ffffffc - ADJSP -4  src=hello_user_name.lab:31:1 | print(name);
+0x0070 - 0500000c - LDF [SP+12]  src=hello_user_name.lab:31:1 | print(name);
+0x0074 - 06000000 - STF [SP+0]  src=hello_user_name.lab:31:1 | print(name);
+0x0078 - 0d0000a4 - CALL 0x00a4  src=hello_user_name.lab:31:1 | print(name);
+0x007c - 0f000004 - ADJSP 4  src=hello_user_name.lab:31:1 | print(name);
+0x0080 - 01000222 - LDI 546  src=hello_user_name.lab:32:1 | print("!\n");
+0x0084 - 0600000c - STF [SP+12]  src=hello_user_name.lab:32:1 | print("!\n");
+0x0088 - 0ffffffc - ADJSP -4  src=hello_user_name.lab:32:1 | print("!\n");
+0x008c - 05000010 - LDF [SP+16]  src=hello_user_name.lab:32:1 | print("!\n");
+0x0090 - 06000000 - STF [SP+0]  src=hello_user_name.lab:32:1 | print("!\n");
+0x0094 - 0d0000a4 - CALL 0x00a4  src=hello_user_name.lab:32:1 | print("!\n");
+0x0098 - 0f000004 - ADJSP 4  src=hello_user_name.lab:32:1 | print("!\n");
+0x009c - 0f000010 - ADJSP 16  src=<generated> | main epilogue
+0x00a0 - 00000000 - HALT  src=<generated> | main epilogue
+0x00a4 - 0ffffff4 - ADJSP -12  src=hello_user_name.lab:18:1 | fn print(s)
+0x00a8 - 05000010 - LDF [SP+16]  src=hello_user_name.lab:18:1 | fn print(s)
+0x00ac - 06000000 - STF [SP+0]  src=hello_user_name.lab:18:1 | fn print(s)
+0x00b0 - 05000000 - LDF [SP+0]  src=hello_user_name.lab:19:5 | let length = load_word(s);
+0x00b4 - 02000000 - LDW  src=hello_user_name.lab:19:5 | let length = load_word(s);
+0x00b8 - 06000004 - STF [SP+4]  src=hello_user_name.lab:19:5 | let length = load_word(s);
+0x00bc - 05000000 - LDF [SP+0]  src=hello_user_name.lab:20:5 | let address = s + 4;
+0x00c0 - 07000004 - ADDI 4  src=hello_user_name.lab:20:5 | let address = s + 4;
+0x00c4 - 06000008 - STF [SP+8]  src=hello_user_name.lab:20:5 | let address = s + 4;
+0x00c8 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:21:5 | while (length != 0)
+0x00cc - 07000000 - ADDI 0  src=hello_user_name.lab:21:5 | while (length != 0)
+0x00d0 - 0c0000dc - JZ 0x00dc  src=hello_user_name.lab:21:5 | while (length != 0)
+0x00d4 - 01000001 - LDI 1  src=hello_user_name.lab:21:5 | while (length != 0)
+0x00d8 - 0b0000e0 - JMP 0x00e0  src=hello_user_name.lab:21:5 | while (length != 0)
+0x00dc - 01000000 - LDI 0  src=hello_user_name.lab:21:5 | while (length != 0)
+0x00e0 - 0c00010c - JZ 0x010c  src=hello_user_name.lab:21:5 | while (length != 0)
+0x00e4 - 05000008 - LDF [SP+8]  src=hello_user_name.lab:22:9 | put_byte(load_byte(address));
+0x00e8 - 03000000 - LDB  src=hello_user_name.lab:22:9 | put_byte(load_byte(address));
+0x00ec - 0400fff4 - ST 0xfff4  src=hello_user_name.lab:22:9 | put_byte(load_byte(address));
+0x00f0 - 05000008 - LDF [SP+8]  src=hello_user_name.lab:23:9 | address = address + 1;
+0x00f4 - 07000001 - ADDI 1  src=hello_user_name.lab:23:9 | address = address + 1;
+0x00f8 - 06000008 - STF [SP+8]  src=hello_user_name.lab:23:9 | address = address + 1;
+0x00fc - 05000004 - LDF [SP+4]  src=hello_user_name.lab:24:9 | length = length - 1;
+0x0100 - 07ffffff - ADDI -1  src=hello_user_name.lab:24:9 | length = length - 1;
+0x0104 - 06000004 - STF [SP+4]  src=hello_user_name.lab:24:9 | length = length - 1;
+0x0108 - 0b0000c8 - JMP 0x00c8  src=hello_user_name.lab:21:5 | while (length != 0)
+0x010c - 0f00000c - ADJSP 12  src=hello_user_name.lab:18:1 | fn print(s)
+0x0110 - 0e000000 - RET  src=hello_user_name.lab:18:1 | fn print(s)
+0x0114 - 0100fff0 - LDI 65520  src=hello_user_name.lab:4:1 | @input(byte)
+0x0118 - 03000000 - LDB  src=hello_user_name.lab:4:1 | @input(byte)
+0x011c - 0ffffff4 - ADJSP -12  src=hello_user_name.lab:4:1 | @input(byte)
+0x0120 - 06000000 - STF [SP+0]  src=hello_user_name.lab:4:1 | @input(byte)
+0x0124 - 010001fc - LDI 508  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x0128 - 02000000 - LDW  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x012c - 07000000 - ADDI 0  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x0130 - 0c00013c - JZ 0x013c  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x0134 - 01000000 - LDI 0  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x0138 - 0b000140 - JMP 0x0140  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x013c - 01000001 - LDI 1  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x0140 - 0c0001d0 - JZ 0x01d0  src=hello_user_name.lab:5:5 | if (load_word(ready) == 0)
+0x0144 - 05000000 - LDF [SP+0]  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x0148 - 07fffff6 - ADDI -10  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x014c - 0c000158 - JZ 0x0158  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x0150 - 01000001 - LDI 1  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x0154 - 0b00015c - JMP 0x015c  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x0158 - 01000000 - LDI 0  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x015c - 0c0001c0 - JZ 0x01c0  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x0160 - 010001d8 - LDI 472  src=hello_user_name.lab:7:13 | let length = load_word(name);
+0x0164 - 02000000 - LDW  src=hello_user_name.lab:7:13 | let length = load_word(name);
+0x0168 - 06000004 - STF [SP+4]  src=hello_user_name.lab:7:13 | let length = load_word(name);
+0x016c - 05000004 - LDF [SP+4]  src=hello_user_name.lab:8:13 | if (length != 32)
+0x0170 - 07ffffe0 - ADDI -32  src=hello_user_name.lab:8:13 | if (length != 32)
+0x0174 - 0c000180 - JZ 0x0180  src=hello_user_name.lab:8:13 | if (length != 32)
+0x0178 - 01000001 - LDI 1  src=hello_user_name.lab:8:13 | if (length != 32)
+0x017c - 0b000184 - JMP 0x0184  src=hello_user_name.lab:8:13 | if (length != 32)
+0x0180 - 01000000 - LDI 0  src=hello_user_name.lab:8:13 | if (length != 32)
+0x0184 - 0c0001bc - JZ 0x01bc  src=hello_user_name.lab:8:13 | if (length != 32)
+0x0188 - 010001d8 - LDI 472  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x018c - 07000004 - ADDI 4  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x0190 - 06000008 - STF [SP+8]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x0194 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x0198 - 08000008 - ADDF [SP+8]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x019c - 11000000 - SETAR  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x01a0 - 05000000 - LDF [SP+0]  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x01a4 - 12000000 - STBAR  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+0x01a8 - 010001d8 - LDI 472  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+0x01ac - 11000000 - SETAR  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+0x01b0 - 05000004 - LDF [SP+4]  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+0x01b4 - 07000001 - ADDI 1  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+0x01b8 - 13000000 - STWAR  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+0x01bc - 0b0001d0 - JMP 0x01d0  src=hello_user_name.lab:6:9 | if (byte != 10)
+0x01c0 - 010001fc - LDI 508  src=hello_user_name.lab:13:13 | store_word(ready, 1);
+0x01c4 - 11000000 - SETAR  src=hello_user_name.lab:13:13 | store_word(ready, 1);
+0x01c8 - 01000001 - LDI 1  src=hello_user_name.lab:13:13 | store_word(ready, 1);
+0x01cc - 13000000 - STWAR  src=hello_user_name.lab:13:13 | store_word(ready, 1);
+0x01d0 - 0f00000c - ADJSP 12  src=hello_user_name.lab:4:1 | @input(byte)
+0x01d4 - 10000000 - IRET  src=hello_user_name.lab:4:1 | @input(byte)
+0x01d8 - 000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
+0x01fc - 00000000 - data (bytes in memory order)
+0x0200 - 130000005768617420697320796f7572206e616d653f0a - data (bytes in memory order)
+0x0217 - 0700000048656c6c6f2c20 - data (bytes in memory order)
+0x0222 - 02000000210a - data (bytes in memory order)
 '''
 
 binary_hex = '''
-c0 00 00 00 00 00 00 0f ac 01 00 01 54 00 00 0d
-a8 01 00 01 00 00 00 02 00 00 00 07 28 00 00 0c
-00 00 00 01 2c 00 00 0b 01 00 00 01 34 00 00 0c
-10 00 00 0b c3 01 00 01 54 00 00 0d 84 01 00 01
-54 00 00 0d ce 01 00 01 54 00 00 0d 00 00 00 0f
-00 00 00 00 f4 ff ff 0f 00 00 00 06 00 00 00 05
-00 00 00 02 04 00 00 06 00 00 00 05 04 00 00 07
-08 00 00 06 04 00 00 05 00 00 00 07 88 00 00 0c
-01 00 00 01 8c 00 00 0b 00 00 00 01 b8 00 00 0c
-08 00 00 05 00 00 00 03 f4 ff 00 04 08 00 00 05
-01 00 00 07 08 00 00 06 04 00 00 05 ff ff ff 07
-04 00 00 06 74 00 00 0b 0c 00 00 0f 00 00 00 0e
-f0 ff 00 01 00 00 00 03 f4 ff ff 0f 00 00 00 06
-a8 01 00 01 00 00 00 02 00 00 00 07 e8 00 00 0c
-00 00 00 01 ec 00 00 0b 01 00 00 01 7c 01 00 0c
-00 00 00 05 f6 ff ff 07 04 01 00 0c 01 00 00 01
-08 01 00 0b 00 00 00 01 6c 01 00 0c 84 01 00 01
-00 00 00 02 04 00 00 06 04 00 00 05 e0 ff ff 07
-2c 01 00 0c 01 00 00 01 30 01 00 0b 00 00 00 01
-68 01 00 0c 84 01 00 01 04 00 00 07 08 00 00 06
-04 00 00 05 08 00 00 08 00 00 00 11 00 00 00 05
-00 00 00 12 84 01 00 01 00 00 00 11 04 00 00 05
-01 00 00 07 00 00 00 13 7c 01 00 0b a8 01 00 01
-00 00 00 11 01 00 00 01 00 00 00 13 0c 00 00 0f
-00 00 00 10 00 00 00 00 00 00 00 00 00 00 00 00
+14 01 00 00 f0 ff ff 0f 00 02 00 01 00 00 00 06
+fc ff ff 0f 04 00 00 05 00 00 00 06 a4 00 00 0d
+04 00 00 0f fc 01 00 01 00 00 00 02 00 00 00 07
+3c 00 00 0c 00 00 00 01 40 00 00 0b 01 00 00 01
+48 00 00 0c 24 00 00 0b 17 02 00 01 04 00 00 06
+fc ff ff 0f 08 00 00 05 00 00 00 06 a4 00 00 0d
+04 00 00 0f d8 01 00 01 08 00 00 06 fc ff ff 0f
+0c 00 00 05 00 00 00 06 a4 00 00 0d 04 00 00 0f
+22 02 00 01 0c 00 00 06 fc ff ff 0f 10 00 00 05
+00 00 00 06 a4 00 00 0d 04 00 00 0f 10 00 00 0f
+00 00 00 00 f4 ff ff 0f 10 00 00 05 00 00 00 06
+00 00 00 05 00 00 00 02 04 00 00 06 00 00 00 05
+04 00 00 07 08 00 00 06 04 00 00 05 00 00 00 07
+dc 00 00 0c 01 00 00 01 e0 00 00 0b 00 00 00 01
+0c 01 00 0c 08 00 00 05 00 00 00 03 f4 ff 00 04
+08 00 00 05 01 00 00 07 08 00 00 06 04 00 00 05
+ff ff ff 07 04 00 00 06 c8 00 00 0b 0c 00 00 0f
+00 00 00 0e f0 ff 00 01 00 00 00 03 f4 ff ff 0f
+00 00 00 06 fc 01 00 01 00 00 00 02 00 00 00 07
+3c 01 00 0c 00 00 00 01 40 01 00 0b 01 00 00 01
+d0 01 00 0c 00 00 00 05 f6 ff ff 07 58 01 00 0c
+01 00 00 01 5c 01 00 0b 00 00 00 01 c0 01 00 0c
+d8 01 00 01 00 00 00 02 04 00 00 06 04 00 00 05
+e0 ff ff 07 80 01 00 0c 01 00 00 01 84 01 00 0b
+00 00 00 01 bc 01 00 0c d8 01 00 01 04 00 00 07
+08 00 00 06 04 00 00 05 08 00 00 08 00 00 00 11
+00 00 00 05 00 00 00 12 d8 01 00 01 00 00 00 11
+04 00 00 05 01 00 00 07 00 00 00 13 d0 01 00 0b
+fc 01 00 01 00 00 00 11 01 00 00 01 00 00 00 13
+0c 00 00 0f 00 00 00 10 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 13 00 00 00
-57 68 61 74 20 69 73 20 79 6f 75 72 20 6e 61 6d
-65 3f 0a 07 00 00 00 48 65 6c 6c 6f 2c 20 02 00
-00 00 21 0a
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+13 00 00 00 57 68 61 74 20 69 73 20 79 6f 75 72
+20 6e 61 6d 65 3f 0a 07 00 00 00 48 65 6c 6c 6f
+2c 20 02 00 00 00 21 0a
 '''
 
 [sequential]
 output = "What is your name?\nHello, Alice!\n"
 trace = '''
-1000 IRQ @0x0028 accept IRQ         PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x41 irq read32[0x0000]
-1006 EX @0x00c4 LDB                PC=0x00c8 ACC=65 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x41  src=hello_user_name.lab:4:1 | @input(byte)
-1099 EX @0x0150 STBAR              PC=0x0154 ACC=65 AR=0x0188 SP=0xffe4 irq write8[0x0188]=65  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-1114 EX @0x0164 STWAR              PC=0x0168 ACC=1 AR=0x0184 SP=0xffe4 irq write32[0x0184]=1  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-1123 EX @0x0180 IRET               PC=0x0028 ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1200 ID @0x0014 LDW                PC=0x0018 ACC=424 AR=0x0000 SP=0xfff0 arrival=0x6c
-1202 IRQ @0x0018 accept IRQ         PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-1208 EX @0x00c4 LDB                PC=0x00c8 ACC=108 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x6c  src=hello_user_name.lab:4:1 | @input(byte)
-1301 EX @0x0150 STBAR              PC=0x0154 ACC=108 AR=0x0189 SP=0xffe4 irq write8[0x0189]=108  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-1316 EX @0x0164 STWAR              PC=0x0168 ACC=2 AR=0x0184 SP=0xffe4 irq write32[0x0184]=2  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-1325 EX @0x0180 IRET               PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1400 EX @0x002c JZ 0x0034          PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x69  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-1401 IRQ @0x0030 accept IRQ         PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-1407 EX @0x00c4 LDB                PC=0x00c8 ACC=105 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x69  src=hello_user_name.lab:4:1 | @input(byte)
-1500 EX @0x0150 STBAR              PC=0x0154 ACC=105 AR=0x018a SP=0xffe4 irq write8[0x018a]=105  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-1515 EX @0x0164 STWAR              PC=0x0168 ACC=3 AR=0x0184 SP=0xffe4 irq write32[0x0184]=3  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-1524 EX @0x0180 IRET               PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1600 IRQ @0x001c accept IRQ         PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x63 irq read32[0x0000]
-1606 EX @0x00c4 LDB                PC=0x00c8 ACC=99 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x63  src=hello_user_name.lab:4:1 | @input(byte)
-1699 EX @0x0150 STBAR              PC=0x0154 ACC=99 AR=0x018b SP=0xffe4 irq write8[0x018b]=99  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-1714 EX @0x0164 STWAR              PC=0x0168 ACC=4 AR=0x0184 SP=0xffe4 irq write32[0x0184]=4  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-1723 EX @0x0180 IRET               PC=0x001c ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1800 ID @0x0010 LDI 424            PC=0x0014 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x65
-1802 IRQ @0x0014 accept IRQ         PC=0x00c0 ACC=424 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-1808 EX @0x00c4 LDB                PC=0x00c8 ACC=101 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x65  src=hello_user_name.lab:4:1 | @input(byte)
-1901 EX @0x0150 STBAR              PC=0x0154 ACC=101 AR=0x018c SP=0xffe4 irq write8[0x018c]=101  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
-1916 EX @0x0164 STWAR              PC=0x0168 ACC=5 AR=0x0184 SP=0xffe4 irq write32[0x0184]=5  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
-1925 EX @0x0180 IRET               PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-2000 EX @0x0028 LDI 1              PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 arrival=0x0a  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-2001 IRQ @0x002c accept IRQ         PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 irq read32[0x0000]
-2007 EX @0x00c4 LDB                PC=0x00c8 ACC=10 AR=0x0000 SP=0xfff0 irq in[0xfff0]=0x0a  src=hello_user_name.lab:4:1 | @input(byte)
-2058 EX @0x0178 STWAR              PC=0x017c ACC=1 AR=0x01a8 SP=0xffe4 irq write32[0x01a8]=1  src=hello_user_name.lab:13:13 | store_word(ready, 1);
-2064 EX @0x0180 IRET               PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-2922 EX @0x0050 HALT               PC=0x0054 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
+1000 IRQ @0x0040 accept IRQ         PC=0x0114 ACC=1 AR=0x0000 SP=0xffe0 arrival=0x41 irq read32[0x0000]
+1006 EX @0x0118 LDB                PC=0x011c ACC=65 AR=0x0000 SP=0xffe0 irq in[0xfff0]=0x41  src=hello_user_name.lab:4:1 | @input(byte)
+1099 EX @0x01a4 STBAR              PC=0x01a8 ACC=65 AR=0x01dc SP=0xffd4 irq write8[0x01dc]=65  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1114 EX @0x01b8 STWAR              PC=0x01bc ACC=1 AR=0x01d8 SP=0xffd4 irq write32[0x01d8]=1  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1123 EX @0x01d4 IRET               PC=0x0040 ACC=1 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1200 ID @0x002c ADDI 0             PC=0x0030 ACC=0 AR=0x0000 SP=0xffe0 arrival=0x6c
+1202 IRQ @0x0030 accept IRQ         PC=0x0114 ACC=0 AR=0x0000 SP=0xffe0 irq read32[0x0000]
+1208 EX @0x0118 LDB                PC=0x011c ACC=108 AR=0x0000 SP=0xffe0 irq in[0xfff0]=0x6c  src=hello_user_name.lab:4:1 | @input(byte)
+1301 EX @0x01a4 STBAR              PC=0x01a8 ACC=108 AR=0x01dd SP=0xffd4 irq write8[0x01dd]=108  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1316 EX @0x01b8 STWAR              PC=0x01bc ACC=2 AR=0x01d8 SP=0xffd4 irq write32[0x01d8]=2  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1325 EX @0x01d4 IRET               PC=0x0030 ACC=0 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1400 EX @0x0044 JMP 0x0024         PC=0x0024 ACC=1 AR=0x0000 SP=0xffe0 arrival=0x69  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+1401 IRQ @0x0024 accept IRQ         PC=0x0114 ACC=1 AR=0x0000 SP=0xffe0 irq read32[0x0000]
+1407 EX @0x0118 LDB                PC=0x011c ACC=105 AR=0x0000 SP=0xffe0 irq in[0xfff0]=0x69  src=hello_user_name.lab:4:1 | @input(byte)
+1500 EX @0x01a4 STBAR              PC=0x01a8 ACC=105 AR=0x01de SP=0xffd4 irq write8[0x01de]=105  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1515 EX @0x01b8 STWAR              PC=0x01bc ACC=3 AR=0x01d8 SP=0xffd4 irq write32[0x01d8]=3  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1524 EX @0x01d4 IRET               PC=0x0024 ACC=1 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1600 IRQ @0x003c accept IRQ         PC=0x0114 ACC=0 AR=0x0000 SP=0xffe0 arrival=0x63 irq read32[0x0000]
+1606 EX @0x0118 LDB                PC=0x011c ACC=99 AR=0x0000 SP=0xffe0 irq in[0xfff0]=0x63  src=hello_user_name.lab:4:1 | @input(byte)
+1699 EX @0x01a4 STBAR              PC=0x01a8 ACC=99 AR=0x01df SP=0xffd4 irq write8[0x01df]=99  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1714 EX @0x01b8 STWAR              PC=0x01bc ACC=4 AR=0x01d8 SP=0xffd4 irq write32[0x01d8]=4  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1723 EX @0x01d4 IRET               PC=0x003c ACC=0 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1800 ID @0x0028 LDW                PC=0x002c ACC=508 AR=0x0000 SP=0xffe0 arrival=0x65
+1802 IRQ @0x002c accept IRQ         PC=0x0114 ACC=0 AR=0x0000 SP=0xffe0 irq read32[0x0000]
+1808 EX @0x0118 LDB                PC=0x011c ACC=101 AR=0x0000 SP=0xffe0 irq in[0xfff0]=0x65  src=hello_user_name.lab:4:1 | @input(byte)
+1901 EX @0x01a4 STBAR              PC=0x01a8 ACC=101 AR=0x01e0 SP=0xffd4 irq write8[0x01e0]=101  src=hello_user_name.lab:9:17 | store_byte(name + 4 + length, byte);
+1916 EX @0x01b8 STWAR              PC=0x01bc ACC=5 AR=0x01d8 SP=0xffd4 irq write32[0x01d8]=5  src=hello_user_name.lab:10:17 | store_word(name, length + 1);
+1925 EX @0x01d4 IRET               PC=0x002c ACC=0 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2000 EX @0x0040 JZ 0x0048          PC=0x0044 ACC=1 AR=0x0000 SP=0xffe0 arrival=0x0a  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+2001 IRQ @0x0044 accept IRQ         PC=0x0114 ACC=1 AR=0x0000 SP=0xffe0 irq read32[0x0000]
+2007 EX @0x0118 LDB                PC=0x011c ACC=10 AR=0x0000 SP=0xffe0 irq in[0xfff0]=0x0a  src=hello_user_name.lab:4:1 | @input(byte)
+2058 EX @0x01cc STWAR              PC=0x01d0 ACC=1 AR=0x01fc SP=0xffd4 irq write32[0x01fc]=1  src=hello_user_name.lab:13:13 | store_word(ready, 1);
+2064 EX @0x01d4 IRET               PC=0x0044 ACC=1 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2973 EX @0x00a0 HALT               PC=0x00a4 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''
 
 [pipeline]
 output = "What is your name?\nHello, Alice!\n"
 trace = '''
-1000 IF=blocked(CU:irq) ID=@0x002c JZ 0x0034 EX=@0x0028 LDI 1 bus=- flush=irq IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 arrival=0x41  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-1001 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x002c
-1005 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x41 PC=0x00cc ACC=65 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1065 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1200 IF=blocked(CU:irq) ID=@0x0030 JMP 0x0010 EX=@0x002c JZ 0x0034 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x6c  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-1201 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0030
-1205 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x6c PC=0x00cc ACC=108 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1265 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0030 ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1400 IF=blocked(CU:irq) ID=@0x0034 LDI 451 EX=@0x0030 JMP 0x0010 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 arrival=0x69  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-1401 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=1 AR=0x0000 SP=0xfff0 accept IRQ return=0x0010
-1405 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x69 PC=0x00cc ACC=105 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1465 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0010 ACC=1 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1600 IF=blocked(CU:irq) ID=@0x0014 LDW EX=@0x0010 LDI 424 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 arrival=0x63  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-1601 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=424 AR=0x0000 SP=0xfff0 accept IRQ return=0x0014
-1605 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x63 PC=0x00cc ACC=99 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1665 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0014 ACC=424 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1800 IF=blocked(CU:irq) ID=@0x0018 ADDI 0 EX=@0x0014 LDW bus=EX read32[0x01a8] flush=irq IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x65  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
-1801 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 accept IRQ return=0x0018
-1805 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x65 PC=0x00cc ACC=101 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-1865 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x0018 ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-2000 IF=blocked(CU:irq) ID=@0x001c JZ 0x0028 EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x00c0 ACC=0 AR=0x0000 SP=0xfff0 arrival=0x0a accept IRQ return=0x001c
-2004 IF=wait ID=@0x00c8 ADJSP -12 EX=@0x00c4 LDB bus=EX in[0xfff0]=0x0a PC=0x00cc ACC=10 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-2034 IF=@0x0188 ID=@0x0184 fault EX=@0x0180 IRET bus=IF read32[0x0188] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=0 AR=0x0000 SP=0xfff0 irq  src=hello_user_name.lab:4:1 | @input(byte)
-2532 IF=@0x0058 ID=@0x0054 ADJSP -12 EX=@0x0050 HALT bus=IF read32[0x0058] flush=halt IF/ID=- ID/EX=- PC=0x0058 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
+1000 IF=blocked(CU:irq) ID=@0x0048 LDI 535 EX=@0x0044 JMP 0x0024 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xffe0 arrival=0x41  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+1001 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0114 ACC=1 AR=0x0000 SP=0xffe0 accept IRQ return=0x0024
+1005 IF=wait ID=@0x011c ADJSP -12 EX=@0x0118 LDB bus=EX in[0xfff0]=0x41 PC=0x0120 ACC=65 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1065 IF=@0x01dc ID=@0x01d8 fault EX=@0x01d4 IRET bus=IF read32[0x01dc] flush=redirect IF/ID=- ID/EX=- PC=0x0024 ACC=1 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1200 IF=blocked(CU:irq) ID=@0x0028 LDW EX=@0x0024 LDI 508 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0028 ACC=508 AR=0x0000 SP=0xffe0 arrival=0x6c  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+1201 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0114 ACC=508 AR=0x0000 SP=0xffe0 accept IRQ return=0x0028
+1205 IF=wait ID=@0x011c ADJSP -12 EX=@0x0118 LDB bus=EX in[0xfff0]=0x6c PC=0x0120 ACC=108 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1265 IF=@0x01dc ID=@0x01d8 fault EX=@0x01d4 IRET bus=IF read32[0x01dc] flush=redirect IF/ID=- ID/EX=- PC=0x0028 ACC=508 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1400 IF=blocked(CU:irq) ID=@0x002c ADDI 0 EX=@0x0028 LDW bus=EX read32[0x01fc] flush=irq IF/ID=- ID/EX=- PC=0x002c ACC=0 AR=0x0000 SP=0xffe0 arrival=0x69  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+1401 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0114 ACC=0 AR=0x0000 SP=0xffe0 accept IRQ return=0x002c
+1405 IF=wait ID=@0x011c ADJSP -12 EX=@0x0118 LDB bus=EX in[0xfff0]=0x69 PC=0x0120 ACC=105 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1465 IF=@0x01dc ID=@0x01d8 fault EX=@0x01d4 IRET bus=IF read32[0x01dc] flush=redirect IF/ID=- ID/EX=- PC=0x002c ACC=0 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1600 IF=blocked(CU:irq) ID=@0x0030 JZ 0x003c EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0114 ACC=0 AR=0x0000 SP=0xffe0 arrival=0x63 accept IRQ return=0x0030
+1604 IF=wait ID=@0x011c ADJSP -12 EX=@0x0118 LDB bus=EX in[0xfff0]=0x63 PC=0x0120 ACC=99 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1664 IF=@0x01dc ID=@0x01d8 fault EX=@0x01d4 IRET bus=IF read32[0x01dc] flush=redirect IF/ID=- ID/EX=- PC=0x0030 ACC=0 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1800 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0114 ACC=0 AR=0x0000 SP=0xffe0 arrival=0x65 accept IRQ return=0x003c
+1804 IF=wait ID=@0x011c ADJSP -12 EX=@0x0118 LDB bus=EX in[0xfff0]=0x65 PC=0x0120 ACC=101 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+1864 IF=@0x01dc ID=@0x01d8 fault EX=@0x01d4 IRET bus=IF read32[0x01dc] flush=redirect IF/ID=- ID/EX=- PC=0x003c ACC=0 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2000 IF=blocked(CU:irq) ID=@0x0044 JMP 0x0024 EX=@0x0040 JZ 0x0048 bus=- flush=irq IF/ID=- ID/EX=- PC=0x0044 ACC=1 AR=0x0000 SP=0xffe0 arrival=0x0a  src=hello_user_name.lab:29:1 | while (load_word(ready) == 0)
+2001 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0114 ACC=1 AR=0x0000 SP=0xffe0 accept IRQ return=0x0044
+2005 IF=wait ID=@0x011c ADJSP -12 EX=@0x0118 LDB bus=EX in[0xfff0]=0x0a PC=0x0120 ACC=10 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2035 IF=@0x01dc ID=@0x01d8 fault EX=@0x01d4 IRET bus=IF read32[0x01dc] flush=redirect IF/ID=- ID/EX=- PC=0x0044 ACC=1 AR=0x0000 SP=0xffe0 irq  src=hello_user_name.lab:4:1 | @input(byte)
+2558 IF=@0x00a8 ID=@0x00a4 ADJSP -12 EX=@0x00a0 HALT bus=IF read32[0x00a8] flush=halt IF/ID=- ID/EX=- PC=0x00a8 ACC=0 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''

@@ -28,7 +28,7 @@ program
 '''
 
 listing = '''
-0x0000 - 0000003c - input IRQ vector
+0x0000 - 00000040 - input IRQ vector
 0x0004 - 0ffffffc - ADJSP -4  src=<generated> | main prologue
 0x0008 - 01000020 - LDI 32  src=irq-handler.lab:9:1 | let result = 32 + 1;
 0x000c - 07000001 - ADDI 1  src=irq-handler.lab:9:1 | let result = 32 + 1;
@@ -38,54 +38,64 @@ listing = '''
 0x001c - 0f000004 - ADJSP 4  src=<generated> | main epilogue
 0x0020 - 00000000 - HALT  src=<generated> | main epilogue
 0x0024 - 0ffffffc - ADJSP -4  src=irq-handler.lab:5:1 | fn echo(value)
-0x0028 - 06000000 - STF [SP+0]  src=irq-handler.lab:5:1 | fn echo(value)
-0x002c - 05000000 - LDF [SP+0]  src=irq-handler.lab:6:5 | put_byte(value);
-0x0030 - 0400fff4 - ST 0xfff4  src=irq-handler.lab:6:5 | put_byte(value);
-0x0034 - 0f000004 - ADJSP 4  src=irq-handler.lab:5:1 | fn echo(value)
-0x0038 - 0e000000 - RET  src=irq-handler.lab:5:1 | fn echo(value)
-0x003c - 0100fff0 - LDI 65520  src=irq-handler.lab:1:1 | @input(byte)
-0x0040 - 03000000 - LDB  src=irq-handler.lab:1:1 | @input(byte)
-0x0044 - 0ffffffc - ADJSP -4  src=irq-handler.lab:1:1 | @input(byte)
-0x0048 - 06000000 - STF [SP+0]  src=irq-handler.lab:1:1 | @input(byte)
-0x004c - 05000000 - LDF [SP+0]  src=irq-handler.lab:2:5 | echo(byte);
-0x0050 - 0d000024 - CALL 0x0024  src=irq-handler.lab:2:5 | echo(byte);
-0x0054 - 0f000004 - ADJSP 4  src=irq-handler.lab:1:1 | @input(byte)
-0x0058 - 10000000 - IRET  src=irq-handler.lab:1:1 | @input(byte)
+0x0028 - 05000008 - LDF [SP+8]  src=irq-handler.lab:5:1 | fn echo(value)
+0x002c - 06000000 - STF [SP+0]  src=irq-handler.lab:5:1 | fn echo(value)
+0x0030 - 05000000 - LDF [SP+0]  src=irq-handler.lab:6:5 | put_byte(value);
+0x0034 - 0400fff4 - ST 0xfff4  src=irq-handler.lab:6:5 | put_byte(value);
+0x0038 - 0f000004 - ADJSP 4  src=irq-handler.lab:5:1 | fn echo(value)
+0x003c - 0e000000 - RET  src=irq-handler.lab:5:1 | fn echo(value)
+0x0040 - 0100fff0 - LDI 65520  src=irq-handler.lab:1:1 | @input(byte)
+0x0044 - 03000000 - LDB  src=irq-handler.lab:1:1 | @input(byte)
+0x0048 - 0ffffff8 - ADJSP -8  src=irq-handler.lab:1:1 | @input(byte)
+0x004c - 06000000 - STF [SP+0]  src=irq-handler.lab:1:1 | @input(byte)
+0x0050 - 05000000 - LDF [SP+0]  src=irq-handler.lab:2:5 | echo(byte);
+0x0054 - 06000004 - STF [SP+4]  src=irq-handler.lab:2:5 | echo(byte);
+0x0058 - 0ffffffc - ADJSP -4  src=irq-handler.lab:2:5 | echo(byte);
+0x005c - 05000008 - LDF [SP+8]  src=irq-handler.lab:2:5 | echo(byte);
+0x0060 - 06000000 - STF [SP+0]  src=irq-handler.lab:2:5 | echo(byte);
+0x0064 - 0d000024 - CALL 0x0024  src=irq-handler.lab:2:5 | echo(byte);
+0x0068 - 0f000004 - ADJSP 4  src=irq-handler.lab:2:5 | echo(byte);
+0x006c - 0f000008 - ADJSP 8  src=irq-handler.lab:1:1 | @input(byte)
+0x0070 - 10000000 - IRET  src=irq-handler.lab:1:1 | @input(byte)
 '''
 
 binary_hex = '''
-3c 00 00 00 fc ff ff 0f 20 00 00 01 01 00 00 07
+40 00 00 00 fc ff ff 0f 20 00 00 01 01 00 00 07
 00 00 00 06 00 00 00 05 f4 ff 00 04 04 00 00 0f
-00 00 00 00 fc ff ff 0f 00 00 00 06 00 00 00 05
-f4 ff 00 04 04 00 00 0f 00 00 00 0e f0 ff 00 01
-00 00 00 03 fc ff ff 0f 00 00 00 06 00 00 00 05
-24 00 00 0d 04 00 00 0f 00 00 00 10
+00 00 00 00 fc ff ff 0f 08 00 00 05 00 00 00 06
+00 00 00 05 f4 ff 00 04 04 00 00 0f 00 00 00 0e
+f0 ff 00 01 00 00 00 03 f8 ff ff 0f 00 00 00 06
+00 00 00 05 04 00 00 06 fc ff ff 0f 08 00 00 05
+00 00 00 06 24 00 00 0d 04 00 00 0f 08 00 00 0f
+00 00 00 10
 '''
 
 [sequential]
 output = "A!"
 trace = '''
    9 EX @0x000c ADDI 1             PC=0x0010 ACC=33 AR=0x0000 SP=0xffec  src=irq-handler.lab:9:1 | let result = 32 + 1;
-  10 IRQ @0x0010 accept IRQ         PC=0x003c ACC=33 AR=0x0000 SP=0xffec arrival=0x41 irq read32[0x0000]
-  16 EX @0x0040 LDB                PC=0x0044 ACC=65 AR=0x0000 SP=0xffec irq in[0xfff0]=0x41  src=irq-handler.lab:1:1 | @input(byte)
-  22 EX @0x0048 STF [SP+0]         PC=0x004c ACC=65 AR=0x0000 SP=0xffe8 irq write32[0xffe8]=65  src=irq-handler.lab:1:1 | @input(byte)
-  28 EX @0x0050 CALL 0x0024        PC=0x0024 ACC=65 AR=0x0000 SP=0xffe4 irq write32[0xffe4]=84  src=irq-handler.lab:2:5 | echo(byte);
-  34 EX @0x0028 STF [SP+0]         PC=0x002c ACC=65 AR=0x0000 SP=0xffe0 irq write32[0xffe0]=65  src=irq-handler.lab:5:1 | fn echo(value)
-  40 EX @0x0030 ST 0xfff4          PC=0x0034 ACC=65 AR=0x0000 SP=0xffe0 irq out=0x41  src=irq-handler.lab:6:5 | put_byte(value);
-  46 EX @0x0038 RET                PC=0x0054 ACC=65 AR=0x0000 SP=0xffe8 irq read32[0xffe4]  src=irq-handler.lab:5:1 | fn echo(value)
-  52 EX @0x0058 IRET               PC=0x0010 ACC=33 AR=0x0000 SP=0xffec irq  src=irq-handler.lab:1:1 | @input(byte)
-  55 EX @0x0010 STF [SP+0]         PC=0x0014 ACC=33 AR=0x0000 SP=0xffec write32[0xffec]=33  src=irq-handler.lab:9:1 | let result = 32 + 1;
-  61 EX @0x0018 ST 0xfff4          PC=0x001c ACC=33 AR=0x0000 SP=0xffec out=0x21  src=irq-handler.lab:10:1 | put_byte(result);
-  67 EX @0x0020 HALT               PC=0x0024 ACC=33 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
+  10 IRQ @0x0010 accept IRQ         PC=0x0040 ACC=33 AR=0x0000 SP=0xffec arrival=0x41 irq read32[0x0000]
+  16 EX @0x0044 LDB                PC=0x0048 ACC=65 AR=0x0000 SP=0xffec irq in[0xfff0]=0x41  src=irq-handler.lab:1:1 | @input(byte)
+  22 EX @0x004c STF [SP+0]         PC=0x0050 ACC=65 AR=0x0000 SP=0xffe4 irq write32[0xffe4]=65  src=irq-handler.lab:1:1 | @input(byte)
+  28 EX @0x0054 STF [SP+4]         PC=0x0058 ACC=65 AR=0x0000 SP=0xffe4 irq write32[0xffe8]=65  src=irq-handler.lab:2:5 | echo(byte);
+  37 EX @0x0060 STF [SP+0]         PC=0x0064 ACC=65 AR=0x0000 SP=0xffe0 irq write32[0xffe0]=65  src=irq-handler.lab:2:5 | echo(byte);
+  40 EX @0x0064 CALL 0x0024        PC=0x0024 ACC=65 AR=0x0000 SP=0xffdc irq write32[0xffdc]=104  src=irq-handler.lab:2:5 | echo(byte);
+  49 EX @0x002c STF [SP+0]         PC=0x0030 ACC=65 AR=0x0000 SP=0xffd8 irq write32[0xffd8]=65  src=irq-handler.lab:5:1 | fn echo(value)
+  55 EX @0x0034 ST 0xfff4          PC=0x0038 ACC=65 AR=0x0000 SP=0xffd8 irq out=0x41  src=irq-handler.lab:6:5 | put_byte(value);
+  61 EX @0x003c RET                PC=0x0068 ACC=65 AR=0x0000 SP=0xffe0 irq read32[0xffdc]  src=irq-handler.lab:5:1 | fn echo(value)
+  70 EX @0x0070 IRET               PC=0x0010 ACC=33 AR=0x0000 SP=0xffec irq  src=irq-handler.lab:1:1 | @input(byte)
+  73 EX @0x0010 STF [SP+0]         PC=0x0014 ACC=33 AR=0x0000 SP=0xffec write32[0xffec]=33  src=irq-handler.lab:9:1 | let result = 32 + 1;
+  79 EX @0x0018 ST 0xfff4          PC=0x001c ACC=33 AR=0x0000 SP=0xffec out=0x21  src=irq-handler.lab:10:1 | put_byte(result);
+  85 EX @0x0020 HALT               PC=0x0024 ACC=33 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''
 
 [pipeline]
 output = "!A"
 trace = '''
   10 IF=blocked(CU:irq) ID=@0x001c ADJSP 4 EX=@0x0018 ST 0xfff4 bus=EX out=0x21 flush=irq IF/ID=- ID/EX=- PC=0x001c ACC=33 AR=0x0000 SP=0xffec arrival=0x41  src=irq-handler.lab:10:1 | put_byte(result);
-  11 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x003c ACC=33 AR=0x0000 SP=0xffec accept IRQ return=0x001c
-  15 IF=wait ID=@0x0044 ADJSP -4 EX=@0x0040 LDB bus=EX in[0xfff0]=0x41 PC=0x0048 ACC=65 AR=0x0000 SP=0xffec irq  src=irq-handler.lab:1:1 | @input(byte)
-  30 IF=wait ID=@0x0034 ADJSP 4 EX=@0x0030 ST 0xfff4 bus=EX out=0x41 PC=0x0038 ACC=65 AR=0x0000 SP=0xffe0 irq  src=irq-handler.lab:6:5 | put_byte(value);
-  37 IF=@0x0060 ID=@0x005c HALT EX=@0x0058 IRET bus=IF read32[0x0060] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=33 AR=0x0000 SP=0xffec irq  src=irq-handler.lab:1:1 | @input(byte)
-  41 IF=@0x0028 ID=@0x0024 ADJSP -4 EX=@0x0020 HALT bus=IF read32[0x0028] flush=halt IF/ID=- ID/EX=- PC=0x0028 ACC=33 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
+  11 IF=blocked(CU:irq) ID=- EX=- bus=IRQ read32[0x0000] flush=irq IF/ID=- ID/EX=- PC=0x0040 ACC=33 AR=0x0000 SP=0xffec accept IRQ return=0x001c
+  15 IF=wait ID=@0x0048 ADJSP -8 EX=@0x0044 LDB bus=EX in[0xfff0]=0x41 PC=0x004c ACC=65 AR=0x0000 SP=0xffec irq  src=irq-handler.lab:1:1 | @input(byte)
+  38 IF=wait ID=- EX=@0x0034 ST 0xfff4 bus=EX out=0x41 PC=0x0038 ACC=65 AR=0x0000 SP=0xffd8 irq  src=irq-handler.lab:6:5 | put_byte(value);
+  47 IF=@0x0078 ID=@0x0074 HALT EX=@0x0070 IRET bus=IF read32[0x0078] flush=redirect IF/ID=- ID/EX=- PC=0x001c ACC=33 AR=0x0000 SP=0xffec irq  src=irq-handler.lab:1:1 | @input(byte)
+  51 IF=@0x0028 ID=@0x0024 ADJSP -4 EX=@0x0020 HALT bus=IF read32[0x0028] flush=halt IF/ID=- ID/EX=- PC=0x0028 ACC=33 AR=0x0000 SP=0xfff0  src=<generated> | main epilogue
 '''

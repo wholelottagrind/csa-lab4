@@ -258,9 +258,9 @@ program
 '''
 
 listing = '''
-0x0000 - 00000568 - input IRQ vector
-0x0004 - 0fffffe0 - ADJSP -32  src=<generated> | main prologue
-0x0008 - 01000ef8 - LDI 3832  src=power_many.lab:106:1 | while (load_word(ready) == 0)
+0x0000 - 000005c4 - input IRQ vector
+0x0004 - 0fffffd4 - ADJSP -44  src=<generated> | main prologue
+0x0008 - 01000f54 - LDI 3924  src=power_many.lab:106:1 | while (load_word(ready) == 0)
 0x000c - 02000000 - LDW  src=power_many.lab:106:1 | while (load_word(ready) == 0)
 0x0010 - 07000000 - ADDI 0  src=power_many.lab:106:1 | while (load_word(ready) == 0)
 0x0014 - 0c000020 - JZ 0x0020  src=power_many.lab:106:1 | while (load_word(ready) == 0)
@@ -269,7 +269,7 @@ listing = '''
 0x0020 - 01000001 - LDI 1  src=power_many.lab:106:1 | while (load_word(ready) == 0)
 0x0024 - 0c00002c - JZ 0x002c  src=power_many.lab:106:1 | while (load_word(ready) == 0)
 0x0028 - 0b000008 - JMP 0x0008  src=power_many.lab:106:1 | while (load_word(ready) == 0)
-0x002c - 010006f4 - LDI 1780  src=power_many.lab:107:1 | let count = load_word(request);
+0x002c - 01000750 - LDI 1872  src=power_many.lab:107:1 | let count = load_word(request);
 0x0030 - 02000000 - LDW  src=power_many.lab:107:1 | let count = load_word(request);
 0x0034 - 06000000 - STF [SP+0]  src=power_many.lab:107:1 | let count = load_word(request);
 0x0038 - 01000000 - LDI 0  src=power_many.lab:108:1 | let i = 0;
@@ -282,14 +282,14 @@ listing = '''
 0x0054 - 01000001 - LDI 1  src=power_many.lab:109:1 | while (i != count)
 0x0058 - 0b000060 - JMP 0x0060  src=power_many.lab:109:1 | while (i != count)
 0x005c - 01000000 - LDI 0  src=power_many.lab:109:1 | while (i != count)
-0x0060 - 0c0000b0 - JZ 0x00b0  src=power_many.lab:109:1 | while (i != count)
-0x0064 - 01000efc - LDI 3836  src=power_many.lab:110:5 | if (load_word(error))
+0x0060 - 0c0000c4 - JZ 0x00c4  src=power_many.lab:109:1 | while (i != count)
+0x0064 - 01000f58 - LDI 3928  src=power_many.lab:110:5 | if (load_word(error))
 0x0068 - 02000000 - LDW  src=power_many.lab:110:5 | if (load_word(error))
 0x006c - 0c00007c - JZ 0x007c  src=power_many.lab:110:5 | if (load_word(error))
 0x0070 - 05000000 - LDF [SP+0]  src=power_many.lab:111:9 | i = count;
 0x0074 - 06000004 - STF [SP+4]  src=power_many.lab:111:9 | i = count;
-0x0078 - 0b0000ac - JMP 0x00ac  src=power_many.lab:110:5 | if (load_word(error))
-0x007c - 010006f4 - LDI 1780  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
+0x0078 - 0b0000c0 - JMP 0x00c0  src=power_many.lab:110:5 | if (load_word(error))
+0x007c - 01000750 - LDI 1872  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
 0x0080 - 07000004 - ADDI 4  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
 0x0084 - 0600000c - STF [SP+12]  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
 0x0088 - 01000008 - LDI 8  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
@@ -297,542 +297,570 @@ listing = '''
 0x0090 - 05000004 - LDF [SP+4]  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
 0x0094 - 0a000010 - MULF [SP+16]  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
 0x0098 - 0800000c - ADDF [SP+12]  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
-0x009c - 0d000218 - CALL 0x0218  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
-0x00a0 - 05000004 - LDF [SP+4]  src=power_many.lab:114:9 | i = i + 1;
-0x00a4 - 07000001 - ADDI 1  src=power_many.lab:114:9 | i = i + 1;
-0x00a8 - 06000004 - STF [SP+4]  src=power_many.lab:114:9 | i = i + 1;
-0x00ac - 0b000040 - JMP 0x0040  src=power_many.lab:109:1 | while (i != count)
-0x00b0 - 01000efc - LDI 3836  src=power_many.lab:117:1 | if (load_word(error))
-0x00b4 - 02000000 - LDW  src=power_many.lab:117:1 | if (load_word(error))
-0x00b8 - 0c0000c8 - JZ 0x00c8  src=power_many.lab:117:1 | if (load_word(error))
-0x00bc - 01000efc - LDI 3836  src=power_many.lab:118:5 | print_word(error);
-0x00c0 - 0d00050c - CALL 0x050c  src=power_many.lab:118:5 | print_word(error);
-0x00c4 - 0b000128 - JMP 0x0128  src=power_many.lab:117:1 | if (load_word(error))
-0x00c8 - 01000000 - LDI 0  src=power_many.lab:120:5 | i = 0;
-0x00cc - 06000004 - STF [SP+4]  src=power_many.lab:120:5 | i = 0;
-0x00d0 - 05000004 - LDF [SP+4]  src=power_many.lab:121:5 | while (i != count)
-0x00d4 - 06000014 - STF [SP+20]  src=power_many.lab:121:5 | while (i != count)
-0x00d8 - 05000000 - LDF [SP+0]  src=power_many.lab:121:5 | while (i != count)
-0x00dc - 09000014 - SUBF [SP+20]  src=power_many.lab:121:5 | while (i != count)
-0x00e0 - 0c0000ec - JZ 0x00ec  src=power_many.lab:121:5 | while (i != count)
-0x00e4 - 01000001 - LDI 1  src=power_many.lab:121:5 | while (i != count)
-0x00e8 - 0b0000f0 - JMP 0x00f0  src=power_many.lab:121:5 | while (i != count)
-0x00ec - 01000000 - LDI 0  src=power_many.lab:121:5 | while (i != count)
-0x00f0 - 0c000128 - JZ 0x0128  src=power_many.lab:121:5 | while (i != count)
-0x00f4 - 010006f4 - LDI 1780  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x00f8 - 07000004 - ADDI 4  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x00fc - 06000018 - STF [SP+24]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x0100 - 01000008 - LDI 8  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x0104 - 0600001c - STF [SP+28]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x0108 - 05000004 - LDF [SP+4]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x010c - 0a00001c - MULF [SP+28]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x0110 - 08000018 - ADDF [SP+24]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x0114 - 0d00050c - CALL 0x050c  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
-0x0118 - 05000004 - LDF [SP+4]  src=power_many.lab:123:9 | i = i + 1;
-0x011c - 07000001 - ADDI 1  src=power_many.lab:123:9 | i = i + 1;
-0x0120 - 06000004 - STF [SP+4]  src=power_many.lab:123:9 | i = i + 1;
-0x0124 - 0b0000d0 - JMP 0x00d0  src=power_many.lab:121:5 | while (i != count)
-0x0128 - 0f000020 - ADJSP 32  src=<generated> | main epilogue
-0x012c - 00000000 - HALT  src=<generated> | main epilogue
-0x0130 - 0fffffd0 - ADJSP -48  src=power_many.lab:38:1 | fn multiply(k)
-0x0134 - 06000000 - STF [SP+0]  src=power_many.lab:38:1 | fn multiply(k)
-0x0138 - 01000f00 - LDI 3840  src=power_many.lab:39:5 | let value = load_word(magnitude);
-0x013c - 02000000 - LDW  src=power_many.lab:39:5 | let value = load_word(magnitude);
-0x0140 - 06000004 - STF [SP+4]  src=power_many.lab:39:5 | let value = load_word(magnitude);
-0x0144 - 01000f00 - LDI 3840  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
-0x0148 - 07000002 - ADDI 2  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
-0x014c - 02000000 - LDW  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
-0x0150 - 06000008 - STF [SP+8]  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
-0x0154 - 05000004 - LDF [SP+4]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x0158 - 0600000c - STF [SP+12]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x015c - 05000008 - LDF [SP+8]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x0160 - 06000010 - STF [SP+16]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x0164 - 01010000 - LDI 65536  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x0168 - 0a000010 - MULF [SP+16]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x016c - 06000014 - STF [SP+20]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x0170 - 0500000c - LDF [SP+12]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x0174 - 09000014 - SUBF [SP+20]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x0178 - 06000018 - STF [SP+24]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
-0x017c - 01000f06 - LDI 3846  src=power_many.lab:42:5 | store_word(partial, lo * k);
-0x0180 - 11000000 - SETAR  src=power_many.lab:42:5 | store_word(partial, lo * k);
-0x0184 - 05000018 - LDF [SP+24]  src=power_many.lab:42:5 | store_word(partial, lo * k);
-0x0188 - 0600001c - STF [SP+28]  src=power_many.lab:42:5 | store_word(partial, lo * k);
-0x018c - 05000000 - LDF [SP+0]  src=power_many.lab:42:5 | store_word(partial, lo * k);
-0x0190 - 0a00001c - MULF [SP+28]  src=power_many.lab:42:5 | store_word(partial, lo * k);
-0x0194 - 13000000 - STWAR  src=power_many.lab:42:5 | store_word(partial, lo * k);
-0x0198 - 05000008 - LDF [SP+8]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x019c - 06000020 - STF [SP+32]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01a0 - 05000000 - LDF [SP+0]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01a4 - 0a000020 - MULF [SP+32]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01a8 - 06000024 - STF [SP+36]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01ac - 01000f06 - LDI 3846  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01b0 - 07000002 - ADDI 2  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01b4 - 02000000 - LDW  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01b8 - 08000024 - ADDF [SP+36]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01bc - 06000028 - STF [SP+40]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
-0x01c0 - 01000f06 - LDI 3846  src=power_many.lab:44:5 | store_word(partial, upper);
-0x01c4 - 11000000 - SETAR  src=power_many.lab:44:5 | store_word(partial, upper);
-0x01c8 - 05000028 - LDF [SP+40]  src=power_many.lab:44:5 | store_word(partial, upper);
-0x01cc - 13000000 - STWAR  src=power_many.lab:44:5 | store_word(partial, upper);
-0x01d0 - 01000f06 - LDI 3846  src=power_many.lab:45:5 | if (load_word(partial + 2))
-0x01d4 - 07000002 - ADDI 2  src=power_many.lab:45:5 | if (load_word(partial + 2))
-0x01d8 - 02000000 - LDW  src=power_many.lab:45:5 | if (load_word(partial + 2))
-0x01dc - 0c0001f4 - JZ 0x01f4  src=power_many.lab:45:5 | if (load_word(partial + 2))
-0x01e0 - 01000efc - LDI 3836  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
-0x01e4 - 11000000 - SETAR  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
-0x01e8 - 01000f16 - LDI 3862  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
-0x01ec - 02000000 - LDW  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
-0x01f0 - 13000000 - STWAR  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
-0x01f4 - 01000f00 - LDI 3840  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-0x01f8 - 11000000 - SETAR  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-0x01fc - 05000004 - LDF [SP+4]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-0x0200 - 0600002c - STF [SP+44]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-0x0204 - 05000000 - LDF [SP+0]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-0x0208 - 0a00002c - MULF [SP+44]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-0x020c - 13000000 - STWAR  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-0x0210 - 0f000030 - ADJSP 48  src=power_many.lab:38:1 | fn multiply(k)
-0x0214 - 0e000000 - RET  src=power_many.lab:38:1 | fn multiply(k)
-0x0218 - 0fffffb8 - ADJSP -72  src=power_many.lab:51:1 | fn power(pair)
-0x021c - 06000000 - STF [SP+0]  src=power_many.lab:51:1 | fn power(pair)
-0x0220 - 05000000 - LDF [SP+0]  src=power_many.lab:52:5 | let base = load_word(pair);
-0x0224 - 02000000 - LDW  src=power_many.lab:52:5 | let base = load_word(pair);
-0x0228 - 06000004 - STF [SP+4]  src=power_many.lab:52:5 | let base = load_word(pair);
-0x022c - 05000000 - LDF [SP+0]  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
-0x0230 - 07000004 - ADDI 4  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
-0x0234 - 02000000 - LDW  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
-0x0238 - 06000008 - STF [SP+8]  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
-0x023c - 01000f12 - LDI 3858  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x0240 - 11000000 - SETAR  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x0244 - 05000000 - LDF [SP+0]  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x0248 - 07000007 - ADDI 7  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x024c - 03000000 - LDB  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x0250 - 0600000c - STF [SP+12]  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x0254 - 01000002 - LDI 2  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x0258 - 0a00000c - MULF [SP+12]  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x025c - 13000000 - STWAR  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
-0x0260 - 01000f12 - LDI 3858  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
-0x0264 - 07000001 - ADDI 1  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
-0x0268 - 03000000 - LDB  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
-0x026c - 0c000284 - JZ 0x0284  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
-0x0270 - 01000efc - LDI 3836  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
-0x0274 - 11000000 - SETAR  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
-0x0278 - 01ffffff - LDI -1  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
-0x027c - 13000000 - STWAR  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
-0x0280 - 0b000504 - JMP 0x0504  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
-0x0284 - 01000001 - LDI 1  src=power_many.lab:58:9 | let value = 1;
-0x0288 - 06000010 - STF [SP+16]  src=power_many.lab:58:9 | let value = 1;
-0x028c - 05000008 - LDF [SP+8]  src=power_many.lab:59:9 | if (exp)
-0x0290 - 0c0004f4 - JZ 0x04f4  src=power_many.lab:59:9 | if (exp)
-0x0294 - 05000004 - LDF [SP+4]  src=power_many.lab:60:13 | value = base;
-0x0298 - 06000010 - STF [SP+16]  src=power_many.lab:60:13 | value = base;
-0x029c - 05000008 - LDF [SP+8]  src=power_many.lab:61:13 | if (exp != 1)
-0x02a0 - 07ffffff - ADDI -1  src=power_many.lab:61:13 | if (exp != 1)
-0x02a4 - 0c0002b0 - JZ 0x02b0  src=power_many.lab:61:13 | if (exp != 1)
-0x02a8 - 01000001 - LDI 1  src=power_many.lab:61:13 | if (exp != 1)
-0x02ac - 0b0002b4 - JMP 0x02b4  src=power_many.lab:61:13 | if (exp != 1)
-0x02b0 - 01000000 - LDI 0  src=power_many.lab:61:13 | if (exp != 1)
-0x02b4 - 0c0004f4 - JZ 0x04f4  src=power_many.lab:61:13 | if (exp != 1)
-0x02b8 - 01000f12 - LDI 3858  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02bc - 11000000 - SETAR  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02c0 - 05000000 - LDF [SP+0]  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02c4 - 07000003 - ADDI 3  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02c8 - 03000000 - LDB  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02cc - 06000014 - STF [SP+20]  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02d0 - 01000002 - LDI 2  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02d4 - 0a000014 - MULF [SP+20]  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02d8 - 13000000 - STWAR  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
-0x02dc - 01000f12 - LDI 3858  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
-0x02e0 - 07000001 - ADDI 1  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
-0x02e4 - 03000000 - LDB  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
-0x02e8 - 06000018 - STF [SP+24]  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
-0x02ec - 05000004 - LDF [SP+4]  src=power_many.lab:64:17 | let k = base;
-0x02f0 - 0600001c - STF [SP+28]  src=power_many.lab:64:17 | let k = base;
-0x02f4 - 05000018 - LDF [SP+24]  src=power_many.lab:65:17 | if (negative)
-0x02f8 - 0c000318 - JZ 0x0318  src=power_many.lab:65:17 | if (negative)
-0x02fc - 01000000 - LDI 0  src=power_many.lab:65:33 | k = 0 - base;
-0x0300 - 06000020 - STF [SP+32]  src=power_many.lab:65:33 | k = 0 - base;
-0x0304 - 05000004 - LDF [SP+4]  src=power_many.lab:65:33 | k = 0 - base;
-0x0308 - 06000024 - STF [SP+36]  src=power_many.lab:65:33 | k = 0 - base;
-0x030c - 05000020 - LDF [SP+32]  src=power_many.lab:65:33 | k = 0 - base;
-0x0310 - 09000024 - SUBF [SP+36]  src=power_many.lab:65:33 | k = 0 - base;
-0x0314 - 0600001c - STF [SP+28]  src=power_many.lab:65:33 | k = 0 - base;
-0x0318 - 01000f0c - LDI 3852  src=power_many.lab:66:17 | store_word(factor, k);
-0x031c - 11000000 - SETAR  src=power_many.lab:66:17 | store_word(factor, k);
-0x0320 - 0500001c - LDF [SP+28]  src=power_many.lab:66:17 | store_word(factor, k);
-0x0324 - 13000000 - STWAR  src=power_many.lab:66:17 | store_word(factor, k);
-0x0328 - 01000f0c - LDI 3852  src=power_many.lab:67:17 | if (load_word(factor + 2))
-0x032c - 07000002 - ADDI 2  src=power_many.lab:67:17 | if (load_word(factor + 2))
-0x0330 - 02000000 - LDW  src=power_many.lab:67:17 | if (load_word(factor + 2))
-0x0334 - 0c000350 - JZ 0x0350  src=power_many.lab:67:17 | if (load_word(factor + 2))
-0x0338 - 01000efc - LDI 3836  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
-0x033c - 11000000 - SETAR  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
-0x0340 - 01000f1a - LDI 3866  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
-0x0344 - 02000000 - LDW  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
-0x0348 - 13000000 - STWAR  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
-0x034c - 0b0004f4 - JMP 0x04f4  src=power_many.lab:67:17 | if (load_word(factor + 2))
-0x0350 - 01000f00 - LDI 3840  src=power_many.lab:70:21 | store_word(magnitude, k);
-0x0354 - 11000000 - SETAR  src=power_many.lab:70:21 | store_word(magnitude, k);
-0x0358 - 0500001c - LDF [SP+28]  src=power_many.lab:70:21 | store_word(magnitude, k);
-0x035c - 13000000 - STWAR  src=power_many.lab:70:21 | store_word(magnitude, k);
-0x0360 - 05000008 - LDF [SP+8]  src=power_many.lab:71:21 | let left = exp - 1;
-0x0364 - 07ffffff - ADDI -1  src=power_many.lab:71:21 | let left = exp - 1;
-0x0368 - 06000028 - STF [SP+40]  src=power_many.lab:71:21 | let left = exp - 1;
-0x036c - 0500001c - LDF [SP+28]  src=power_many.lab:72:21 | if (k == 0)
-0x0370 - 07000000 - ADDI 0  src=power_many.lab:72:21 | if (k == 0)
-0x0374 - 0c000380 - JZ 0x0380  src=power_many.lab:72:21 | if (k == 0)
-0x0378 - 01000000 - LDI 0  src=power_many.lab:72:21 | if (k == 0)
-0x037c - 0b000384 - JMP 0x0384  src=power_many.lab:72:21 | if (k == 0)
-0x0380 - 01000001 - LDI 1  src=power_many.lab:72:21 | if (k == 0)
-0x0384 - 0c000390 - JZ 0x0390  src=power_many.lab:72:21 | if (k == 0)
-0x0388 - 01000000 - LDI 0  src=power_many.lab:72:35 | left = 0;
-0x038c - 06000028 - STF [SP+40]  src=power_many.lab:72:35 | left = 0;
-0x0390 - 0500001c - LDF [SP+28]  src=power_many.lab:73:21 | if (k == 1)
-0x0394 - 07ffffff - ADDI -1  src=power_many.lab:73:21 | if (k == 1)
-0x0398 - 0c0003a4 - JZ 0x03a4  src=power_many.lab:73:21 | if (k == 1)
-0x039c - 01000000 - LDI 0  src=power_many.lab:73:21 | if (k == 1)
-0x03a0 - 0b0003a8 - JMP 0x03a8  src=power_many.lab:73:21 | if (k == 1)
-0x03a4 - 01000001 - LDI 1  src=power_many.lab:73:21 | if (k == 1)
-0x03a8 - 0c0003b4 - JZ 0x03b4  src=power_many.lab:73:21 | if (k == 1)
-0x03ac - 01000000 - LDI 0  src=power_many.lab:73:35 | left = 0;
-0x03b0 - 06000028 - STF [SP+40]  src=power_many.lab:73:35 | left = 0;
-0x03b4 - 05000028 - LDF [SP+40]  src=power_many.lab:74:21 | while (left != 0)
-0x03b8 - 07000000 - ADDI 0  src=power_many.lab:74:21 | while (left != 0)
-0x03bc - 0c0003c8 - JZ 0x03c8  src=power_many.lab:74:21 | while (left != 0)
-0x03c0 - 01000001 - LDI 1  src=power_many.lab:74:21 | while (left != 0)
-0x03c4 - 0b0003cc - JMP 0x03cc  src=power_many.lab:74:21 | while (left != 0)
-0x03c8 - 01000000 - LDI 0  src=power_many.lab:74:21 | while (left != 0)
-0x03cc - 0c0003fc - JZ 0x03fc  src=power_many.lab:74:21 | while (left != 0)
-0x03d0 - 0500001c - LDF [SP+28]  src=power_many.lab:75:25 | multiply(k);
-0x03d4 - 0d000130 - CALL 0x0130  src=power_many.lab:75:25 | multiply(k);
-0x03d8 - 05000028 - LDF [SP+40]  src=power_many.lab:76:25 | left = left - 1;
-0x03dc - 07ffffff - ADDI -1  src=power_many.lab:76:25 | left = left - 1;
-0x03e0 - 06000028 - STF [SP+40]  src=power_many.lab:76:25 | left = left - 1;
-0x03e4 - 01000efc - LDI 3836  src=power_many.lab:77:25 | if (load_word(error))
-0x03e8 - 02000000 - LDW  src=power_many.lab:77:25 | if (load_word(error))
-0x03ec - 0c0003f8 - JZ 0x03f8  src=power_many.lab:77:25 | if (load_word(error))
-0x03f0 - 01000000 - LDI 0  src=power_many.lab:77:49 | left = 0;
-0x03f4 - 06000028 - STF [SP+40]  src=power_many.lab:77:49 | left = 0;
-0x03f8 - 0b0003b4 - JMP 0x03b4  src=power_many.lab:74:21 | while (left != 0)
-0x03fc - 01000f00 - LDI 3840  src=power_many.lab:79:21 | value = load_word(magnitude);
-0x0400 - 02000000 - LDW  src=power_many.lab:79:21 | value = load_word(magnitude);
-0x0404 - 06000010 - STF [SP+16]  src=power_many.lab:79:21 | value = load_word(magnitude);
-0x0408 - 05000018 - LDF [SP+24]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x040c - 0600002c - STF [SP+44]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x0410 - 05000008 - LDF [SP+8]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x0414 - 0a00002c - MULF [SP+44]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x0418 - 06000030 - STF [SP+48]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x041c - 01000f1e - LDI 3870  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x0420 - 02000000 - LDW  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x0424 - 0a000030 - MULF [SP+48]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x0428 - 06000034 - STF [SP+52]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
-0x042c - 01000f12 - LDI 3858  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x0430 - 11000000 - SETAR  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x0434 - 01000f00 - LDI 3840  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x0438 - 07000003 - ADDI 3  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x043c - 03000000 - LDB  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x0440 - 06000038 - STF [SP+56]  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x0444 - 01000002 - LDI 2  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x0448 - 0a000038 - MULF [SP+56]  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x044c - 13000000 - STWAR  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
-0x0450 - 01000f12 - LDI 3858  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
-0x0454 - 07000001 - ADDI 1  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
-0x0458 - 03000000 - LDB  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
-0x045c - 0c0004d0 - JZ 0x04d0  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
-0x0460 - 05000010 - LDF [SP+16]  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0464 - 0600003c - STF [SP+60]  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0468 - 01000f22 - LDI 3874  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x046c - 02000000 - LDW  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0470 - 0900003c - SUBF [SP+60]  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0474 - 0c000480 - JZ 0x0480  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0478 - 01000001 - LDI 1  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x047c - 0b000484 - JMP 0x0484  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0480 - 01000000 - LDI 0  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0484 - 0c0004a0 - JZ 0x04a0  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x0488 - 01000efc - LDI 3836  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
-0x048c - 11000000 - SETAR  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
-0x0490 - 01000f26 - LDI 3878  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
-0x0494 - 02000000 - LDW  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
-0x0498 - 13000000 - STWAR  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
-0x049c - 0b0004d0 - JMP 0x04d0  src=power_many.lab:84:25 | if (value != 0x80000000)
-0x04a0 - 05000034 - LDF [SP+52]  src=power_many.lab:87:29 | if (negative_result == 0)
-0x04a4 - 07000000 - ADDI 0  src=power_many.lab:87:29 | if (negative_result == 0)
-0x04a8 - 0c0004b4 - JZ 0x04b4  src=power_many.lab:87:29 | if (negative_result == 0)
-0x04ac - 01000000 - LDI 0  src=power_many.lab:87:29 | if (negative_result == 0)
-0x04b0 - 0b0004b8 - JMP 0x04b8  src=power_many.lab:87:29 | if (negative_result == 0)
-0x04b4 - 01000001 - LDI 1  src=power_many.lab:87:29 | if (negative_result == 0)
-0x04b8 - 0c0004d0 - JZ 0x04d0  src=power_many.lab:87:29 | if (negative_result == 0)
-0x04bc - 01000efc - LDI 3836  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
-0x04c0 - 11000000 - SETAR  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
-0x04c4 - 01000f2a - LDI 3882  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
-0x04c8 - 02000000 - LDW  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
-0x04cc - 13000000 - STWAR  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
-0x04d0 - 05000034 - LDF [SP+52]  src=power_many.lab:90:21 | if (negative_result)
-0x04d4 - 0c0004f4 - JZ 0x04f4  src=power_many.lab:90:21 | if (negative_result)
-0x04d8 - 01000000 - LDI 0  src=power_many.lab:90:44 | value = 0 - value;
-0x04dc - 06000040 - STF [SP+64]  src=power_many.lab:90:44 | value = 0 - value;
-0x04e0 - 05000010 - LDF [SP+16]  src=power_many.lab:90:44 | value = 0 - value;
-0x04e4 - 06000044 - STF [SP+68]  src=power_many.lab:90:44 | value = 0 - value;
-0x04e8 - 05000040 - LDF [SP+64]  src=power_many.lab:90:44 | value = 0 - value;
-0x04ec - 09000044 - SUBF [SP+68]  src=power_many.lab:90:44 | value = 0 - value;
-0x04f0 - 06000010 - STF [SP+16]  src=power_many.lab:90:44 | value = 0 - value;
-0x04f4 - 05000000 - LDF [SP+0]  src=power_many.lab:94:9 | store_word(pair, value);
-0x04f8 - 11000000 - SETAR  src=power_many.lab:94:9 | store_word(pair, value);
-0x04fc - 05000010 - LDF [SP+16]  src=power_many.lab:94:9 | store_word(pair, value);
-0x0500 - 13000000 - STWAR  src=power_many.lab:94:9 | store_word(pair, value);
-0x0504 - 0f000048 - ADJSP 72  src=power_many.lab:51:1 | fn power(pair)
-0x0508 - 0e000000 - RET  src=power_many.lab:51:1 | fn power(pair)
-0x050c - 0ffffff4 - ADJSP -12  src=power_many.lab:98:1 | fn print_word(address)
-0x0510 - 06000000 - STF [SP+0]  src=power_many.lab:98:1 | fn print_word(address)
-0x0514 - 01000000 - LDI 0  src=power_many.lab:99:5 | let i = 0;
-0x0518 - 06000004 - STF [SP+4]  src=power_many.lab:99:5 | let i = 0;
-0x051c - 05000004 - LDF [SP+4]  src=power_many.lab:100:5 | while (i != 4)
-0x0520 - 07fffffc - ADDI -4  src=power_many.lab:100:5 | while (i != 4)
-0x0524 - 0c000530 - JZ 0x0530  src=power_many.lab:100:5 | while (i != 4)
-0x0528 - 01000001 - LDI 1  src=power_many.lab:100:5 | while (i != 4)
-0x052c - 0b000534 - JMP 0x0534  src=power_many.lab:100:5 | while (i != 4)
-0x0530 - 01000000 - LDI 0  src=power_many.lab:100:5 | while (i != 4)
-0x0534 - 0c000560 - JZ 0x0560  src=power_many.lab:100:5 | while (i != 4)
-0x0538 - 05000000 - LDF [SP+0]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-0x053c - 06000008 - STF [SP+8]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-0x0540 - 05000004 - LDF [SP+4]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-0x0544 - 08000008 - ADDF [SP+8]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-0x0548 - 03000000 - LDB  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-0x054c - 0400fff4 - ST 0xfff4  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-0x0550 - 05000004 - LDF [SP+4]  src=power_many.lab:102:9 | i = i + 1;
-0x0554 - 07000001 - ADDI 1  src=power_many.lab:102:9 | i = i + 1;
-0x0558 - 06000004 - STF [SP+4]  src=power_many.lab:102:9 | i = i + 1;
-0x055c - 0b00051c - JMP 0x051c  src=power_many.lab:100:5 | while (i != 4)
-0x0560 - 0f00000c - ADJSP 12  src=power_many.lab:98:1 | fn print_word(address)
-0x0564 - 0e000000 - RET  src=power_many.lab:98:1 | fn print_word(address)
-0x0568 - 0100fff0 - LDI 65520  src=power_many.lab:14:1 | @input(byte)
-0x056c - 03000000 - LDB  src=power_many.lab:14:1 | @input(byte)
-0x0570 - 0fffffe0 - ADJSP -32  src=power_many.lab:14:1 | @input(byte)
-0x0574 - 06000000 - STF [SP+0]  src=power_many.lab:14:1 | @input(byte)
-0x0578 - 01000ef8 - LDI 3832  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x057c - 02000000 - LDW  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x0580 - 07000000 - ADDI 0  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x0584 - 0c000590 - JZ 0x0590  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x0588 - 01000000 - LDI 0  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x058c - 0b000594 - JMP 0x0594  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x0590 - 01000001 - LDI 1  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x0594 - 0c0006ec - JZ 0x06ec  src=power_many.lab:15:5 | if (load_word(ready) == 0)
-0x0598 - 01000ef0 - LDI 3824  src=power_many.lab:16:9 | let n = load_word(received);
-0x059c - 02000000 - LDW  src=power_many.lab:16:9 | let n = load_word(received);
-0x05a0 - 06000004 - STF [SP+4]  src=power_many.lab:16:9 | let n = load_word(received);
-0x05a4 - 010006f4 - LDI 1780  src=power_many.lab:17:9 | store_byte(request + n, byte);
-0x05a8 - 06000008 - STF [SP+8]  src=power_many.lab:17:9 | store_byte(request + n, byte);
-0x05ac - 05000004 - LDF [SP+4]  src=power_many.lab:17:9 | store_byte(request + n, byte);
-0x05b0 - 08000008 - ADDF [SP+8]  src=power_many.lab:17:9 | store_byte(request + n, byte);
-0x05b4 - 11000000 - SETAR  src=power_many.lab:17:9 | store_byte(request + n, byte);
-0x05b8 - 05000000 - LDF [SP+0]  src=power_many.lab:17:9 | store_byte(request + n, byte);
-0x05bc - 12000000 - STBAR  src=power_many.lab:17:9 | store_byte(request + n, byte);
-0x05c0 - 05000004 - LDF [SP+4]  src=power_many.lab:18:9 | n = n + 1;
-0x05c4 - 07000001 - ADDI 1  src=power_many.lab:18:9 | n = n + 1;
-0x05c8 - 06000004 - STF [SP+4]  src=power_many.lab:18:9 | n = n + 1;
-0x05cc - 01000ef0 - LDI 3824  src=power_many.lab:19:9 | store_word(received, n);
-0x05d0 - 11000000 - SETAR  src=power_many.lab:19:9 | store_word(received, n);
-0x05d4 - 05000004 - LDF [SP+4]  src=power_many.lab:19:9 | store_word(received, n);
-0x05d8 - 13000000 - STWAR  src=power_many.lab:19:9 | store_word(received, n);
-0x05dc - 05000004 - LDF [SP+4]  src=power_many.lab:20:9 | if (n == 4)
-0x05e0 - 07fffffc - ADDI -4  src=power_many.lab:20:9 | if (n == 4)
-0x05e4 - 0c0005f0 - JZ 0x05f0  src=power_many.lab:20:9 | if (n == 4)
-0x05e8 - 01000000 - LDI 0  src=power_many.lab:20:9 | if (n == 4)
-0x05ec - 0b0005f4 - JMP 0x05f4  src=power_many.lab:20:9 | if (n == 4)
-0x05f0 - 01000001 - LDI 1  src=power_many.lab:20:9 | if (n == 4)
-0x05f4 - 0c0006b4 - JZ 0x06b4  src=power_many.lab:20:9 | if (n == 4)
-0x05f8 - 010006f4 - LDI 1780  src=power_many.lab:21:13 | let count = load_word(request);
-0x05fc - 02000000 - LDW  src=power_many.lab:21:13 | let count = load_word(request);
-0x0600 - 0600000c - STF [SP+12]  src=power_many.lab:21:13 | let count = load_word(request);
-0x0604 - 0500000c - LDF [SP+12]  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0608 - 06000010 - STF [SP+16]  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x060c - 010006f4 - LDI 1780  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0610 - 03000000 - LDB  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0614 - 09000010 - SUBF [SP+16]  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0618 - 0c000624 - JZ 0x0624  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x061c - 01000001 - LDI 1  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0620 - 0b000628 - JMP 0x0628  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0624 - 01000000 - LDI 0  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0628 - 0c000640 - JZ 0x0640  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x062c - 01000efc - LDI 3836  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
-0x0630 - 11000000 - SETAR  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
-0x0634 - 01ffffff - LDI -1  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
-0x0638 - 13000000 - STWAR  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
-0x063c - 0b00066c - JMP 0x066c  src=power_many.lab:22:13 | if (count != load_byte(request))
-0x0640 - 0500000c - LDF [SP+12]  src=power_many.lab:25:17 | if (count == 0)
-0x0644 - 07000000 - ADDI 0  src=power_many.lab:25:17 | if (count == 0)
-0x0648 - 0c000654 - JZ 0x0654  src=power_many.lab:25:17 | if (count == 0)
-0x064c - 01000000 - LDI 0  src=power_many.lab:25:17 | if (count == 0)
-0x0650 - 0b000658 - JMP 0x0658  src=power_many.lab:25:17 | if (count == 0)
-0x0654 - 01000001 - LDI 1  src=power_many.lab:25:17 | if (count == 0)
-0x0658 - 0c00066c - JZ 0x066c  src=power_many.lab:25:17 | if (count == 0)
-0x065c - 01000efc - LDI 3836  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
-0x0660 - 11000000 - SETAR  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
-0x0664 - 01ffffff - LDI -1  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
-0x0668 - 13000000 - STWAR  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
-0x066c - 01000efc - LDI 3836  src=power_many.lab:27:13 | if (load_word(error))
-0x0670 - 02000000 - LDW  src=power_many.lab:27:13 | if (load_word(error))
-0x0674 - 0c00068c - JZ 0x068c  src=power_many.lab:27:13 | if (load_word(error))
-0x0678 - 01000ef4 - LDI 3828  src=power_many.lab:28:17 | store_word(target, 4);
-0x067c - 11000000 - SETAR  src=power_many.lab:28:17 | store_word(target, 4);
-0x0680 - 01000004 - LDI 4  src=power_many.lab:28:17 | store_word(target, 4);
-0x0684 - 13000000 - STWAR  src=power_many.lab:28:17 | store_word(target, 4);
-0x0688 - 0b0006b4 - JMP 0x06b4  src=power_many.lab:27:13 | if (load_word(error))
-0x068c - 01000ef4 - LDI 3828  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x0690 - 11000000 - SETAR  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x0694 - 01000004 - LDI 4  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x0698 - 06000014 - STF [SP+20]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x069c - 01000008 - LDI 8  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x06a0 - 06000018 - STF [SP+24]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x06a4 - 0500000c - LDF [SP+12]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x06a8 - 0a000018 - MULF [SP+24]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x06ac - 08000014 - ADDF [SP+20]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x06b0 - 13000000 - STWAR  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
-0x06b4 - 05000004 - LDF [SP+4]  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06b8 - 0600001c - STF [SP+28]  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06bc - 01000ef4 - LDI 3828  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06c0 - 02000000 - LDW  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06c4 - 0900001c - SUBF [SP+28]  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06c8 - 0c0006d4 - JZ 0x06d4  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06cc - 01000000 - LDI 0  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06d0 - 0b0006d8 - JMP 0x06d8  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06d4 - 01000001 - LDI 1  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06d8 - 0c0006ec - JZ 0x06ec  src=power_many.lab:33:9 | if (n == load_word(target))
-0x06dc - 01000ef8 - LDI 3832  src=power_many.lab:33:39 | store_word(ready, 1);
-0x06e0 - 11000000 - SETAR  src=power_many.lab:33:39 | store_word(ready, 1);
-0x06e4 - 01000001 - LDI 1  src=power_many.lab:33:39 | store_word(ready, 1);
-0x06e8 - 13000000 - STWAR  src=power_many.lab:33:39 | store_word(ready, 1);
-0x06ec - 0f000020 - ADJSP 32  src=power_many.lab:14:1 | @input(byte)
-0x06f0 - 10000000 - IRET  src=power_many.lab:14:1 | @input(byte)
-0x06f4 - 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
-0x0ef0 - 00000000 - data (bytes in memory order)
-0x0ef4 - 00000000 - data (bytes in memory order)
-0x0ef8 - 00000000 - data (bytes in memory order)
-0x0efc - 00000000 - data (bytes in memory order)
-0x0f00 - 000000000000 - data (bytes in memory order)
-0x0f06 - 000000000000 - data (bytes in memory order)
-0x0f0c - 000000000000 - data (bytes in memory order)
-0x0f12 - 00000000 - data (bytes in memory order)
-0x0f16 - cccccccc - data (bytes in memory order)
-0x0f1a - cccccccc - data (bytes in memory order)
-0x0f1e - 00000080 - data (bytes in memory order)
-0x0f22 - 00000080 - data (bytes in memory order)
-0x0f26 - cccccccc - data (bytes in memory order)
-0x0f2a - cccccccc - data (bytes in memory order)
+0x009c - 06000014 - STF [SP+20]  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
+0x00a0 - 0ffffffc - ADJSP -4  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
+0x00a4 - 05000018 - LDF [SP+24]  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
+0x00a8 - 06000000 - STF [SP+0]  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
+0x00ac - 0d000258 - CALL 0x0258  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
+0x00b0 - 0f000004 - ADJSP 4  src=power_many.lab:113:9 | power(request + 4 + 8 * i);
+0x00b4 - 05000004 - LDF [SP+4]  src=power_many.lab:114:9 | i = i + 1;
+0x00b8 - 07000001 - ADDI 1  src=power_many.lab:114:9 | i = i + 1;
+0x00bc - 06000004 - STF [SP+4]  src=power_many.lab:114:9 | i = i + 1;
+0x00c0 - 0b000040 - JMP 0x0040  src=power_many.lab:109:1 | while (i != count)
+0x00c4 - 01000f58 - LDI 3928  src=power_many.lab:117:1 | if (load_word(error))
+0x00c8 - 02000000 - LDW  src=power_many.lab:117:1 | if (load_word(error))
+0x00cc - 0c0000f0 - JZ 0x00f0  src=power_many.lab:117:1 | if (load_word(error))
+0x00d0 - 01000f58 - LDI 3928  src=power_many.lab:118:5 | print_word(error);
+0x00d4 - 06000018 - STF [SP+24]  src=power_many.lab:118:5 | print_word(error);
+0x00d8 - 0ffffffc - ADJSP -4  src=power_many.lab:118:5 | print_word(error);
+0x00dc - 0500001c - LDF [SP+28]  src=power_many.lab:118:5 | print_word(error);
+0x00e0 - 06000000 - STF [SP+0]  src=power_many.lab:118:5 | print_word(error);
+0x00e4 - 0d000564 - CALL 0x0564  src=power_many.lab:118:5 | print_word(error);
+0x00e8 - 0f000004 - ADJSP 4  src=power_many.lab:118:5 | print_word(error);
+0x00ec - 0b000164 - JMP 0x0164  src=power_many.lab:117:1 | if (load_word(error))
+0x00f0 - 01000000 - LDI 0  src=power_many.lab:120:5 | i = 0;
+0x00f4 - 06000004 - STF [SP+4]  src=power_many.lab:120:5 | i = 0;
+0x00f8 - 05000004 - LDF [SP+4]  src=power_many.lab:121:5 | while (i != count)
+0x00fc - 0600001c - STF [SP+28]  src=power_many.lab:121:5 | while (i != count)
+0x0100 - 05000000 - LDF [SP+0]  src=power_many.lab:121:5 | while (i != count)
+0x0104 - 0900001c - SUBF [SP+28]  src=power_many.lab:121:5 | while (i != count)
+0x0108 - 0c000114 - JZ 0x0114  src=power_many.lab:121:5 | while (i != count)
+0x010c - 01000001 - LDI 1  src=power_many.lab:121:5 | while (i != count)
+0x0110 - 0b000118 - JMP 0x0118  src=power_many.lab:121:5 | while (i != count)
+0x0114 - 01000000 - LDI 0  src=power_many.lab:121:5 | while (i != count)
+0x0118 - 0c000164 - JZ 0x0164  src=power_many.lab:121:5 | while (i != count)
+0x011c - 01000750 - LDI 1872  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0120 - 07000004 - ADDI 4  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0124 - 06000020 - STF [SP+32]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0128 - 01000008 - LDI 8  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x012c - 06000024 - STF [SP+36]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0130 - 05000004 - LDF [SP+4]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0134 - 0a000024 - MULF [SP+36]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0138 - 08000020 - ADDF [SP+32]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x013c - 06000028 - STF [SP+40]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0140 - 0ffffffc - ADJSP -4  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0144 - 0500002c - LDF [SP+44]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0148 - 06000000 - STF [SP+0]  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x014c - 0d000564 - CALL 0x0564  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0150 - 0f000004 - ADJSP 4  src=power_many.lab:122:9 | print_word(request + 4 + 8 * i);
+0x0154 - 05000004 - LDF [SP+4]  src=power_many.lab:123:9 | i = i + 1;
+0x0158 - 07000001 - ADDI 1  src=power_many.lab:123:9 | i = i + 1;
+0x015c - 06000004 - STF [SP+4]  src=power_many.lab:123:9 | i = i + 1;
+0x0160 - 0b0000f8 - JMP 0x00f8  src=power_many.lab:121:5 | while (i != count)
+0x0164 - 0f00002c - ADJSP 44  src=<generated> | main epilogue
+0x0168 - 00000000 - HALT  src=<generated> | main epilogue
+0x016c - 0fffffd0 - ADJSP -48  src=power_many.lab:38:1 | fn multiply(k)
+0x0170 - 05000034 - LDF [SP+52]  src=power_many.lab:38:1 | fn multiply(k)
+0x0174 - 06000000 - STF [SP+0]  src=power_many.lab:38:1 | fn multiply(k)
+0x0178 - 01000f5c - LDI 3932  src=power_many.lab:39:5 | let value = load_word(magnitude);
+0x017c - 02000000 - LDW  src=power_many.lab:39:5 | let value = load_word(magnitude);
+0x0180 - 06000004 - STF [SP+4]  src=power_many.lab:39:5 | let value = load_word(magnitude);
+0x0184 - 01000f5c - LDI 3932  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
+0x0188 - 07000002 - ADDI 2  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
+0x018c - 02000000 - LDW  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
+0x0190 - 06000008 - STF [SP+8]  src=power_many.lab:40:5 | let hi = load_word(magnitude + 2);
+0x0194 - 05000004 - LDF [SP+4]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x0198 - 0600000c - STF [SP+12]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x019c - 05000008 - LDF [SP+8]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01a0 - 06000010 - STF [SP+16]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01a4 - 01010000 - LDI 65536  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01a8 - 0a000010 - MULF [SP+16]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01ac - 06000014 - STF [SP+20]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01b0 - 0500000c - LDF [SP+12]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01b4 - 09000014 - SUBF [SP+20]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01b8 - 06000018 - STF [SP+24]  src=power_many.lab:41:5 | let lo = value - hi * 65536;
+0x01bc - 01000f62 - LDI 3938  src=power_many.lab:42:5 | store_word(partial, lo * k);
+0x01c0 - 11000000 - SETAR  src=power_many.lab:42:5 | store_word(partial, lo * k);
+0x01c4 - 05000018 - LDF [SP+24]  src=power_many.lab:42:5 | store_word(partial, lo * k);
+0x01c8 - 0600001c - STF [SP+28]  src=power_many.lab:42:5 | store_word(partial, lo * k);
+0x01cc - 05000000 - LDF [SP+0]  src=power_many.lab:42:5 | store_word(partial, lo * k);
+0x01d0 - 0a00001c - MULF [SP+28]  src=power_many.lab:42:5 | store_word(partial, lo * k);
+0x01d4 - 13000000 - STWAR  src=power_many.lab:42:5 | store_word(partial, lo * k);
+0x01d8 - 05000008 - LDF [SP+8]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01dc - 06000020 - STF [SP+32]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01e0 - 05000000 - LDF [SP+0]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01e4 - 0a000020 - MULF [SP+32]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01e8 - 06000024 - STF [SP+36]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01ec - 01000f62 - LDI 3938  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01f0 - 07000002 - ADDI 2  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01f4 - 02000000 - LDW  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01f8 - 08000024 - ADDF [SP+36]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x01fc - 06000028 - STF [SP+40]  src=power_many.lab:43:5 | let upper = hi * k + load_word(partial + 2);
+0x0200 - 01000f62 - LDI 3938  src=power_many.lab:44:5 | store_word(partial, upper);
+0x0204 - 11000000 - SETAR  src=power_many.lab:44:5 | store_word(partial, upper);
+0x0208 - 05000028 - LDF [SP+40]  src=power_many.lab:44:5 | store_word(partial, upper);
+0x020c - 13000000 - STWAR  src=power_many.lab:44:5 | store_word(partial, upper);
+0x0210 - 01000f62 - LDI 3938  src=power_many.lab:45:5 | if (load_word(partial + 2))
+0x0214 - 07000002 - ADDI 2  src=power_many.lab:45:5 | if (load_word(partial + 2))
+0x0218 - 02000000 - LDW  src=power_many.lab:45:5 | if (load_word(partial + 2))
+0x021c - 0c000234 - JZ 0x0234  src=power_many.lab:45:5 | if (load_word(partial + 2))
+0x0220 - 01000f58 - LDI 3928  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
+0x0224 - 11000000 - SETAR  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
+0x0228 - 01000f72 - LDI 3954  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
+0x022c - 02000000 - LDW  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
+0x0230 - 13000000 - STWAR  src=power_many.lab:46:9 | store_word(error, 0xcccccccc);
+0x0234 - 01000f5c - LDI 3932  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+0x0238 - 11000000 - SETAR  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+0x023c - 05000004 - LDF [SP+4]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+0x0240 - 0600002c - STF [SP+44]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+0x0244 - 05000000 - LDF [SP+0]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+0x0248 - 0a00002c - MULF [SP+44]  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+0x024c - 13000000 - STWAR  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+0x0250 - 0f000030 - ADJSP 48  src=power_many.lab:38:1 | fn multiply(k)
+0x0254 - 0e000000 - RET  src=power_many.lab:38:1 | fn multiply(k)
+0x0258 - 0fffffb4 - ADJSP -76  src=power_many.lab:51:1 | fn power(pair)
+0x025c - 05000050 - LDF [SP+80]  src=power_many.lab:51:1 | fn power(pair)
+0x0260 - 06000000 - STF [SP+0]  src=power_many.lab:51:1 | fn power(pair)
+0x0264 - 05000000 - LDF [SP+0]  src=power_many.lab:52:5 | let base = load_word(pair);
+0x0268 - 02000000 - LDW  src=power_many.lab:52:5 | let base = load_word(pair);
+0x026c - 06000004 - STF [SP+4]  src=power_many.lab:52:5 | let base = load_word(pair);
+0x0270 - 05000000 - LDF [SP+0]  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
+0x0274 - 07000004 - ADDI 4  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
+0x0278 - 02000000 - LDW  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
+0x027c - 06000008 - STF [SP+8]  src=power_many.lab:53:5 | let exp = load_word(pair + 4);
+0x0280 - 01000f6e - LDI 3950  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x0284 - 11000000 - SETAR  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x0288 - 05000000 - LDF [SP+0]  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x028c - 07000007 - ADDI 7  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x0290 - 03000000 - LDB  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x0294 - 0600000c - STF [SP+12]  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x0298 - 01000002 - LDI 2  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x029c - 0a00000c - MULF [SP+12]  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x02a0 - 13000000 - STWAR  src=power_many.lab:54:5 | store_word(sign_bits, load_byte(pair + 7) * 2);
+0x02a4 - 01000f6e - LDI 3950  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
+0x02a8 - 07000001 - ADDI 1  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
+0x02ac - 03000000 - LDB  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
+0x02b0 - 0c0002c8 - JZ 0x02c8  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
+0x02b4 - 01000f58 - LDI 3928  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
+0x02b8 - 11000000 - SETAR  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
+0x02bc - 01ffffff - LDI -1  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
+0x02c0 - 13000000 - STWAR  src=power_many.lab:56:9 | store_word(error, 0xffffffff);
+0x02c4 - 0b00055c - JMP 0x055c  src=power_many.lab:55:5 | if (load_byte(sign_bits + 1))
+0x02c8 - 01000001 - LDI 1  src=power_many.lab:58:9 | let value = 1;
+0x02cc - 06000010 - STF [SP+16]  src=power_many.lab:58:9 | let value = 1;
+0x02d0 - 05000008 - LDF [SP+8]  src=power_many.lab:59:9 | if (exp)
+0x02d4 - 0c00054c - JZ 0x054c  src=power_many.lab:59:9 | if (exp)
+0x02d8 - 05000004 - LDF [SP+4]  src=power_many.lab:60:13 | value = base;
+0x02dc - 06000010 - STF [SP+16]  src=power_many.lab:60:13 | value = base;
+0x02e0 - 05000008 - LDF [SP+8]  src=power_many.lab:61:13 | if (exp != 1)
+0x02e4 - 07ffffff - ADDI -1  src=power_many.lab:61:13 | if (exp != 1)
+0x02e8 - 0c0002f4 - JZ 0x02f4  src=power_many.lab:61:13 | if (exp != 1)
+0x02ec - 01000001 - LDI 1  src=power_many.lab:61:13 | if (exp != 1)
+0x02f0 - 0b0002f8 - JMP 0x02f8  src=power_many.lab:61:13 | if (exp != 1)
+0x02f4 - 01000000 - LDI 0  src=power_many.lab:61:13 | if (exp != 1)
+0x02f8 - 0c00054c - JZ 0x054c  src=power_many.lab:61:13 | if (exp != 1)
+0x02fc - 01000f6e - LDI 3950  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x0300 - 11000000 - SETAR  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x0304 - 05000000 - LDF [SP+0]  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x0308 - 07000003 - ADDI 3  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x030c - 03000000 - LDB  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x0310 - 06000014 - STF [SP+20]  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x0314 - 01000002 - LDI 2  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x0318 - 0a000014 - MULF [SP+20]  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x031c - 13000000 - STWAR  src=power_many.lab:62:17 | store_word(sign_bits, load_byte(pair + 3) * 2);
+0x0320 - 01000f6e - LDI 3950  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
+0x0324 - 07000001 - ADDI 1  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
+0x0328 - 03000000 - LDB  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
+0x032c - 06000018 - STF [SP+24]  src=power_many.lab:63:17 | let negative = load_byte(sign_bits + 1);
+0x0330 - 05000004 - LDF [SP+4]  src=power_many.lab:64:17 | let k = base;
+0x0334 - 0600001c - STF [SP+28]  src=power_many.lab:64:17 | let k = base;
+0x0338 - 05000018 - LDF [SP+24]  src=power_many.lab:65:17 | if (negative)
+0x033c - 0c00035c - JZ 0x035c  src=power_many.lab:65:17 | if (negative)
+0x0340 - 01000000 - LDI 0  src=power_many.lab:65:33 | k = 0 - base;
+0x0344 - 06000020 - STF [SP+32]  src=power_many.lab:65:33 | k = 0 - base;
+0x0348 - 05000004 - LDF [SP+4]  src=power_many.lab:65:33 | k = 0 - base;
+0x034c - 06000024 - STF [SP+36]  src=power_many.lab:65:33 | k = 0 - base;
+0x0350 - 05000020 - LDF [SP+32]  src=power_many.lab:65:33 | k = 0 - base;
+0x0354 - 09000024 - SUBF [SP+36]  src=power_many.lab:65:33 | k = 0 - base;
+0x0358 - 0600001c - STF [SP+28]  src=power_many.lab:65:33 | k = 0 - base;
+0x035c - 01000f68 - LDI 3944  src=power_many.lab:66:17 | store_word(factor, k);
+0x0360 - 11000000 - SETAR  src=power_many.lab:66:17 | store_word(factor, k);
+0x0364 - 0500001c - LDF [SP+28]  src=power_many.lab:66:17 | store_word(factor, k);
+0x0368 - 13000000 - STWAR  src=power_many.lab:66:17 | store_word(factor, k);
+0x036c - 01000f68 - LDI 3944  src=power_many.lab:67:17 | if (load_word(factor + 2))
+0x0370 - 07000002 - ADDI 2  src=power_many.lab:67:17 | if (load_word(factor + 2))
+0x0374 - 02000000 - LDW  src=power_many.lab:67:17 | if (load_word(factor + 2))
+0x0378 - 0c000394 - JZ 0x0394  src=power_many.lab:67:17 | if (load_word(factor + 2))
+0x037c - 01000f58 - LDI 3928  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
+0x0380 - 11000000 - SETAR  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
+0x0384 - 01000f76 - LDI 3958  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
+0x0388 - 02000000 - LDW  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
+0x038c - 13000000 - STWAR  src=power_many.lab:68:21 | store_word(error, 0xcccccccc);
+0x0390 - 0b00054c - JMP 0x054c  src=power_many.lab:67:17 | if (load_word(factor + 2))
+0x0394 - 01000f5c - LDI 3932  src=power_many.lab:70:21 | store_word(magnitude, k);
+0x0398 - 11000000 - SETAR  src=power_many.lab:70:21 | store_word(magnitude, k);
+0x039c - 0500001c - LDF [SP+28]  src=power_many.lab:70:21 | store_word(magnitude, k);
+0x03a0 - 13000000 - STWAR  src=power_many.lab:70:21 | store_word(magnitude, k);
+0x03a4 - 05000008 - LDF [SP+8]  src=power_many.lab:71:21 | let left = exp - 1;
+0x03a8 - 07ffffff - ADDI -1  src=power_many.lab:71:21 | let left = exp - 1;
+0x03ac - 06000028 - STF [SP+40]  src=power_many.lab:71:21 | let left = exp - 1;
+0x03b0 - 0500001c - LDF [SP+28]  src=power_many.lab:72:21 | if (k == 0)
+0x03b4 - 07000000 - ADDI 0  src=power_many.lab:72:21 | if (k == 0)
+0x03b8 - 0c0003c4 - JZ 0x03c4  src=power_many.lab:72:21 | if (k == 0)
+0x03bc - 01000000 - LDI 0  src=power_many.lab:72:21 | if (k == 0)
+0x03c0 - 0b0003c8 - JMP 0x03c8  src=power_many.lab:72:21 | if (k == 0)
+0x03c4 - 01000001 - LDI 1  src=power_many.lab:72:21 | if (k == 0)
+0x03c8 - 0c0003d4 - JZ 0x03d4  src=power_many.lab:72:21 | if (k == 0)
+0x03cc - 01000000 - LDI 0  src=power_many.lab:72:35 | left = 0;
+0x03d0 - 06000028 - STF [SP+40]  src=power_many.lab:72:35 | left = 0;
+0x03d4 - 0500001c - LDF [SP+28]  src=power_many.lab:73:21 | if (k == 1)
+0x03d8 - 07ffffff - ADDI -1  src=power_many.lab:73:21 | if (k == 1)
+0x03dc - 0c0003e8 - JZ 0x03e8  src=power_many.lab:73:21 | if (k == 1)
+0x03e0 - 01000000 - LDI 0  src=power_many.lab:73:21 | if (k == 1)
+0x03e4 - 0b0003ec - JMP 0x03ec  src=power_many.lab:73:21 | if (k == 1)
+0x03e8 - 01000001 - LDI 1  src=power_many.lab:73:21 | if (k == 1)
+0x03ec - 0c0003f8 - JZ 0x03f8  src=power_many.lab:73:21 | if (k == 1)
+0x03f0 - 01000000 - LDI 0  src=power_many.lab:73:35 | left = 0;
+0x03f4 - 06000028 - STF [SP+40]  src=power_many.lab:73:35 | left = 0;
+0x03f8 - 05000028 - LDF [SP+40]  src=power_many.lab:74:21 | while (left != 0)
+0x03fc - 07000000 - ADDI 0  src=power_many.lab:74:21 | while (left != 0)
+0x0400 - 0c00040c - JZ 0x040c  src=power_many.lab:74:21 | while (left != 0)
+0x0404 - 01000001 - LDI 1  src=power_many.lab:74:21 | while (left != 0)
+0x0408 - 0b000410 - JMP 0x0410  src=power_many.lab:74:21 | while (left != 0)
+0x040c - 01000000 - LDI 0  src=power_many.lab:74:21 | while (left != 0)
+0x0410 - 0c000454 - JZ 0x0454  src=power_many.lab:74:21 | while (left != 0)
+0x0414 - 0500001c - LDF [SP+28]  src=power_many.lab:75:25 | multiply(k);
+0x0418 - 0600002c - STF [SP+44]  src=power_many.lab:75:25 | multiply(k);
+0x041c - 0ffffffc - ADJSP -4  src=power_many.lab:75:25 | multiply(k);
+0x0420 - 05000030 - LDF [SP+48]  src=power_many.lab:75:25 | multiply(k);
+0x0424 - 06000000 - STF [SP+0]  src=power_many.lab:75:25 | multiply(k);
+0x0428 - 0d00016c - CALL 0x016c  src=power_many.lab:75:25 | multiply(k);
+0x042c - 0f000004 - ADJSP 4  src=power_many.lab:75:25 | multiply(k);
+0x0430 - 05000028 - LDF [SP+40]  src=power_many.lab:76:25 | left = left - 1;
+0x0434 - 07ffffff - ADDI -1  src=power_many.lab:76:25 | left = left - 1;
+0x0438 - 06000028 - STF [SP+40]  src=power_many.lab:76:25 | left = left - 1;
+0x043c - 01000f58 - LDI 3928  src=power_many.lab:77:25 | if (load_word(error))
+0x0440 - 02000000 - LDW  src=power_many.lab:77:25 | if (load_word(error))
+0x0444 - 0c000450 - JZ 0x0450  src=power_many.lab:77:25 | if (load_word(error))
+0x0448 - 01000000 - LDI 0  src=power_many.lab:77:49 | left = 0;
+0x044c - 06000028 - STF [SP+40]  src=power_many.lab:77:49 | left = 0;
+0x0450 - 0b0003f8 - JMP 0x03f8  src=power_many.lab:74:21 | while (left != 0)
+0x0454 - 01000f5c - LDI 3932  src=power_many.lab:79:21 | value = load_word(magnitude);
+0x0458 - 02000000 - LDW  src=power_many.lab:79:21 | value = load_word(magnitude);
+0x045c - 06000010 - STF [SP+16]  src=power_many.lab:79:21 | value = load_word(magnitude);
+0x0460 - 05000018 - LDF [SP+24]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x0464 - 06000030 - STF [SP+48]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x0468 - 05000008 - LDF [SP+8]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x046c - 0a000030 - MULF [SP+48]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x0470 - 06000034 - STF [SP+52]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x0474 - 01000f7a - LDI 3962  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x0478 - 02000000 - LDW  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x047c - 0a000034 - MULF [SP+52]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x0480 - 06000038 - STF [SP+56]  src=power_many.lab:81:21 | let negative_result = negative * exp * 0x80000000;
+0x0484 - 01000f6e - LDI 3950  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x0488 - 11000000 - SETAR  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x048c - 01000f5c - LDI 3932  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x0490 - 07000003 - ADDI 3  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x0494 - 03000000 - LDB  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x0498 - 0600003c - STF [SP+60]  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x049c - 01000002 - LDI 2  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x04a0 - 0a00003c - MULF [SP+60]  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x04a4 - 13000000 - STWAR  src=power_many.lab:82:21 | store_word(sign_bits, load_byte(magnitude + 3) * 2);
+0x04a8 - 01000f6e - LDI 3950  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
+0x04ac - 07000001 - ADDI 1  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
+0x04b0 - 03000000 - LDB  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
+0x04b4 - 0c000528 - JZ 0x0528  src=power_many.lab:83:21 | if (load_byte(sign_bits + 1))
+0x04b8 - 05000010 - LDF [SP+16]  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04bc - 06000040 - STF [SP+64]  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04c0 - 01000f7e - LDI 3966  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04c4 - 02000000 - LDW  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04c8 - 09000040 - SUBF [SP+64]  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04cc - 0c0004d8 - JZ 0x04d8  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04d0 - 01000001 - LDI 1  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04d4 - 0b0004dc - JMP 0x04dc  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04d8 - 01000000 - LDI 0  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04dc - 0c0004f8 - JZ 0x04f8  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04e0 - 01000f58 - LDI 3928  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
+0x04e4 - 11000000 - SETAR  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
+0x04e8 - 01000f82 - LDI 3970  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
+0x04ec - 02000000 - LDW  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
+0x04f0 - 13000000 - STWAR  src=power_many.lab:85:29 | store_word(error, 0xcccccccc);
+0x04f4 - 0b000528 - JMP 0x0528  src=power_many.lab:84:25 | if (value != 0x80000000)
+0x04f8 - 05000038 - LDF [SP+56]  src=power_many.lab:87:29 | if (negative_result == 0)
+0x04fc - 07000000 - ADDI 0  src=power_many.lab:87:29 | if (negative_result == 0)
+0x0500 - 0c00050c - JZ 0x050c  src=power_many.lab:87:29 | if (negative_result == 0)
+0x0504 - 01000000 - LDI 0  src=power_many.lab:87:29 | if (negative_result == 0)
+0x0508 - 0b000510 - JMP 0x0510  src=power_many.lab:87:29 | if (negative_result == 0)
+0x050c - 01000001 - LDI 1  src=power_many.lab:87:29 | if (negative_result == 0)
+0x0510 - 0c000528 - JZ 0x0528  src=power_many.lab:87:29 | if (negative_result == 0)
+0x0514 - 01000f58 - LDI 3928  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
+0x0518 - 11000000 - SETAR  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
+0x051c - 01000f86 - LDI 3974  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
+0x0520 - 02000000 - LDW  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
+0x0524 - 13000000 - STWAR  src=power_many.lab:87:57 | store_word(error, 0xcccccccc);
+0x0528 - 05000038 - LDF [SP+56]  src=power_many.lab:90:21 | if (negative_result)
+0x052c - 0c00054c - JZ 0x054c  src=power_many.lab:90:21 | if (negative_result)
+0x0530 - 01000000 - LDI 0  src=power_many.lab:90:44 | value = 0 - value;
+0x0534 - 06000044 - STF [SP+68]  src=power_many.lab:90:44 | value = 0 - value;
+0x0538 - 05000010 - LDF [SP+16]  src=power_many.lab:90:44 | value = 0 - value;
+0x053c - 06000048 - STF [SP+72]  src=power_many.lab:90:44 | value = 0 - value;
+0x0540 - 05000044 - LDF [SP+68]  src=power_many.lab:90:44 | value = 0 - value;
+0x0544 - 09000048 - SUBF [SP+72]  src=power_many.lab:90:44 | value = 0 - value;
+0x0548 - 06000010 - STF [SP+16]  src=power_many.lab:90:44 | value = 0 - value;
+0x054c - 05000000 - LDF [SP+0]  src=power_many.lab:94:9 | store_word(pair, value);
+0x0550 - 11000000 - SETAR  src=power_many.lab:94:9 | store_word(pair, value);
+0x0554 - 05000010 - LDF [SP+16]  src=power_many.lab:94:9 | store_word(pair, value);
+0x0558 - 13000000 - STWAR  src=power_many.lab:94:9 | store_word(pair, value);
+0x055c - 0f00004c - ADJSP 76  src=power_many.lab:51:1 | fn power(pair)
+0x0560 - 0e000000 - RET  src=power_many.lab:51:1 | fn power(pair)
+0x0564 - 0ffffff4 - ADJSP -12  src=power_many.lab:98:1 | fn print_word(address)
+0x0568 - 05000010 - LDF [SP+16]  src=power_many.lab:98:1 | fn print_word(address)
+0x056c - 06000000 - STF [SP+0]  src=power_many.lab:98:1 | fn print_word(address)
+0x0570 - 01000000 - LDI 0  src=power_many.lab:99:5 | let i = 0;
+0x0574 - 06000004 - STF [SP+4]  src=power_many.lab:99:5 | let i = 0;
+0x0578 - 05000004 - LDF [SP+4]  src=power_many.lab:100:5 | while (i != 4)
+0x057c - 07fffffc - ADDI -4  src=power_many.lab:100:5 | while (i != 4)
+0x0580 - 0c00058c - JZ 0x058c  src=power_many.lab:100:5 | while (i != 4)
+0x0584 - 01000001 - LDI 1  src=power_many.lab:100:5 | while (i != 4)
+0x0588 - 0b000590 - JMP 0x0590  src=power_many.lab:100:5 | while (i != 4)
+0x058c - 01000000 - LDI 0  src=power_many.lab:100:5 | while (i != 4)
+0x0590 - 0c0005bc - JZ 0x05bc  src=power_many.lab:100:5 | while (i != 4)
+0x0594 - 05000000 - LDF [SP+0]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+0x0598 - 06000008 - STF [SP+8]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+0x059c - 05000004 - LDF [SP+4]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+0x05a0 - 08000008 - ADDF [SP+8]  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+0x05a4 - 03000000 - LDB  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+0x05a8 - 0400fff4 - ST 0xfff4  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+0x05ac - 05000004 - LDF [SP+4]  src=power_many.lab:102:9 | i = i + 1;
+0x05b0 - 07000001 - ADDI 1  src=power_many.lab:102:9 | i = i + 1;
+0x05b4 - 06000004 - STF [SP+4]  src=power_many.lab:102:9 | i = i + 1;
+0x05b8 - 0b000578 - JMP 0x0578  src=power_many.lab:100:5 | while (i != 4)
+0x05bc - 0f00000c - ADJSP 12  src=power_many.lab:98:1 | fn print_word(address)
+0x05c0 - 0e000000 - RET  src=power_many.lab:98:1 | fn print_word(address)
+0x05c4 - 0100fff0 - LDI 65520  src=power_many.lab:14:1 | @input(byte)
+0x05c8 - 03000000 - LDB  src=power_many.lab:14:1 | @input(byte)
+0x05cc - 0fffffe0 - ADJSP -32  src=power_many.lab:14:1 | @input(byte)
+0x05d0 - 06000000 - STF [SP+0]  src=power_many.lab:14:1 | @input(byte)
+0x05d4 - 01000f54 - LDI 3924  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05d8 - 02000000 - LDW  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05dc - 07000000 - ADDI 0  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05e0 - 0c0005ec - JZ 0x05ec  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05e4 - 01000000 - LDI 0  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05e8 - 0b0005f0 - JMP 0x05f0  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05ec - 01000001 - LDI 1  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05f0 - 0c000748 - JZ 0x0748  src=power_many.lab:15:5 | if (load_word(ready) == 0)
+0x05f4 - 01000f4c - LDI 3916  src=power_many.lab:16:9 | let n = load_word(received);
+0x05f8 - 02000000 - LDW  src=power_many.lab:16:9 | let n = load_word(received);
+0x05fc - 06000004 - STF [SP+4]  src=power_many.lab:16:9 | let n = load_word(received);
+0x0600 - 01000750 - LDI 1872  src=power_many.lab:17:9 | store_byte(request + n, byte);
+0x0604 - 06000008 - STF [SP+8]  src=power_many.lab:17:9 | store_byte(request + n, byte);
+0x0608 - 05000004 - LDF [SP+4]  src=power_many.lab:17:9 | store_byte(request + n, byte);
+0x060c - 08000008 - ADDF [SP+8]  src=power_many.lab:17:9 | store_byte(request + n, byte);
+0x0610 - 11000000 - SETAR  src=power_many.lab:17:9 | store_byte(request + n, byte);
+0x0614 - 05000000 - LDF [SP+0]  src=power_many.lab:17:9 | store_byte(request + n, byte);
+0x0618 - 12000000 - STBAR  src=power_many.lab:17:9 | store_byte(request + n, byte);
+0x061c - 05000004 - LDF [SP+4]  src=power_many.lab:18:9 | n = n + 1;
+0x0620 - 07000001 - ADDI 1  src=power_many.lab:18:9 | n = n + 1;
+0x0624 - 06000004 - STF [SP+4]  src=power_many.lab:18:9 | n = n + 1;
+0x0628 - 01000f4c - LDI 3916  src=power_many.lab:19:9 | store_word(received, n);
+0x062c - 11000000 - SETAR  src=power_many.lab:19:9 | store_word(received, n);
+0x0630 - 05000004 - LDF [SP+4]  src=power_many.lab:19:9 | store_word(received, n);
+0x0634 - 13000000 - STWAR  src=power_many.lab:19:9 | store_word(received, n);
+0x0638 - 05000004 - LDF [SP+4]  src=power_many.lab:20:9 | if (n == 4)
+0x063c - 07fffffc - ADDI -4  src=power_many.lab:20:9 | if (n == 4)
+0x0640 - 0c00064c - JZ 0x064c  src=power_many.lab:20:9 | if (n == 4)
+0x0644 - 01000000 - LDI 0  src=power_many.lab:20:9 | if (n == 4)
+0x0648 - 0b000650 - JMP 0x0650  src=power_many.lab:20:9 | if (n == 4)
+0x064c - 01000001 - LDI 1  src=power_many.lab:20:9 | if (n == 4)
+0x0650 - 0c000710 - JZ 0x0710  src=power_many.lab:20:9 | if (n == 4)
+0x0654 - 01000750 - LDI 1872  src=power_many.lab:21:13 | let count = load_word(request);
+0x0658 - 02000000 - LDW  src=power_many.lab:21:13 | let count = load_word(request);
+0x065c - 0600000c - STF [SP+12]  src=power_many.lab:21:13 | let count = load_word(request);
+0x0660 - 0500000c - LDF [SP+12]  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0664 - 06000010 - STF [SP+16]  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0668 - 01000750 - LDI 1872  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x066c - 03000000 - LDB  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0670 - 09000010 - SUBF [SP+16]  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0674 - 0c000680 - JZ 0x0680  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0678 - 01000001 - LDI 1  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x067c - 0b000684 - JMP 0x0684  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0680 - 01000000 - LDI 0  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0684 - 0c00069c - JZ 0x069c  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x0688 - 01000f58 - LDI 3928  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
+0x068c - 11000000 - SETAR  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
+0x0690 - 01ffffff - LDI -1  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
+0x0694 - 13000000 - STWAR  src=power_many.lab:23:17 | store_word(error, 0xffffffff);
+0x0698 - 0b0006c8 - JMP 0x06c8  src=power_many.lab:22:13 | if (count != load_byte(request))
+0x069c - 0500000c - LDF [SP+12]  src=power_many.lab:25:17 | if (count == 0)
+0x06a0 - 07000000 - ADDI 0  src=power_many.lab:25:17 | if (count == 0)
+0x06a4 - 0c0006b0 - JZ 0x06b0  src=power_many.lab:25:17 | if (count == 0)
+0x06a8 - 01000000 - LDI 0  src=power_many.lab:25:17 | if (count == 0)
+0x06ac - 0b0006b4 - JMP 0x06b4  src=power_many.lab:25:17 | if (count == 0)
+0x06b0 - 01000001 - LDI 1  src=power_many.lab:25:17 | if (count == 0)
+0x06b4 - 0c0006c8 - JZ 0x06c8  src=power_many.lab:25:17 | if (count == 0)
+0x06b8 - 01000f58 - LDI 3928  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
+0x06bc - 11000000 - SETAR  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
+0x06c0 - 01ffffff - LDI -1  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
+0x06c4 - 13000000 - STWAR  src=power_many.lab:25:35 | store_word(error, 0xffffffff);
+0x06c8 - 01000f58 - LDI 3928  src=power_many.lab:27:13 | if (load_word(error))
+0x06cc - 02000000 - LDW  src=power_many.lab:27:13 | if (load_word(error))
+0x06d0 - 0c0006e8 - JZ 0x06e8  src=power_many.lab:27:13 | if (load_word(error))
+0x06d4 - 01000f50 - LDI 3920  src=power_many.lab:28:17 | store_word(target, 4);
+0x06d8 - 11000000 - SETAR  src=power_many.lab:28:17 | store_word(target, 4);
+0x06dc - 01000004 - LDI 4  src=power_many.lab:28:17 | store_word(target, 4);
+0x06e0 - 13000000 - STWAR  src=power_many.lab:28:17 | store_word(target, 4);
+0x06e4 - 0b000710 - JMP 0x0710  src=power_many.lab:27:13 | if (load_word(error))
+0x06e8 - 01000f50 - LDI 3920  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x06ec - 11000000 - SETAR  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x06f0 - 01000004 - LDI 4  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x06f4 - 06000014 - STF [SP+20]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x06f8 - 01000008 - LDI 8  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x06fc - 06000018 - STF [SP+24]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x0700 - 0500000c - LDF [SP+12]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x0704 - 0a000018 - MULF [SP+24]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x0708 - 08000014 - ADDF [SP+20]  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x070c - 13000000 - STWAR  src=power_many.lab:30:17 | store_word(target, 4 + 8 * count);
+0x0710 - 05000004 - LDF [SP+4]  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0714 - 0600001c - STF [SP+28]  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0718 - 01000f50 - LDI 3920  src=power_many.lab:33:9 | if (n == load_word(target))
+0x071c - 02000000 - LDW  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0720 - 0900001c - SUBF [SP+28]  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0724 - 0c000730 - JZ 0x0730  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0728 - 01000000 - LDI 0  src=power_many.lab:33:9 | if (n == load_word(target))
+0x072c - 0b000734 - JMP 0x0734  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0730 - 01000001 - LDI 1  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0734 - 0c000748 - JZ 0x0748  src=power_many.lab:33:9 | if (n == load_word(target))
+0x0738 - 01000f54 - LDI 3924  src=power_many.lab:33:39 | store_word(ready, 1);
+0x073c - 11000000 - SETAR  src=power_many.lab:33:39 | store_word(ready, 1);
+0x0740 - 01000001 - LDI 1  src=power_many.lab:33:39 | store_word(ready, 1);
+0x0744 - 13000000 - STWAR  src=power_many.lab:33:39 | store_word(ready, 1);
+0x0748 - 0f000020 - ADJSP 32  src=power_many.lab:14:1 | @input(byte)
+0x074c - 10000000 - IRET  src=power_many.lab:14:1 | @input(byte)
+0x0750 - 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 - data (bytes in memory order)
+0x0f4c - 00000000 - data (bytes in memory order)
+0x0f50 - 00000000 - data (bytes in memory order)
+0x0f54 - 00000000 - data (bytes in memory order)
+0x0f58 - 00000000 - data (bytes in memory order)
+0x0f5c - 000000000000 - data (bytes in memory order)
+0x0f62 - 000000000000 - data (bytes in memory order)
+0x0f68 - 000000000000 - data (bytes in memory order)
+0x0f6e - 00000000 - data (bytes in memory order)
+0x0f72 - cccccccc - data (bytes in memory order)
+0x0f76 - cccccccc - data (bytes in memory order)
+0x0f7a - 00000080 - data (bytes in memory order)
+0x0f7e - 00000080 - data (bytes in memory order)
+0x0f82 - cccccccc - data (bytes in memory order)
+0x0f86 - cccccccc - data (bytes in memory order)
 '''
 
 binary_hex = '''
-68 05 00 00 e0 ff ff 0f f8 0e 00 01 00 00 00 02
+c4 05 00 00 d4 ff ff 0f 54 0f 00 01 00 00 00 02
 00 00 00 07 20 00 00 0c 00 00 00 01 24 00 00 0b
-01 00 00 01 2c 00 00 0c 08 00 00 0b f4 06 00 01
+01 00 00 01 2c 00 00 0c 08 00 00 0b 50 07 00 01
 00 00 00 02 00 00 00 06 00 00 00 01 04 00 00 06
 04 00 00 05 08 00 00 06 00 00 00 05 08 00 00 09
 5c 00 00 0c 01 00 00 01 60 00 00 0b 00 00 00 01
-b0 00 00 0c fc 0e 00 01 00 00 00 02 7c 00 00 0c
-00 00 00 05 04 00 00 06 ac 00 00 0b f4 06 00 01
+c4 00 00 0c 58 0f 00 01 00 00 00 02 7c 00 00 0c
+00 00 00 05 04 00 00 06 c0 00 00 0b 50 07 00 01
 04 00 00 07 0c 00 00 06 08 00 00 01 10 00 00 06
-04 00 00 05 10 00 00 0a 0c 00 00 08 18 02 00 0d
-04 00 00 05 01 00 00 07 04 00 00 06 40 00 00 0b
-fc 0e 00 01 00 00 00 02 c8 00 00 0c fc 0e 00 01
-0c 05 00 0d 28 01 00 0b 00 00 00 01 04 00 00 06
-04 00 00 05 14 00 00 06 00 00 00 05 14 00 00 09
-ec 00 00 0c 01 00 00 01 f0 00 00 0b 00 00 00 01
-28 01 00 0c f4 06 00 01 04 00 00 07 18 00 00 06
-08 00 00 01 1c 00 00 06 04 00 00 05 1c 00 00 0a
-18 00 00 08 0c 05 00 0d 04 00 00 05 01 00 00 07
-04 00 00 06 d0 00 00 0b 20 00 00 0f 00 00 00 00
-d0 ff ff 0f 00 00 00 06 00 0f 00 01 00 00 00 02
-04 00 00 06 00 0f 00 01 02 00 00 07 00 00 00 02
+04 00 00 05 10 00 00 0a 0c 00 00 08 14 00 00 06
+fc ff ff 0f 18 00 00 05 00 00 00 06 58 02 00 0d
+04 00 00 0f 04 00 00 05 01 00 00 07 04 00 00 06
+40 00 00 0b 58 0f 00 01 00 00 00 02 f0 00 00 0c
+58 0f 00 01 18 00 00 06 fc ff ff 0f 1c 00 00 05
+00 00 00 06 64 05 00 0d 04 00 00 0f 64 01 00 0b
+00 00 00 01 04 00 00 06 04 00 00 05 1c 00 00 06
+00 00 00 05 1c 00 00 09 14 01 00 0c 01 00 00 01
+18 01 00 0b 00 00 00 01 64 01 00 0c 50 07 00 01
+04 00 00 07 20 00 00 06 08 00 00 01 24 00 00 06
+04 00 00 05 24 00 00 0a 20 00 00 08 28 00 00 06
+fc ff ff 0f 2c 00 00 05 00 00 00 06 64 05 00 0d
+04 00 00 0f 04 00 00 05 01 00 00 07 04 00 00 06
+f8 00 00 0b 2c 00 00 0f 00 00 00 00 d0 ff ff 0f
+34 00 00 05 00 00 00 06 5c 0f 00 01 00 00 00 02
+04 00 00 06 5c 0f 00 01 02 00 00 07 00 00 00 02
 08 00 00 06 04 00 00 05 0c 00 00 06 08 00 00 05
 10 00 00 06 00 00 01 01 10 00 00 0a 14 00 00 06
-0c 00 00 05 14 00 00 09 18 00 00 06 06 0f 00 01
+0c 00 00 05 14 00 00 09 18 00 00 06 62 0f 00 01
 00 00 00 11 18 00 00 05 1c 00 00 06 00 00 00 05
 1c 00 00 0a 00 00 00 13 08 00 00 05 20 00 00 06
-00 00 00 05 20 00 00 0a 24 00 00 06 06 0f 00 01
+00 00 00 05 20 00 00 0a 24 00 00 06 62 0f 00 01
 02 00 00 07 00 00 00 02 24 00 00 08 28 00 00 06
-06 0f 00 01 00 00 00 11 28 00 00 05 00 00 00 13
-06 0f 00 01 02 00 00 07 00 00 00 02 f4 01 00 0c
-fc 0e 00 01 00 00 00 11 16 0f 00 01 00 00 00 02
-00 00 00 13 00 0f 00 01 00 00 00 11 04 00 00 05
+62 0f 00 01 00 00 00 11 28 00 00 05 00 00 00 13
+62 0f 00 01 02 00 00 07 00 00 00 02 34 02 00 0c
+58 0f 00 01 00 00 00 11 72 0f 00 01 00 00 00 02
+00 00 00 13 5c 0f 00 01 00 00 00 11 04 00 00 05
 2c 00 00 06 00 00 00 05 2c 00 00 0a 00 00 00 13
-30 00 00 0f 00 00 00 0e b8 ff ff 0f 00 00 00 06
-00 00 00 05 00 00 00 02 04 00 00 06 00 00 00 05
-04 00 00 07 00 00 00 02 08 00 00 06 12 0f 00 01
-00 00 00 11 00 00 00 05 07 00 00 07 00 00 00 03
-0c 00 00 06 02 00 00 01 0c 00 00 0a 00 00 00 13
-12 0f 00 01 01 00 00 07 00 00 00 03 84 02 00 0c
-fc 0e 00 01 00 00 00 11 ff ff ff 01 00 00 00 13
-04 05 00 0b 01 00 00 01 10 00 00 06 08 00 00 05
-f4 04 00 0c 04 00 00 05 10 00 00 06 08 00 00 05
-ff ff ff 07 b0 02 00 0c 01 00 00 01 b4 02 00 0b
-00 00 00 01 f4 04 00 0c 12 0f 00 01 00 00 00 11
-00 00 00 05 03 00 00 07 00 00 00 03 14 00 00 06
-02 00 00 01 14 00 00 0a 00 00 00 13 12 0f 00 01
-01 00 00 07 00 00 00 03 18 00 00 06 04 00 00 05
-1c 00 00 06 18 00 00 05 18 03 00 0c 00 00 00 01
-20 00 00 06 04 00 00 05 24 00 00 06 20 00 00 05
-24 00 00 09 1c 00 00 06 0c 0f 00 01 00 00 00 11
-1c 00 00 05 00 00 00 13 0c 0f 00 01 02 00 00 07
-00 00 00 02 50 03 00 0c fc 0e 00 01 00 00 00 11
-1a 0f 00 01 00 00 00 02 00 00 00 13 f4 04 00 0b
-00 0f 00 01 00 00 00 11 1c 00 00 05 00 00 00 13
-08 00 00 05 ff ff ff 07 28 00 00 06 1c 00 00 05
-00 00 00 07 80 03 00 0c 00 00 00 01 84 03 00 0b
-01 00 00 01 90 03 00 0c 00 00 00 01 28 00 00 06
-1c 00 00 05 ff ff ff 07 a4 03 00 0c 00 00 00 01
-a8 03 00 0b 01 00 00 01 b4 03 00 0c 00 00 00 01
-28 00 00 06 28 00 00 05 00 00 00 07 c8 03 00 0c
-01 00 00 01 cc 03 00 0b 00 00 00 01 fc 03 00 0c
-1c 00 00 05 30 01 00 0d 28 00 00 05 ff ff ff 07
-28 00 00 06 fc 0e 00 01 00 00 00 02 f8 03 00 0c
-00 00 00 01 28 00 00 06 b4 03 00 0b 00 0f 00 01
-00 00 00 02 10 00 00 06 18 00 00 05 2c 00 00 06
-08 00 00 05 2c 00 00 0a 30 00 00 06 1e 0f 00 01
-00 00 00 02 30 00 00 0a 34 00 00 06 12 0f 00 01
-00 00 00 11 00 0f 00 01 03 00 00 07 00 00 00 03
-38 00 00 06 02 00 00 01 38 00 00 0a 00 00 00 13
-12 0f 00 01 01 00 00 07 00 00 00 03 d0 04 00 0c
-10 00 00 05 3c 00 00 06 22 0f 00 01 00 00 00 02
-3c 00 00 09 80 04 00 0c 01 00 00 01 84 04 00 0b
-00 00 00 01 a0 04 00 0c fc 0e 00 01 00 00 00 11
-26 0f 00 01 00 00 00 02 00 00 00 13 d0 04 00 0b
-34 00 00 05 00 00 00 07 b4 04 00 0c 00 00 00 01
-b8 04 00 0b 01 00 00 01 d0 04 00 0c fc 0e 00 01
-00 00 00 11 2a 0f 00 01 00 00 00 02 00 00 00 13
-34 00 00 05 f4 04 00 0c 00 00 00 01 40 00 00 06
-10 00 00 05 44 00 00 06 40 00 00 05 44 00 00 09
-10 00 00 06 00 00 00 05 00 00 00 11 10 00 00 05
-00 00 00 13 48 00 00 0f 00 00 00 0e f4 ff ff 0f
-00 00 00 06 00 00 00 01 04 00 00 06 04 00 00 05
-fc ff ff 07 30 05 00 0c 01 00 00 01 34 05 00 0b
-00 00 00 01 60 05 00 0c 00 00 00 05 08 00 00 06
-04 00 00 05 08 00 00 08 00 00 00 03 f4 ff 00 04
-04 00 00 05 01 00 00 07 04 00 00 06 1c 05 00 0b
-0c 00 00 0f 00 00 00 0e f0 ff 00 01 00 00 00 03
-e0 ff ff 0f 00 00 00 06 f8 0e 00 01 00 00 00 02
-00 00 00 07 90 05 00 0c 00 00 00 01 94 05 00 0b
-01 00 00 01 ec 06 00 0c f0 0e 00 01 00 00 00 02
-04 00 00 06 f4 06 00 01 08 00 00 06 04 00 00 05
-08 00 00 08 00 00 00 11 00 00 00 05 00 00 00 12
-04 00 00 05 01 00 00 07 04 00 00 06 f0 0e 00 01
-00 00 00 11 04 00 00 05 00 00 00 13 04 00 00 05
-fc ff ff 07 f0 05 00 0c 00 00 00 01 f4 05 00 0b
-01 00 00 01 b4 06 00 0c f4 06 00 01 00 00 00 02
-0c 00 00 06 0c 00 00 05 10 00 00 06 f4 06 00 01
-00 00 00 03 10 00 00 09 24 06 00 0c 01 00 00 01
-28 06 00 0b 00 00 00 01 40 06 00 0c fc 0e 00 01
-00 00 00 11 ff ff ff 01 00 00 00 13 6c 06 00 0b
-0c 00 00 05 00 00 00 07 54 06 00 0c 00 00 00 01
-58 06 00 0b 01 00 00 01 6c 06 00 0c fc 0e 00 01
-00 00 00 11 ff ff ff 01 00 00 00 13 fc 0e 00 01
-00 00 00 02 8c 06 00 0c f4 0e 00 01 00 00 00 11
-04 00 00 01 00 00 00 13 b4 06 00 0b f4 0e 00 01
-00 00 00 11 04 00 00 01 14 00 00 06 08 00 00 01
-18 00 00 06 0c 00 00 05 18 00 00 0a 14 00 00 08
-00 00 00 13 04 00 00 05 1c 00 00 06 f4 0e 00 01
-00 00 00 02 1c 00 00 09 d4 06 00 0c 00 00 00 01
-d8 06 00 0b 01 00 00 01 ec 06 00 0c f8 0e 00 01
-00 00 00 11 01 00 00 01 00 00 00 13 20 00 00 0f
-00 00 00 10 00 00 00 00 00 00 00 00 00 00 00 00
+30 00 00 0f 00 00 00 0e b4 ff ff 0f 50 00 00 05
+00 00 00 06 00 00 00 05 00 00 00 02 04 00 00 06
+00 00 00 05 04 00 00 07 00 00 00 02 08 00 00 06
+6e 0f 00 01 00 00 00 11 00 00 00 05 07 00 00 07
+00 00 00 03 0c 00 00 06 02 00 00 01 0c 00 00 0a
+00 00 00 13 6e 0f 00 01 01 00 00 07 00 00 00 03
+c8 02 00 0c 58 0f 00 01 00 00 00 11 ff ff ff 01
+00 00 00 13 5c 05 00 0b 01 00 00 01 10 00 00 06
+08 00 00 05 4c 05 00 0c 04 00 00 05 10 00 00 06
+08 00 00 05 ff ff ff 07 f4 02 00 0c 01 00 00 01
+f8 02 00 0b 00 00 00 01 4c 05 00 0c 6e 0f 00 01
+00 00 00 11 00 00 00 05 03 00 00 07 00 00 00 03
+14 00 00 06 02 00 00 01 14 00 00 0a 00 00 00 13
+6e 0f 00 01 01 00 00 07 00 00 00 03 18 00 00 06
+04 00 00 05 1c 00 00 06 18 00 00 05 5c 03 00 0c
+00 00 00 01 20 00 00 06 04 00 00 05 24 00 00 06
+20 00 00 05 24 00 00 09 1c 00 00 06 68 0f 00 01
+00 00 00 11 1c 00 00 05 00 00 00 13 68 0f 00 01
+02 00 00 07 00 00 00 02 94 03 00 0c 58 0f 00 01
+00 00 00 11 76 0f 00 01 00 00 00 02 00 00 00 13
+4c 05 00 0b 5c 0f 00 01 00 00 00 11 1c 00 00 05
+00 00 00 13 08 00 00 05 ff ff ff 07 28 00 00 06
+1c 00 00 05 00 00 00 07 c4 03 00 0c 00 00 00 01
+c8 03 00 0b 01 00 00 01 d4 03 00 0c 00 00 00 01
+28 00 00 06 1c 00 00 05 ff ff ff 07 e8 03 00 0c
+00 00 00 01 ec 03 00 0b 01 00 00 01 f8 03 00 0c
+00 00 00 01 28 00 00 06 28 00 00 05 00 00 00 07
+0c 04 00 0c 01 00 00 01 10 04 00 0b 00 00 00 01
+54 04 00 0c 1c 00 00 05 2c 00 00 06 fc ff ff 0f
+30 00 00 05 00 00 00 06 6c 01 00 0d 04 00 00 0f
+28 00 00 05 ff ff ff 07 28 00 00 06 58 0f 00 01
+00 00 00 02 50 04 00 0c 00 00 00 01 28 00 00 06
+f8 03 00 0b 5c 0f 00 01 00 00 00 02 10 00 00 06
+18 00 00 05 30 00 00 06 08 00 00 05 30 00 00 0a
+34 00 00 06 7a 0f 00 01 00 00 00 02 34 00 00 0a
+38 00 00 06 6e 0f 00 01 00 00 00 11 5c 0f 00 01
+03 00 00 07 00 00 00 03 3c 00 00 06 02 00 00 01
+3c 00 00 0a 00 00 00 13 6e 0f 00 01 01 00 00 07
+00 00 00 03 28 05 00 0c 10 00 00 05 40 00 00 06
+7e 0f 00 01 00 00 00 02 40 00 00 09 d8 04 00 0c
+01 00 00 01 dc 04 00 0b 00 00 00 01 f8 04 00 0c
+58 0f 00 01 00 00 00 11 82 0f 00 01 00 00 00 02
+00 00 00 13 28 05 00 0b 38 00 00 05 00 00 00 07
+0c 05 00 0c 00 00 00 01 10 05 00 0b 01 00 00 01
+28 05 00 0c 58 0f 00 01 00 00 00 11 86 0f 00 01
+00 00 00 02 00 00 00 13 38 00 00 05 4c 05 00 0c
+00 00 00 01 44 00 00 06 10 00 00 05 48 00 00 06
+44 00 00 05 48 00 00 09 10 00 00 06 00 00 00 05
+00 00 00 11 10 00 00 05 00 00 00 13 4c 00 00 0f
+00 00 00 0e f4 ff ff 0f 10 00 00 05 00 00 00 06
+00 00 00 01 04 00 00 06 04 00 00 05 fc ff ff 07
+8c 05 00 0c 01 00 00 01 90 05 00 0b 00 00 00 01
+bc 05 00 0c 00 00 00 05 08 00 00 06 04 00 00 05
+08 00 00 08 00 00 00 03 f4 ff 00 04 04 00 00 05
+01 00 00 07 04 00 00 06 78 05 00 0b 0c 00 00 0f
+00 00 00 0e f0 ff 00 01 00 00 00 03 e0 ff ff 0f
+00 00 00 06 54 0f 00 01 00 00 00 02 00 00 00 07
+ec 05 00 0c 00 00 00 01 f0 05 00 0b 01 00 00 01
+48 07 00 0c 4c 0f 00 01 00 00 00 02 04 00 00 06
+50 07 00 01 08 00 00 06 04 00 00 05 08 00 00 08
+00 00 00 11 00 00 00 05 00 00 00 12 04 00 00 05
+01 00 00 07 04 00 00 06 4c 0f 00 01 00 00 00 11
+04 00 00 05 00 00 00 13 04 00 00 05 fc ff ff 07
+4c 06 00 0c 00 00 00 01 50 06 00 0b 01 00 00 01
+10 07 00 0c 50 07 00 01 00 00 00 02 0c 00 00 06
+0c 00 00 05 10 00 00 06 50 07 00 01 00 00 00 03
+10 00 00 09 80 06 00 0c 01 00 00 01 84 06 00 0b
+00 00 00 01 9c 06 00 0c 58 0f 00 01 00 00 00 11
+ff ff ff 01 00 00 00 13 c8 06 00 0b 0c 00 00 05
+00 00 00 07 b0 06 00 0c 00 00 00 01 b4 06 00 0b
+01 00 00 01 c8 06 00 0c 58 0f 00 01 00 00 00 11
+ff ff ff 01 00 00 00 13 58 0f 00 01 00 00 00 02
+e8 06 00 0c 50 0f 00 01 00 00 00 11 04 00 00 01
+00 00 00 13 10 07 00 0b 50 0f 00 01 00 00 00 11
+04 00 00 01 14 00 00 06 08 00 00 01 18 00 00 06
+0c 00 00 05 18 00 00 0a 14 00 00 08 00 00 00 13
+04 00 00 05 1c 00 00 06 50 0f 00 01 00 00 00 02
+1c 00 00 09 30 07 00 0c 00 00 00 01 34 07 00 0b
+01 00 00 01 48 07 00 0c 54 0f 00 01 00 00 00 11
+01 00 00 01 00 00 00 13 20 00 00 0f 00 00 00 10
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -962,8 +990,9 @@ d8 06 00 0b 01 00 00 01 ec 06 00 0c f8 0e 00 01
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 cc cc cc cc cc cc cc cc 00 00
-00 80 00 00 00 80 cc cc cc cc cc cc cc cc
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 cc cc cc cc cc cc cc cc 00 00 00 80 00 00
+00 80 cc cc cc cc cc cc cc cc
 '''
 
 [sequential]
@@ -972,17 +1001,17 @@ output_hex = "00 04 00 00 f3 00 00 00"
 [pipeline]
 output_hex = "00 04 00 00 f3 00 00 00"
 trace = '''
-6009 IF=wait ID=- EX=@0x0190 MULF [SP+28] bus=EX read32[0xff6c] PC=0x0194 ACC=1024 AR=0x0f06 SP=0xff50  src=power_many.lab:42:5 | store_word(partial, lo * k);
-6051 IF=wait ID=- EX=@0x0208 MULF [SP+44] bus=EX read32[0xff7c] PC=0x020c ACC=1024 AR=0x0f00 SP=0xff50  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-6713 IF=wait ID=- EX=@0x0190 MULF [SP+28] bus=EX read32[0xff6c] PC=0x0194 ACC=243 AR=0x0f06 SP=0xff50  src=power_many.lab:42:5 | store_word(partial, lo * k);
-6755 IF=wait ID=- EX=@0x0208 MULF [SP+44] bus=EX read32[0xff7c] PC=0x020c ACC=243 AR=0x0f00 SP=0xff50  src=power_many.lab:48:5 | store_word(magnitude, value * k);
-6927 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-6955 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x04 PC=0x0550 ACC=4 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-6983 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-7011 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-7096 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0xf3 PC=0x0550 ACC=243 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-7124 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-7152 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-7180 IF=wait ID=- EX=@0x054c ST 0xfff4 bus=EX out=0x00 PC=0x0550 ACC=0 AR=0x0700 SP=0xffc0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
-7227 IF=@0x0134 ID=@0x0130 ADJSP -48 EX=@0x012c HALT bus=IF read32[0x0134] flush=halt IF/ID=- ID/EX=- PC=0x0134 ACC=0 AR=0x0700 SP=0xfff0  src=<generated> | main epilogue
+6116 IF=wait ID=- EX=@0x01d0 MULF [SP+28] bus=EX read32[0xff54] PC=0x01d4 ACC=1024 AR=0x0f62 SP=0xff38  src=power_many.lab:42:5 | store_word(partial, lo * k);
+6158 IF=wait ID=- EX=@0x0248 MULF [SP+44] bus=EX read32[0xff64] PC=0x024c ACC=1024 AR=0x0f5c SP=0xff38  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+6874 IF=wait ID=- EX=@0x01d0 MULF [SP+28] bus=EX read32[0xff54] PC=0x01d4 ACC=243 AR=0x0f62 SP=0xff38  src=power_many.lab:42:5 | store_word(partial, lo * k);
+6916 IF=wait ID=- EX=@0x0248 MULF [SP+44] bus=EX read32[0xff64] PC=0x024c ACC=243 AR=0x0f5c SP=0xff38  src=power_many.lab:48:5 | store_word(magnitude, value * k);
+7099 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0x00 PC=0x05ac ACC=0 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7127 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0x04 PC=0x05ac ACC=4 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7155 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0x00 PC=0x05ac ACC=0 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7183 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0x00 PC=0x05ac ACC=0 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7278 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0xf3 PC=0x05ac ACC=243 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7306 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0x00 PC=0x05ac ACC=0 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7334 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0x00 PC=0x05ac ACC=0 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7362 IF=wait ID=- EX=@0x05a8 ST 0xfff4 bus=EX out=0x00 PC=0x05ac ACC=0 AR=0x075c SP=0xffb0  src=power_many.lab:101:9 | put_byte(load_byte(address + i));
+7410 IF=@0x0170 ID=@0x016c ADJSP -48 EX=@0x0168 HALT bus=IF read32[0x0170] flush=halt IF/ID=- ID/EX=- PC=0x0170 ACC=0 AR=0x075c SP=0xfff0  src=<generated> | main epilogue
 '''
